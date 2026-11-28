@@ -95,6 +95,7 @@ public class Minigame2 : MonoBehaviour
 
         List<Slot> slots = Minigames.Instance.chestSlots;
 
+        //Needs fix. Spawns the previous item. Might be due to for loop
         for (int i = 0; i < slots.Count; i++)
         {
             if (slots[i].itemData != null)
