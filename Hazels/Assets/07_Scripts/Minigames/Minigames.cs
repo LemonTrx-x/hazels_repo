@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class Minigames : MonoBehaviour
 {
@@ -20,14 +19,9 @@ public class Minigames : MonoBehaviour
     public GameObject toDoList1;
     public GameObject toDoList2;
 
-    [Header("Camera")]
-    public GameObject cameraPlayer;
+    [Header("Move Camera")]
+    public MoveCameraPlayer moveCameraPlayerScript;
     public GameObject newCameraParent;
-    public GameObject oldCameraParent;
-    public float camSpeed = 5f;
-
-    public bool isMovingToNew = false;
-    public bool isMovingToOld = false;
 
     [Header("Chest")]
     public GameObject objSpawn;
@@ -43,6 +37,9 @@ public class Minigames : MonoBehaviour
 
     public GameObject timerSliderObj;
     [HideInInspector] public Slider timerSlider;
+    [Tooltip("This are not seconds")]
+    public float timerMaxTime = 100f;
+    public float subtractTimer = 0.1f;
 
     public float progress = 0;
     public float maxProgress;
@@ -75,51 +72,17 @@ public class Minigames : MonoBehaviour
         progressSlider.value = 0;
         progressSlider.maxValue = 10;
 
-        timerSlider.value = 100;
-        timerSlider.maxValue = 100;
+        timerSlider.maxValue = timerMaxTime;
+        timerSlider.value = timerSlider.maxValue;
     }
 
     void Update()
     {
-        MoveCamera();
-
         CheckProgress();
         CheckTimer();
 
         HandlePlayerUI();
         HandlePlayerInMinigame();
-    }
-
-    public void MoveCamera()
-    {
-        //Moving camera to new position
-        if (isMovingToNew)
-        {
-            cameraPlayer.transform.position = Vector3.Lerp(cameraPlayer.transform.position, newCameraParent.transform.position, camSpeed * Time.deltaTime);
-            cameraPlayer.transform.rotation = Quaternion.Lerp(cameraPlayer.transform.rotation, newCameraParent.transform.rotation, camSpeed * Time.deltaTime);
-
-            //If camera is too close, we stop the movement to save recources
-            if (Vector3.Distance(cameraPlayer.transform.position, newCameraParent.transform.position) < 0.001f)
-            {
-                cameraPlayer.transform.position = newCameraParent.transform.position;
-                cameraPlayer.transform.rotation = newCameraParent.transform.rotation;
-                isMovingToNew = false;
-            }
-        }
-
-        //Moving camera to original position
-        if (isMovingToOld)
-        {
-            cameraPlayer.transform.position = Vector3.Lerp(cameraPlayer.transform.position, oldCameraParent.transform.position, camSpeed * Time.deltaTime);
-            cameraPlayer.transform.rotation = Quaternion.Lerp(cameraPlayer.transform.rotation, oldCameraParent.transform.rotation, camSpeed * Time.deltaTime);
-
-            if (Vector3.Distance(cameraPlayer.transform.position, oldCameraParent.transform.position) < 0.001f)
-            {
-                cameraPlayer.transform.position = oldCameraParent.transform.position;
-                cameraPlayer.transform.rotation = oldCameraParent.transform.rotation;
-                isMovingToOld = false;
-            }
-        }
     }
 
     public void HandlePlayerUI()
@@ -168,11 +131,12 @@ public class Minigames : MonoBehaviour
 
     public void StartMinigame()
     {
-        oldCameraParent.transform.rotation = cameraPlayer.transform.rotation;
         potionMade = false;
 
-        isMovingToNew = true;
-        isMovingToOld = false;
+        //Move camera player
+        moveCameraPlayerScript.newCameraParent = newCameraParent;
+        moveCameraPlayerScript.isMovingToNew = true;
+        moveCameraPlayerScript.isMovingToOld = false;
 
         //For Minigame2 & Minigame4
         min2.goToNew = true;
@@ -196,8 +160,9 @@ public class Minigames : MonoBehaviour
         progress = 0;
         timerSlider.value = timerSlider.maxValue;
 
-        isMovingToNew = false;
-        isMovingToOld = true;
+        //Move camera player
+        moveCameraPlayerScript.isMovingToNew = false;
+        moveCameraPlayerScript.isMovingToOld = true;
 
         //For Minigame2 & Minigame4
         min2.goToNew = false;
@@ -247,7 +212,7 @@ public class Minigames : MonoBehaviour
         {
             if (timerSlider.value > 0)
             {
-                timerSlider.value -= 0.1f;
+                timerSlider.value -= subtractTimer;
             }
 
             else
