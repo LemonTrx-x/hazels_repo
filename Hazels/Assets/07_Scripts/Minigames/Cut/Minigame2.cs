@@ -28,6 +28,8 @@ public class Minigame2 : MonoBehaviour
     public GameObject objToSpawn;
     public List<GameObject> slicesList = new List<GameObject>();
 
+    public List<Slot> slots = new List<Slot>();
+
     [Header("Range (relative to the starting position)")]
     public float minOffset = -0.3f;
     public float maxOffset = 0.3f;
@@ -93,7 +95,8 @@ public class Minigame2 : MonoBehaviour
     {
         if (objToSpawn != null) return;
 
-        List<Slot> slots = Minigames.Instance.chestSlots;
+        slots.Clear();
+        slots.AddRange(Minigames.Instance.chestSlots);
 
         //Needs fix. Spawns the previous item. Might be due to for loop
         for (int i = 0; i < slots.Count; i++)

@@ -257,6 +257,7 @@ public class Minigames : MonoBehaviour
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
                     chestSlots[i].ClearItem();
+                    chestSlots.RemoveAt(i);
                 }
             }
 
@@ -285,6 +286,7 @@ public class Minigames : MonoBehaviour
             {
                 itemsToCheck.Add(chestSlots[i].itemData);
                 chestSlots[i].ClearItem();
+                chestSlots.RemoveAt(i);
             }
         }
 
