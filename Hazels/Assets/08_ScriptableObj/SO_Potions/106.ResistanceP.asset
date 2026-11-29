@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 106
   itemName: Resistance Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: 923f6b080e87c6b45a8744a4e5af16ed, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1

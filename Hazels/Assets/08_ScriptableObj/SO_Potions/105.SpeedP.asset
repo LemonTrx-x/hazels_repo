@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 105
   itemName: Speed Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: 3efab37aaf2ce574a80b49a2fca8771f, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 108
   itemName: Fire-Resistance Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: 80bb238b50ef9fd4fa86f57022bddbe4, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1

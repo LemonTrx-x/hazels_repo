@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 104
   itemName: Mana Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: b4768b0995d69c443b6cb959c3b317a7, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1

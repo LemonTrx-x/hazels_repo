@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 103
   itemName: Youth Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: 9eb2ec27760380a4f8e993b92aa9a091, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1

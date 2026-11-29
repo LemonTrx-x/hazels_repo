@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 107
   itemName: Invisibility Potion
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 5363969168563268372, guid: 753a3ae5dae740a4abbb1994415d6a71, type: 3}
   maxStock: 1
   shopStock: 5
   isFinished: 1
