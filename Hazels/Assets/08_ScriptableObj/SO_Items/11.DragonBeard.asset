@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 11
   itemName: Dragon Beard
   icon: {fileID: 21300000, guid: c89bd1f5fceecfa45bc6e4bdbd3ad4c3, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: 33b8185c810b098449b2d10cfaacaee3, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 0

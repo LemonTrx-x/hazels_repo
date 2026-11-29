@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 1201
   itemName: Melted Magma Sphere
   icon: {fileID: 21300000, guid: ce61c973a64762f4abc93413c9a847ab, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: 7bb6c48b9eb993a4b93084493ebb324c, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 1

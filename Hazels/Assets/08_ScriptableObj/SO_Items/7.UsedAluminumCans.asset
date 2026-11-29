@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 7
   itemName: Used Aluminum Cans
   icon: {fileID: 21300000, guid: 94e0f76ea49a609458c2b1a4a897918a, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: f260910fa2ac6a648ac5161879ffbca9, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 0

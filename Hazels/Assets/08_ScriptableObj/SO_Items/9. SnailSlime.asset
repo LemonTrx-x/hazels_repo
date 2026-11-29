@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 9
   itemName: Snail Slime
   icon: {fileID: 21300000, guid: 120db3378a46cec498c82d32ce7f1ded, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: 1a0da5f342050eb4582c861959f29ebd, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 1

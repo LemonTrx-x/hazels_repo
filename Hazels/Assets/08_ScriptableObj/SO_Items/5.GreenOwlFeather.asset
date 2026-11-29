@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 5
   itemName: Green Owl Feather
   icon: {fileID: 21300000, guid: 4c972c3c3263dd04cba29e4722399193, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: 2bc98e1f14ed1964dbc19279d6959eae, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 1

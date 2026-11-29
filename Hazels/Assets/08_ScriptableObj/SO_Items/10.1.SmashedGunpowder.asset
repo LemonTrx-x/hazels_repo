@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 1001
   itemName: Smashed Gunpowder
   icon: {fileID: 21300000, guid: 2a43cdd6e648c494dba1d9bb5149079a, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: 42a7d2297955daa4990ac93030ba0e2c, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 1

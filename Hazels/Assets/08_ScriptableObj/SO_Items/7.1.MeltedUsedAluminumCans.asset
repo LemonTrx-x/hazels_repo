@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 71
   itemName: Melted Used Aluminum Cans
   icon: {fileID: 21300000, guid: 94e0f76ea49a609458c2b1a4a897918a, type: 3}
-  prefab: {fileID: 0}
+  prefab: {fileID: 8227894604409955964, guid: e718824d801b3ca4a88130512e4860dd, type: 3}
   maxStock: 10
   shopStock: 5
   isFinished: 1
