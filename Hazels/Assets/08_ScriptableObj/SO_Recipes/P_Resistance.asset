@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96ecc24d6827d9c4f805274ec6b8d15a, type: 3}
+  m_Name: P_Resistance
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  requiredMaterials:
+  - {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
+  - {fileID: 11400000, guid: 6f9e428384c71154393ff31b49f5ccd0, type: 2}
+  potion: {fileID: 11400000, guid: e6f61c03709d3534da3bbcae8a9bc1d3, type: 2}

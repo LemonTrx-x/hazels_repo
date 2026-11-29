@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72fa2cf93ea5bb4789309f7bfd25ec5, type: 3}
+  m_Name: 103.YouthP
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 103
+  itemName: Youth Potion
+  icon: {fileID: 0}
+  prefab: {fileID: 0}
+  maxStock: 1
+  shopStock: 5
+  isFinished: 1
+  nextStage: {fileID: 0}
+  minigame: 0
+  info: Adds years to your life.
+  frase: I'm oldn't
+  recipe: {fileID: 11400000, guid: e90f34fc4502712408ca0b4a4a0c1918, type: 2}
+  price: 0
