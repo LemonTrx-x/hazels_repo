@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -66,8 +65,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (scoreText != null) scoreText.text = "SCORE: " + score.ToString();
-        if (coinsText != null) coinsText.text = "COINS: " + coins.ToString();
+        if (scoreText != null) scoreText.text = score.ToString();
+        if (coinsText != null) coinsText.text = coins.ToString();
         if (dayText != null) dayText.text = "DAY: " + dayInGame.ToString();
     }
 
