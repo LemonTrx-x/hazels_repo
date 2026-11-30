@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ecc24d6827d9c4f805274ec6b8d15a, type: 3}
   m_Name: P_Strength
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  requiredMats:
+  - material: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
+    materialAmount: 1
   requiredMaterials:
   - {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
   potion: {fileID: 11400000, guid: dd793f70960b93f42b9db5e412c3aab1, type: 2}

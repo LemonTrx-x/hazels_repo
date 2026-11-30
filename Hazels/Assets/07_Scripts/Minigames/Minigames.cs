@@ -292,31 +292,30 @@ public class Minigames : MonoBehaviour
 
         bool recipeFound = false;
 
-        //Check all the recipes
-        for (int i = 0; i < allRecipes.Count; i++)
+        foreach (RecipeData recipe in allRecipes)
         {
             //Temporal copy to evaluate this recipe without destroying the original
             List<ItemData> tempItemsToCheck = new List<ItemData>(itemsToCheck);
 
             //Verify if the amount of ingridients matches
-            if (tempItemsToCheck.Count == allRecipes[i].requiredMaterials.Count)
+            if (tempItemsToCheck.Count == recipe.requiredMats.Length)
             {
                 int matches = 0;
 
-                foreach (ItemData item in allRecipes[i].requiredMaterials)
+                foreach (RecipeData.RequiredMat mat in recipe.requiredMats)
                 {
-                    if (tempItemsToCheck.Contains(item))
+                    if (tempItemsToCheck.Contains(mat.material))
                     {
                         matches++;
-                        tempItemsToCheck.Remove(item); //Remove from temporal copy
+                        tempItemsToCheck.Remove(mat.material); //Remove from temporal copy
                     }
                 }
 
                 //If all ingredients match the recipe
-                if (matches == allRecipes[i].requiredMaterials.Count)
+                if (matches == recipe.requiredMats.Length)
                 {
                     //Create potion
-                    GameObject newPotion = Instantiate(allRecipes[i].potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+                    GameObject newPotion = Instantiate(recipe.potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
                     newPotion.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
 
                     AudioManager.Instance.PlaySFX(7); //PUFF

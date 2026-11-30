@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ecc24d6827d9c4f805274ec6b8d15a, type: 3}
   m_Name: P_Resistance
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  requiredMats:
+  - material: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
+    materialAmount: 1
+  - material: {fileID: 11400000, guid: 6f9e428384c71154393ff31b49f5ccd0, type: 2}
+    materialAmount: 1
   requiredMaterials:
   - {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
   - {fileID: 11400000, guid: 6f9e428384c71154393ff31b49f5ccd0, type: 2}

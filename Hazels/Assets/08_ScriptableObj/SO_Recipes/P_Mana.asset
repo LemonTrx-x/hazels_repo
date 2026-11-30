@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96ecc24d6827d9c4f805274ec6b8d15a, type: 3}
   m_Name: P_Mana
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  requiredMats:
+  - material: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
+    materialAmount: 1
+  - material: {fileID: 11400000, guid: 502713fb4a4427f40bd56d5b2686a587, type: 2}
+    materialAmount: 1
   requiredMaterials:
   - {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
   - {fileID: 11400000, guid: 502713fb4a4427f40bd56d5b2686a587, type: 2}
