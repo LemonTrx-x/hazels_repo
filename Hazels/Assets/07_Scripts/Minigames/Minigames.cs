@@ -239,12 +239,12 @@ public class Minigames : MonoBehaviour
     {
         bool hasFinishedItems = false;
 
-        for (int i = 0; i < chestSlots.Count; i++)
+        //Iterate BACKWARDS so RemoveAt doesn't skip elements
+        for (int i = chestSlots.Count - 1; i >= 0; i--)
         {
             ItemData item = chestSlots[i].itemData;
 
             if (item == null) continue;
-
             if (item.minigame != currentMinigame) continue;
 
             if (!item.isFinished)
@@ -253,11 +253,10 @@ public class Minigames : MonoBehaviour
                 {
                     GameObject newStage = Instantiate(item.nextStage.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
                     newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
-
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
                     chestSlots[i].ClearItem();
-                    chestSlots.RemoveAt(i);
+                    chestSlots.RemoveAt(i); //Remove this line if chestSlots holds the chest's fixed slots
                 }
             }
 
@@ -265,7 +264,6 @@ public class Minigames : MonoBehaviour
             {
                 hasFinishedItems = true;
             }
-            
         }
 
         if (hasFinishedItems)
@@ -274,19 +272,18 @@ public class Minigames : MonoBehaviour
         }
     }
 
-    //Method for checking whether a given list matches this pattern (regardless of the order)
     public void CookPotions()
     {
         itemsToCheck.Clear();
 
-        //Add items in chest to itemsToCheck list
-        for (int i = 0; i < chestSlots.Count; i++)
+        //Iterate BACKWARDS (order doesn't matter when comparing recipes)
+        for (int i = chestSlots.Count - 1; i >= 0; i--)
         {
             if (chestSlots[i].itemData != null)
             {
                 itemsToCheck.Add(chestSlots[i].itemData);
                 chestSlots[i].ClearItem();
-                chestSlots.RemoveAt(i);
+                chestSlots.RemoveAt(i); //Remove this line if chestSlots holds the chest's fixed slots
             }
         }
 
@@ -294,43 +291,43 @@ public class Minigames : MonoBehaviour
 
         foreach (RecipeData recipe in allRecipes)
         {
-            //Temporal copy to evaluate this recipe without destroying the original
-            List<ItemData> tempItemsToCheck = new List<ItemData>(itemsToCheck);
-
-            //Verify if the amount of ingridients matches
-            if (tempItemsToCheck.Count == recipe.requiredMats.Length)
+            if (MatchesRecipe(recipe, itemsToCheck))
             {
-                int matches = 0;
+                //Create potion
+                GameObject newPotion = Instantiate(recipe.potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+                newPotion.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+                AudioManager.Instance.PlaySFX(7); //PUFF
 
-                foreach (RecipeData.RequiredMat mat in recipe.requiredMats)
-                {
-                    if (tempItemsToCheck.Contains(mat.material))
-                    {
-                        matches++;
-                        tempItemsToCheck.Remove(mat.material); //Remove from temporal copy
-                    }
-                }
-
-                //If all ingredients match the recipe
-                if (matches == recipe.requiredMats.Length)
-                {
-                    //Create potion
-                    GameObject newPotion = Instantiate(recipe.potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-                    newPotion.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
-
-                    AudioManager.Instance.PlaySFX(7); //PUFF
-
-                    recipeFound = true;
-                    break; //End search because we found the correct recipe
-                }
+                recipeFound = true;
+                break; //Stop searching, we found the correct recipe
             }
         }
 
-        //If no recipe matches, items go to store
+        //If no recipe matches, items go to the shop
         if (!recipeFound && itemsToCheck.Count > 0)
         {
             AddItemToShop(itemsToCheck);
         }
+    }
+
+    //Returns true if the items match the recipe EXACTLY (regardless of order)
+    private bool MatchesRecipe(RecipeData recipe, List<ItemData> items)
+    {
+        List<ItemData> temp = new List<ItemData>(items);
+
+        foreach (RecipeData.RequiredMat mat in recipe.requiredMats)
+        {
+            int amount = Mathf.Max(1, mat.materialAmount); //0 (default value) counts as 1
+
+            for (int i = 0; i < amount; i++)
+            {
+                //List.Remove returns false if the material isn't there (or none are left)
+                if (!temp.Remove(mat.material)) return false;
+            }
+        }
+
+        //If there are leftover items, it's not this recipe
+        return temp.Count == 0;
     }
 
     public void AddItemToShop(List<ItemData> itemsToCheck)

@@ -30089,8 +30089,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minigame4
   interactMinigame: {fileID: 1667474756}
-  divideAmount: 50
-  difficultDivideAmount: 25
+  divideAmount: 100
+  difficultDivideAmount: 60
   hand: {fileID: 398843487}
   handFBX: {fileID: 398843487}
   handInitialPos: {fileID: 1804318830}
