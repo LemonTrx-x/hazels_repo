@@ -21,12 +21,12 @@ public class PC : MonoBehaviour
 
         if (coinsText != null)
         {
-            coinsText.text = "COINS: " + GameManager.Instance.coins.ToString();
+            coinsText.text = GameManager.Instance.coins.ToString();
         }
 
         if (scoreText != null)
         {
-            scoreText.text = "SCORE: " + GameManager.Instance.score.ToString();
+            scoreText.text = GameManager.Instance.score.ToString();
         }
     }
 
@@ -34,12 +34,12 @@ public class PC : MonoBehaviour
     {
         if (coinsText != null)
         {
-            coinsText.text = "COINS: " + GameManager.Instance.coins.ToString();
+            coinsText.text = GameManager.Instance.coins.ToString();
         }
 
         if (scoreText != null)
         {
-            scoreText.text = "SCORE: " + GameManager.Instance.score.ToString();
+            scoreText.text = GameManager.Instance.score.ToString();
         }
     }
 

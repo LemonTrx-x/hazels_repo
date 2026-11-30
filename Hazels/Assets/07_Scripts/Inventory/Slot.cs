@@ -11,15 +11,21 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     [HideInInspector] public ItemData itemData;
     [HideInInspector] public int stock;
 
+    public Image nullIcon;
     public Image icon;
     public TextMeshProUGUI stockText;
+
+    private Color iconColor;
 
     public void SetItem(ItemData itemData, int stock)
     {
         this.itemData = itemData;
         this.stock = stock;
 
+        iconColor = icon.color;
         icon.sprite = itemData.icon;
+        icon.color = Color.white;
+
         stockText.text = stock.ToString();
     }
 
@@ -27,7 +33,11 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     {
         itemData = null;
         stock = 0;
-        icon.sprite = null;
+        
+        icon.color = iconColor;
+        if (nullIcon != null) icon.sprite = nullIcon.sprite;
+        else icon.sprite = null;
+
         stockText.text = "";
     }
 
