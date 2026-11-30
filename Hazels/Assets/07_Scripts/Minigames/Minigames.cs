@@ -298,7 +298,7 @@ public class Minigames : MonoBehaviour
             //Temporal copy to evaluate this recipe without destroying the original
             List<ItemData> tempItemsToCheck = new List<ItemData>(itemsToCheck);
 
-            //Verufy if the quantity of ingridients matches
+            //Verify if the amount of ingridients matches
             if (tempItemsToCheck.Count == allRecipes[i].requiredMaterials.Count)
             {
                 int matches = 0;
