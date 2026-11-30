@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class Customer : MonoBehaviour
 {
-    [Header("Costumer")]
+    [Header("Customer")]
     [HideInInspector] public List<ItemData> customerOrder = new List<ItemData>();
 
     public ItemDataBase potionsDataBase;
@@ -13,6 +13,7 @@ public class Customer : MonoBehaviour
     public int orderCoins = 100;
     public int orderScore = 100;
 
+    [Header("Move Customer")]
     public GameObject midPosition;
     public GameObject endPosition;
     public int speed = 2;
@@ -21,7 +22,7 @@ public class Customer : MonoBehaviour
     public bool goodFinish = false;
     public bool badFinish = false;
 
-    [Header("Costumer Lines")]
+    [Header("Customer Lines")]
     public string[] customerLines;
     public string[] goodLines;
     public string[] badLines;
@@ -44,6 +45,16 @@ public class Customer : MonoBehaviour
     {
         MoveToMid();
         MoveToEnd();
+
+        if (goToMid)
+        {
+            transform.GetComponent<Collider>().enabled = false;
+        }
+
+        else
+        {
+            transform.GetComponent<Collider>().enabled = true;
+        }
     }
 
     public void GenerateOrder()

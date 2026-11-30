@@ -21,11 +21,21 @@ public class Merchant : MonoBehaviour
     {
         MoveToMid();
         MoveToEnd();
+
+        if (goToMid)
+        {
+            transform.GetComponent<Collider>().enabled = false;
+        }
+
+        else
+        {
+            transform.GetComponent<Collider>().enabled = true;
+        }
     }
 
     public void OfferItems()
     {
-
+        //Empty until we develop the offering system
     }
 
     public void MoveToMid()
@@ -36,13 +46,13 @@ public class Merchant : MonoBehaviour
         {
             goToMid = false;
         }
-
+        
         if (goToMid == true)
         {
             this.transform.position = Vector3.Lerp(this.transform.position, midPosition.transform.position, speed * Time.deltaTime);
         }
     }
-
+    
     public void MoveToEnd()
     {
         if (finished == true)

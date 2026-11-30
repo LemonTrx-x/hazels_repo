@@ -8,7 +8,10 @@ public class InstantiateCustomer : MonoBehaviour
     public GameObject customerPrefab;
     public GameObject merchantPrefab;
     public float specialChance = 20f;
+    public int newMaxPotions = 1;
+
     float chance;
+    bool merchantReleased;
 
     public int customersLeft = 1;
     public TextMeshProUGUI customersLeftText;
@@ -26,10 +29,18 @@ public class InstantiateCustomer : MonoBehaviour
     {
         if (customer == null && customersLeft > 0)
         {
-            chance = Random.value;
-            GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
+            if (!merchantReleased)
+            {
+                chance = Random.value;
+                GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
 
-            OnInstantiateCustomer(prefabToUse);
+                OnInstantiateCustomer(prefabToUse);
+            }
+
+            else
+            {
+                OnInstantiateCustomer(customerPrefab);
+            }
         }
     }
 
@@ -39,17 +50,27 @@ public class InstantiateCustomer : MonoBehaviour
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
 
-        if (chance <= (specialChance / 100))
+        if (!merchantReleased)
         {
-            newCustomer.GetComponent<Merchant>().midPosition = midPos;
-            newCustomer.GetComponent<Merchant>().endPosition = endPos;
+            if (chance <= (specialChance / 100))
+            {
+                Merchant merchantScript = newCustomer.GetComponent<Merchant>();
+            
+                merchantScript.midPosition = midPos;
+                merchantScript.endPosition = endPos;
+
+                merchantReleased = true;
+            }
         }
 
         else
         {
-            newCustomer.GetComponent<Customer>().hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
-            newCustomer.GetComponent<Customer>().midPosition = midPos;
-            newCustomer.GetComponent<Customer>().endPosition = endPos;
+            Customer customerScript = newCustomer.GetComponent<Customer>();
+            
+            customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+            customerScript.maxPotions = newMaxPotions;
+            customerScript.midPosition = midPos;
+            customerScript.endPosition = endPos;
         }
 
         customer = newCustomer;

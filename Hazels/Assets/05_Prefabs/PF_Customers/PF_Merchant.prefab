@@ -54,7 +54,7 @@ MonoBehaviour:
   goToMid: 0
   finished: 0
   price: 20
-  itemDataBase: {fileID: 0}
+  itemDataBase: {fileID: 11400000, guid: adca0308a15059645932df533dd17684, type: 2}
 --- !u!114 &-4882281471115851926
 MonoBehaviour:
   m_ObjectHideFlags: 0
