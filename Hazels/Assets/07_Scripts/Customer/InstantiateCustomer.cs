@@ -1,3 +1,4 @@
+using System.Net;
 using TMPro;
 using UnityEngine;
 
@@ -50,7 +51,7 @@ public class InstantiateCustomer : MonoBehaviour
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
 
-        if (!merchantReleased)
+        if (specialChance != 0 && !merchantReleased)
         {
             if (chance <= (specialChance / 100))
             {
