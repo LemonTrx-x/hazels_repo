@@ -362,7 +362,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 57.8
+  m_fontSize: 58.2
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -805,10 +805,10 @@ RectTransform:
   - {fileID: 1359712998}
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -396.2256, y: 471}
-  m_SizeDelta: {x: 388.95154, y: 72.928406}
+  m_AnchorMin: {x: 0.6923126, y: 0.4045556}
+  m_AnchorMax: {x: 0.89500004, y: 0.47318524}
+  m_AnchoredPosition: {x: 0.27441406, y: -3}
+  m_SizeDelta: {x: -0.048461914, y: -1.0715942}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &328855332
 MonoBehaviour:
@@ -1024,10 +1024,10 @@ RectTransform:
   - {fileID: 2080639309}
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 543, y: -245.1936}
-  m_SizeDelta: {x: 561.9004, y: 157.81702}
+  m_AnchorMin: {x: 0.13800001, y: 0.70374084}
+  m_AnchorMax: {x: 0.42943752, y: 0.84000003}
+  m_AnchoredPosition: {x: -1.5, y: 1.3063965}
+  m_SizeDelta: {x: 2.9003906, y: 10.817017}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &363226614
 MonoBehaviour:
@@ -1249,7 +1249,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 57.8
+  m_fontSize: 57.6
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4521,7 +4521,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 57.8
+  m_fontSize: 57.85
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4999,10 +4999,10 @@ RectTransform:
   - {fileID: 385579726}
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -396.2256, y: 347}
-  m_SizeDelta: {x: 388.95154, y: 72.928406}
+  m_AnchorMin: {x: 0.6923126, y: 0.28633338}
+  m_AnchorMax: {x: 0.89500004, y: 0.35833338}
+  m_AnchoredPosition: {x: -0.22558594, y: -1}
+  m_SizeDelta: {x: -1.0484619, y: -5.071594}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1355510688
 MonoBehaviour:
@@ -5182,7 +5182,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 57.8
+  m_fontSize: 57.9
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5573,10 +5573,10 @@ RectTransform:
   - {fileID: 101784204}
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -396.2256, y: 218.46423}
-  m_SizeDelta: {x: 388.95154, y: 72.928406}
+  m_AnchorMin: {x: 0.6923126, y: 0.16648151}
+  m_AnchorMax: {x: 0.89500004, y: 0.2372963}
+  m_AnchoredPosition: {x: -0.22558594, y: 0.4642334}
+  m_SizeDelta: {x: -1.0484619, y: -3.0715942}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1610873003
 MonoBehaviour:
@@ -6352,10 +6352,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -0.000015258789, y: 32.1}
-  m_SizeDelta: {x: 904.2734, y: 30.4393}
+  m_AnchorMin: {x: 0.26518747, y: 0.015777778}
+  m_AnchorMax: {x: 0.73600006, y: 0.043407403}
+  m_AnchoredPosition: {x: -1, y: 0.100097656}
+  m_SizeDelta: {x: 0.27337646, y: 0.43930054}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1757426391
 MonoBehaviour:
@@ -6814,10 +6814,10 @@ RectTransform:
   - {fileID: 1220546255}
   m_Father: {fileID: 505196068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -396.2256, y: 98.46423}
-  m_SizeDelta: {x: 388.95154, y: 72.928406}
+  m_AnchorMin: {x: 0.6923126, y: 0.058222223}
+  m_AnchorMax: {x: 0.89500004, y: 0.12770371}
+  m_AnchoredPosition: {x: -0.22558594, y: -2.0357666}
+  m_SizeDelta: {x: -1.0484619, y: -2.0715942}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1946202255
 MonoBehaviour:
@@ -6998,10 +6998,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f20b933a076269e43860a3109b32a701, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BtnManager
+  playerPanel: {fileID: 0}
+  toDoList: {fileID: 0}
+  customersLeft: {fileID: 0}
   optionsPanel: {fileID: 202570690}
   settignsScroll: {fileID: 0}
   bookPanel: {fileID: 0}
   bookInfo: {fileID: 0}
+  bookIcon: {fileID: 0}
   materialsPanel: {fileID: 0}
   materialsTemplate: {fileID: 0}
   potionsScroll: {fileID: 0}
