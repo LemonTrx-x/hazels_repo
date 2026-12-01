@@ -94,19 +94,20 @@ public class Minigames : MonoBehaviour
     {
         if (GameManager.Instance.inMinigame || GameManager.Instance.inPC || GameManager.Instance.inMenu)
         {
-            playerPanel.SetActive(false);
-            toDoList.SetActive(false);
-            customersLeft.SetActive(false);
+            if (playerPanel != null) playerPanel.SetActive(false);
+            if (toDoList != null) toDoList.SetActive(false);
+            if (customersLeft != null) customersLeft.SetActive(false);
 
-            if (!GameManager.Instance.inMenu) hotBar.SetActive(false);
+            if (!GameManager.Instance.inMenu) 
+                if (hotBar != null) hotBar.SetActive(false);
         }
         
         else
         {
-            playerPanel.SetActive(true);
-            hotBar.SetActive(true);
-            toDoList.SetActive(true);
-            customersLeft.SetActive(false);
+            if (playerPanel != null) playerPanel.SetActive(true);
+            if (hotBar != null) hotBar.SetActive(true);
+            if (toDoList != null) toDoList.SetActive(true);
+            if (customersLeft != null) customersLeft.SetActive(true);
         }
     }
 
@@ -236,10 +237,13 @@ public class Minigames : MonoBehaviour
             chestSlots[i].ClearItem();
         }
 
-        GameObject newStage = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-        newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+        if (objSpawn != null)
+        {
+            GameObject newStage = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+            newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
 
-        AudioManager.Instance.PlaySFX(7); //PUFF
+            AudioManager.Instance.PlaySFX(7); //PUFF
+        }
     }
 
     public void CookMaterials()

@@ -57,7 +57,7 @@ public class Pointer : MonoBehaviour
     {
         if (other.CompareTag("Obj"))
         {
-            pointer.GetComponent<Image>().sprite = originalSpr;
+            ReturnToOriginal();
 
             if (objOutline != null)
             {
@@ -65,5 +65,10 @@ public class Pointer : MonoBehaviour
                 objOutline = null;
             }
         }
+    }
+
+    public void ReturnToOriginal()
+    {
+        pointer.GetComponent<Image>().sprite = originalSpr;
     }
 }

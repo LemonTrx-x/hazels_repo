@@ -19,6 +19,7 @@ public class BtnManager : MonoBehaviour
     [Header("Book")]
     public GameObject bookPanel;
     public GameObject bookInfo;
+    public GameObject bookIcon;
 
     public GameObject materialsPanel;
     public TextMeshProUGUI materialsTemplate;
@@ -165,11 +166,17 @@ public class BtnManager : MonoBehaviour
                 if (bookPanel.activeSelf)
                 {
                     GameManager.Instance.inMenu = true;
+
+                    Minigames.Instance.HandlePlayerUI();
+                    bookIcon.SetActive(false);
                 }
 
                 else
                 {
                     GameManager.Instance.inMenu = false;
+
+                    Minigames.Instance.HandlePlayerUI();
+                    bookIcon.SetActive(true);
                 }
             }
         }

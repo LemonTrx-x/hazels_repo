@@ -13,7 +13,6 @@ public class OpenUI : InteractiveObj
         {
             InventoryManager.Instance.inventoryUI = newInventoryUI;
             InventoryManager.Instance.HandleInventoryUI();
-            Minigames.Instance.HandlePlayerUI();
         }
     }
 }

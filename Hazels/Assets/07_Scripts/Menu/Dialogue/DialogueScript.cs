@@ -13,11 +13,6 @@ public class DialogueScript : MonoBehaviour
 
     public int index;
 
-    void Update()
-    {
-        ChangeSkipText();
-    }
-
     public void NextDialogue(InputAction.CallbackContext callbackContext)
     {
         if (callbackContext.performed && GameManager.Instance.inDialogue)
@@ -70,19 +65,6 @@ public class DialogueScript : MonoBehaviour
         {
             dialoguePanel.SetActive(false);
             GameManager.Instance.inDialogue = false;
-        }
-    }
-
-    public void ChangeSkipText()
-    {
-        if (GameManager.Instance.input.currentControlScheme == "Gamepad")
-        {
-            skipText.text = "B";
-        }
-
-        else
-        {
-            skipText.text = "Space";
         }
     }
 }
