@@ -2149,6 +2149,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirtualMouseScale
   canvasRectTransform: {fileID: 539150208}
+  virtualMouseInput: {fileID: 2143928052}
+  referenceResolution: {x: 1920, y: 1080}
+  matchWidthOrHeight: 0.5
+  baseScale: 1
 --- !u!114 &2143928052
 MonoBehaviour:
   m_ObjectHideFlags: 0

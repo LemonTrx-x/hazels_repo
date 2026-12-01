@@ -248,6 +248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 2837877}
   stockText: {fileID: 470259659}
 --- !u!114 &5781318
@@ -6862,6 +6863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 1866569442}
   stockText: {fileID: 786353519}
 --- !u!114 &482611723
@@ -7245,6 +7247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 698517354}
   stockText: {fileID: 1946314628}
 --- !u!114 &529528254
@@ -7499,10 +7502,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f20b933a076269e43860a3109b32a701, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BtnManager
+  playerPanel: {fileID: 0}
+  toDoList: {fileID: 0}
+  customersLeft: {fileID: 0}
   optionsPanel: {fileID: 1833293775}
   settignsScroll: {fileID: 1123515622}
   bookPanel: {fileID: 1906466629}
   bookInfo: {fileID: 1737430966}
+  bookIcon: {fileID: 0}
   materialsPanel: {fileID: 1937371449}
   materialsTemplate: {fileID: 1757315245}
   potionsScroll: {fileID: 465974570}
@@ -11496,6 +11503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 1874535453}
   stockText: {fileID: 1336040443}
 --- !u!114 &891403341
@@ -11912,16 +11920,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80f1e0e7ddcd8fd4c8a35f78bf514ba8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateCostumer
+  hotBarPlayer: {fileID: 1915247549}
   spawn: {fileID: 1306485715}
+  midPos: {fileID: 465450519}
+  endPos: {fileID: 1649565495}
   customer: {fileID: 0}
-  customerPrefab: {fileID: 1597416547028590447, guid: ee093bd604111254dbb3580d76d2d5bb, type: 3}
+  customersPrefabs: []
   merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
   specialChance: 0
   customersLeft: 1
   customersLeftText: {fileID: 1085441826}
-  hotBarPlayer: {fileID: 1915247549}
-  midPos: {fileID: 465450519}
-  endPos: {fileID: 1649565495}
+  newMaxPotions: 1
 --- !u!1 &975939413
 GameObject:
   m_ObjectHideFlags: 0
@@ -13961,6 +13970,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirtualMouseScale
   canvasRectTransform: {fileID: 368583242}
+  virtualMouseInput: {fileID: 1099354795}
+  referenceResolution: {x: 1920, y: 1080}
+  matchWidthOrHeight: 0.5
+  baseScale: 1
 --- !u!114 &1099354795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23005,6 +23018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 1906423508}
   stockText: {fileID: 1676891226}
 --- !u!114 &1829905992
@@ -25044,16 +25058,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3583fac214c56b8489b193714129465d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minigames
+  min2: {fileID: 0}
+  min4: {fileID: 0}
   player: {fileID: 1486918749}
   playerPanel: {fileID: 1657332764}
   hotBar: {fileID: 1915247549}
-  toDoList0: {fileID: 999543371}
-  toDoList1: {fileID: 1085441824}
-  toDoList2: {fileID: 1245632637}
-  cameraPlayer: {fileID: 330585543}
+  toDoList: {fileID: 0}
+  customersLeft: {fileID: 0}
+  moveCameraPlayerScript: {fileID: 0}
   newCameraParent: {fileID: 0}
-  oldCameraParent: {fileID: 876918856}
-  camSpeed: 5
   objSpawn: {fileID: 0}
   spawnForce: 200
   chestSlots: []
@@ -25063,10 +25076,15 @@ MonoBehaviour:
   sameItems: 0
   progressSliderObj: {fileID: 444190371}
   progressSlider: {fileID: 444190373}
+  timerSliderObj: {fileID: 0}
+  timerSlider: {fileID: 0}
+  timerMaxTime: 100
+  subtractTimer: 0.1
   progress: 0
   maxProgress: 0
   currentMinigame: 0
   potionMade: 0
+  burnedItem: {fileID: 0}
 --- !u!1 &1951041916
 GameObject:
   m_ObjectHideFlags: 0
