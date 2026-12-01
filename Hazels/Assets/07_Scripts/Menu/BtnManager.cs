@@ -206,13 +206,16 @@ public class BtnManager : MonoBehaviour
                     {
                         materialsTemplate.text = "";
 
-                        for (int i = 0; i < btnInfo.itemData.recipe.requiredMaterials.Count; i++)
+                        for (int i = 0; i < btnInfo.itemData.recipe.requiredMats.Length; i++)
                         {
-                            materialsTemplate.text += btnInfo.itemData.recipe.requiredMaterials[i].itemName;
+                            materialsTemplate.text += "x";
+                            materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].materialAmount;
+                            materialsTemplate.text += " ";
+                            materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
 
                             if (i < btnInfo.itemData.recipe.requiredMaterials.Count - 1)
                             {
-                                materialsTemplate.text += ", ";
+                                materialsTemplate.text += "\n";
                             }
                         }
                     }
