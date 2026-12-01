@@ -42,7 +42,7 @@ public class Book : MonoBehaviour
 
             EntryTemplate entryScript = newPotionEntry.GetComponent<EntryTemplate>();
 
-            if (entryScript.objId != null) entryScript.objId.text = potionsDataBase.items[i].id.ToString();
+            if (entryScript.objId != null) entryScript.objId.text = potionsDataBase.items[i].id.ToString() + ".";
             if (entryScript.objName != null) entryScript.objName.text = potionsDataBase.items[i].itemName;
             if (entryScript.objSprite != null) entryScript.objSprite.sprite = potionsDataBase.items[i].icon;
             entryScript.itemData = potionsDataBase.items[i];
@@ -62,7 +62,7 @@ public class Book : MonoBehaviour
 
             EntryTemplate entryScript = newItemEntry.GetComponent<EntryTemplate>();
 
-            if (entryScript.objId != null) entryScript.objId.text = itemsDataBase.items[i].id.ToString();
+            if (entryScript.objId != null) entryScript.objId.text = itemsDataBase.items[i].id.ToString() + ".";
             if (entryScript.objName != null) entryScript.objName.text = itemsDataBase.items[i].itemName;
             if (entryScript.objSprite != null) entryScript.objSprite.sprite = itemsDataBase.items[i].icon;
             entryScript.itemData = itemsDataBase.items[i];
