@@ -9,6 +9,13 @@ public class Minigames : MonoBehaviour
     public Minigame2 min2;
     public Minigame4 min4;
 
+    [System.Serializable]
+    public class ItemsToCheck
+    {
+        public ItemData item;
+        public int itemAmount;
+    }
+
     [Header("Player")]
     public GameObject player;
     
@@ -29,7 +36,7 @@ public class Minigames : MonoBehaviour
     [HideInInspector] public List<Slot> chestSlots = new List<Slot>();
     public List<RecipeData> allRecipes;
     public int sameItems = 0;
-    private List<ItemData> itemsToCheck = new List<ItemData>();
+    private List<ItemsToCheck> itemsToCheck = new List<ItemsToCheck>();
 
     [Header("Minigames")]
     public GameObject progressSliderObj;
@@ -281,7 +288,9 @@ public class Minigames : MonoBehaviour
         {
             if (chestSlots[i].itemData != null)
             {
-                itemsToCheck.Add(chestSlots[i].itemData);
+                //Group items by type: same item -> increase its amount
+                AddToCheckList(itemsToCheck, chestSlots[i].itemData, chestSlots[i].stock);
+
                 chestSlots[i].ClearItem();
                 chestSlots.RemoveAt(i); //Remove this line if chestSlots holds the chest's fixed slots
             }
@@ -310,33 +319,55 @@ public class Minigames : MonoBehaviour
         }
     }
 
-    //Returns true if the items match the recipe EXACTLY (regardless of order)
-    private bool MatchesRecipe(RecipeData recipe, List<ItemData> items)
+    //Adds an item to the list, or increases its amount if it's already there
+    private void AddToCheckList(List<ItemsToCheck> list, ItemData item, int amount)
     {
-        List<ItemData> temp = new List<ItemData>(items);
+        ItemsToCheck entry = list.Find(x => x.item == item);
+
+        if (entry != null)
+        {
+            entry.itemAmount += amount;
+        }
+
+        else
+        {
+            list.Add(new ItemsToCheck { item = item, itemAmount = amount });
+        }
+    }
+
+    //Returns true if the items match the recipe EXACTLY (regardless of order)
+    private bool MatchesRecipe(RecipeData recipe, List<ItemsToCheck> items)
+    {
+        //Group the recipe materials the same way (in case a material appears more than once)
+        List<ItemsToCheck> required = new List<ItemsToCheck>();
 
         foreach (RecipeData.RequiredMat mat in recipe.requiredMats)
         {
             int amount = Mathf.Max(1, mat.materialAmount); //0 (default value) counts as 1
-
-            for (int i = 0; i < amount; i++)
-            {
-                //List.Remove returns false if the material isn't there (or none are left)
-                if (!temp.Remove(mat.material)) return false;
-            }
+            AddToCheckList(required, mat.material, amount);
         }
 
-        //If there are leftover items, it's not this recipe
-        return temp.Count == 0;
+        //Different number of item types -> not this recipe
+        if (required.Count != items.Count) return false;
+
+        //Every required item must be in the chest with the exact same amount
+        foreach (ItemsToCheck req in required)
+        {
+            ItemsToCheck found = items.Find(x => x.item == req.item);
+
+            if (found == null || found.itemAmount != req.itemAmount) return false;
+        }
+
+        return true;
     }
 
-    public void AddItemToShop(List<ItemData> itemsToCheck)
+    public void AddItemToShop(List<ItemsToCheck> items)
     {
-        foreach (ItemData item in itemsToCheck)
+        foreach (ItemsToCheck entry in items)
         {
-            item.shopStock++;
+            entry.item.shopStock += entry.itemAmount;
         }
 
-        itemsToCheck.Clear();
+        items.Clear();
     }
 }
