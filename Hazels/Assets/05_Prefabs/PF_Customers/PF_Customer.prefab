@@ -65,6 +65,7 @@ MonoBehaviour:
   customerLines:
   - Hi!
   - Here is my order!
+  - Hurry up please! I have lots of letters to deliver today!
   goodLines:
   - Thanks for the potion!
   badLines:

@@ -1,25 +1,39 @@
-using System.Net;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class InstantiateCustomer : MonoBehaviour
 {
+    [System.Serializable]
+    public class CustomersPrefabs
+    {
+        public GameObject customerPrefab;
+        public bool released;
+    }
+
+    public GameObject hotBarPlayer;
+
+    [Header("Positions")]
     public Transform spawn;
+    public GameObject midPos;
+    public GameObject endPos;
+
+    [Header("Customers")]
     public GameObject customer = null;
-    public GameObject customerPrefab;
+    public List<CustomersPrefabs> customersPrefabs = new List<CustomersPrefabs>();
+    private GameObject customerPrefab;
+
+    [Header("Merchant")]
     public GameObject merchantPrefab;
     public float specialChance = 20f;
-    public int newMaxPotions = 1;
 
     float chance;
     bool merchantReleased;
 
+    [Header("CustomerData")]
     public int customersLeft = 1;
     public TextMeshProUGUI customersLeftText;
-
-    public GameObject hotBarPlayer;
-    public GameObject midPos;
-    public GameObject endPos;
+    public int newMaxPotions = 1;
 
     void Start()
     {
@@ -30,6 +44,15 @@ public class InstantiateCustomer : MonoBehaviour
     {
         if (customer == null && customersLeft > 0)
         {
+            for (int i = 0; i < customersPrefabs.Count; i++)
+            {
+                if (customersPrefabs[i].released) continue;
+
+                customerPrefab = customersPrefabs[i].customerPrefab;
+                customersPrefabs[i].released = true;
+                break;
+            }
+            
             if (!merchantReleased)
             {
                 chance = Random.value;

@@ -23,6 +23,7 @@ public class Minigames : MonoBehaviour
     public GameObject playerPanel;
     public GameObject hotBar;
     public GameObject toDoList;
+    public GameObject customersLeft;
 
     [Header("Move Camera")]
     public MoveCameraPlayer moveCameraPlayerScript;
@@ -95,6 +96,7 @@ public class Minigames : MonoBehaviour
         {
             playerPanel.SetActive(false);
             toDoList.SetActive(false);
+            customersLeft.SetActive(false);
 
             if (!GameManager.Instance.inMenu) hotBar.SetActive(false);
         }
@@ -104,6 +106,7 @@ public class Minigames : MonoBehaviour
             playerPanel.SetActive(true);
             hotBar.SetActive(true);
             toDoList.SetActive(true);
+            customersLeft.SetActive(false);
         }
     }
 
@@ -149,9 +152,9 @@ public class Minigames : MonoBehaviour
         {
             progressSliderObj.SetActive(true);
             timerSliderObj.SetActive(true);
-            HandlePlayerUI();
 
             GameManager.Instance.inMinigame = true;
+            HandlePlayerUI();
         }
 
         ToDoList.Instance.stepGuide.SetActive(false);
@@ -177,7 +180,6 @@ public class Minigames : MonoBehaviour
         {
             progressSliderObj.SetActive(false);
             timerSliderObj.SetActive(false);
-            HandlePlayerUI();
 
             if (potionMade)
             {
@@ -190,6 +192,8 @@ public class Minigames : MonoBehaviour
             }
 
             GameManager.Instance.inMinigame = false;
+
+            HandlePlayerUI();
 
             ToDoList.Instance.stepGuide.SetActive(true);
         }
