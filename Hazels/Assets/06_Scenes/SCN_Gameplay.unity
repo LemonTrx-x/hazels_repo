@@ -1343,7 +1343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
   nameText: {fileID: 441821172}
   shopStockText: {fileID: 1528322783}
   itemForce: 250
@@ -3227,7 +3227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: d14bfbadf522bd74096d03a39d7ce12f, type: 2}
   nameText: {fileID: 849464535}
   shopStockText: {fileID: 1218746268}
   itemForce: 250
@@ -4805,7 +4805,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: -0.1881388, y: 0.73700005}
   m_AnchorMax: {x: 0.028518386, y: 0.94400007}
-  m_AnchoredPosition: {x: 0.13729858, y: -0.28700256}
+  m_AnchoredPosition: {x: 0.13726807, y: -0.28700256}
   m_SizeDelta: {x: 0.22810364, y: 0.17399979}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &235030136
@@ -6072,10 +6072,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1657332765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 960, y: 540}
-  m_SizeDelta: {x: 25, y: 25}
+  m_AnchorMin: {x: 0.49352086, y: 0.48888886}
+  m_AnchorMax: {x: 0.50625, y: 0.51100004}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &310184849
 MonoBehaviour:
@@ -10620,7 +10620,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 8a72c8cfd4c979a41ae4207454ce754c, type: 2}
   nameText: {fileID: 967593364}
   shopStockText: {fileID: 1811996846}
   itemForce: 250
@@ -11567,7 +11567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 8098225a643f60b42ac92fc19fdae800, type: 2}
   nameText: {fileID: 880644462}
   shopStockText: {fileID: 1199155445}
   itemForce: 250
@@ -14991,7 +14991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 4193e00670da3a94690ef83634973977, type: 2}
   nameText: {fileID: 243446374}
   shopStockText: {fileID: 1651962361}
   itemForce: 250
@@ -17492,7 +17492,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.028518386, y: 0.73700005}
   m_AnchorMax: {x: 0.4045184, y: 0.94400007}
-  m_AnchoredPosition: {x: 0.7799072, y: -0.3899994}
+  m_AnchoredPosition: {x: 0.77993774, y: -0.3899994}
   m_SizeDelta: {x: -1.0252991, y: -0.031200409}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999543373
@@ -17544,7 +17544,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.25
+  m_fontSize: 40.35
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -24574,10 +24574,10 @@ RectTransform:
   - {fileID: 1085441825}
   m_Father: {fileID: 368583242}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -257, y: -196}
-  m_SizeDelta: {x: 420.23926, y: 305.0165}
+  m_AnchorMin: {x: 0.75752085, y: 0.67800003}
+  m_AnchorMax: {x: 0.97452086, y: 0.9584446}
+  m_AnchoredPosition: {x: 0.5, y: 0}
+  m_SizeDelta: {x: 3.2392578, y: 3.01651}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1426858392
 MonoBehaviour:
@@ -26915,7 +26915,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.4
+  m_fontSize: 40.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -30534,7 +30534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: ae0205d833da2274c98cc99f8a2578ce, type: 2}
   nameText: {fileID: 144223951}
   shopStockText: {fileID: 2091395374}
   itemForce: 250
@@ -31955,7 +31955,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 01fc16113075be54082ae57fbb0fb5b3, type: 2}
   nameText: {fileID: 860557826}
   shopStockText: {fileID: 1487244346}
   itemForce: 250
@@ -33609,7 +33609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 1aee9e1b1af21424eb7269e221781e79, type: 2}
   nameText: {fileID: 892643740}
   shopStockText: {fileID: 1065394347}
   itemForce: 250
@@ -34888,7 +34888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 58f7a4f347103ab46b85414aded77974, type: 2}
   nameText: {fileID: 1621850983}
   shopStockText: {fileID: 1511263592}
   itemForce: 250
@@ -35378,10 +35378,10 @@ RectTransform:
   - {fileID: 1829905990}
   m_Father: {fileID: 368583242}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 960, y: 129}
-  m_SizeDelta: {x: 272.74, y: 141.5652}
+  m_AnchorMin: {x: 0.42860422, y: 0.05470371}
+  m_AnchorMax: {x: 0.57143754, y: 0.18248151}
+  m_AnchoredPosition: {x: 0, y: 1}
+  m_SizeDelta: {x: -1.2600098, y: 3.5652008}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1915247551
 MonoBehaviour:
@@ -38571,7 +38571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
   nameText: {fileID: 914748346}
   shopStockText: {fileID: 190401208}
   itemForce: 250
@@ -40792,7 +40792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 739463163}
-  item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+  item: {fileID: 11400000, guid: b89e1e2ca6a668a4b888df89eb8f3e45, type: 2}
   nameText: {fileID: 910461735}
   shopStockText: {fileID: 1614968504}
   itemForce: 250
