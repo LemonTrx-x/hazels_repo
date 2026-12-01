@@ -22,9 +22,7 @@ public class Minigames : MonoBehaviour
     [Header("Player UI")]
     public GameObject playerPanel;
     public GameObject hotBar;
-    public GameObject toDoList0;
-    public GameObject toDoList1;
-    public GameObject toDoList2;
+    public GameObject toDoList;
 
     [Header("Move Camera")]
     public MoveCameraPlayer moveCameraPlayerScript;
@@ -88,7 +86,6 @@ public class Minigames : MonoBehaviour
         CheckProgress();
         CheckTimer();
 
-        HandlePlayerUI();
         HandlePlayerInMinigame();
     }
 
@@ -97,9 +94,7 @@ public class Minigames : MonoBehaviour
         if (GameManager.Instance.inMinigame || GameManager.Instance.inPC || GameManager.Instance.inMenu)
         {
             playerPanel.SetActive(false);
-            toDoList0.SetActive(false);
-            toDoList1.SetActive(false);
-            toDoList2.SetActive(false);
+            toDoList.SetActive(false);
 
             if (!GameManager.Instance.inMenu) hotBar.SetActive(false);
         }
@@ -108,9 +103,7 @@ public class Minigames : MonoBehaviour
         {
             playerPanel.SetActive(true);
             hotBar.SetActive(true);
-            toDoList0.SetActive(true);
-            toDoList1.SetActive(true);
-            toDoList2.SetActive(true);
+            toDoList.SetActive(true);
         }
     }
 
@@ -156,6 +149,8 @@ public class Minigames : MonoBehaviour
         {
             progressSliderObj.SetActive(true);
             timerSliderObj.SetActive(true);
+            HandlePlayerUI();
+
             GameManager.Instance.inMinigame = true;
         }
 
@@ -182,6 +177,7 @@ public class Minigames : MonoBehaviour
         {
             progressSliderObj.SetActive(false);
             timerSliderObj.SetActive(false);
+            HandlePlayerUI();
 
             if (potionMade)
             {
@@ -259,7 +255,10 @@ public class Minigames : MonoBehaviour
                 if (item.nextStage != null)
                 {
                     GameObject newStage = Instantiate(item.nextStage.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+
+                    newStage.GetComponent<TakeItem>().stock = chestSlots[i].stock;
                     newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
                     chestSlots[i].ClearItem();

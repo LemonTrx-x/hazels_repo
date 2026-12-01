@@ -52,6 +52,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "ToggleToDoList",
+                    "type": "Button",
+                    "id": "fce66a78-d154-4c23-9487-f91c61b6a539",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "0806ffcb-b639-4962-9cd2-9e428488c981",
@@ -317,6 +326,28 @@
                     "processors": "",
                     "groups": ";Mouse&Keyboard",
                     "action": "SmashMinigame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c016962b-e2d0-415c-92bf-aeabadd5f9fd",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Mouse&Keyboard",
+                    "action": "ToggleToDoList",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fbadd4e0-37ef-4f34-ad86-f1504401997e",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "ToggleToDoList",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

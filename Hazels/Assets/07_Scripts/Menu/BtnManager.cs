@@ -1,11 +1,17 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class BtnManager : MonoBehaviour
 {
+    [Header("ToDoList")]
+    public GameObject playerPanel;
+    public GameObject toDoList;
+    public GameObject customersLeft;
+    
     [Header("Options")]
     public GameObject optionsPanel;
     public GameObject settignsScroll;
@@ -226,6 +232,22 @@ public class BtnManager : MonoBehaviour
         bookInfo.SetActive(false);
         materialsPanel.SetActive(false);
         itemsScroll.SetActive(true);
+    }
+
+    public void ToggleToDoList(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.performed)
+        {
+            if (GameManager.Instance.inDialogue || 
+                GameManager.Instance.inMenu || 
+                GameManager.Instance.inMinigame || 
+                GameManager.Instance.inPC || 
+                GameManager.Instance.isGamePaused)
+                return;
+            
+            toDoList.SetActive(!toDoList.activeSelf);
+            customersLeft.SetActive(!customersLeft.activeSelf);
+        }
     }
 
     //For the prototype
