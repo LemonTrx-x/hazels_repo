@@ -6,14 +6,14 @@ public class InstantiateObj : MonoBehaviour
 {
     public Transform spawn;
     public ItemData item;
-    public Image nameText;
+    public Image itemIcon;
     public TextMeshProUGUI shopStockText;
 
     public int itemForce = 250;
 
     void Start()
     {
-        if (item != null) nameText.sprite = item.icon;
+        if (item != null) itemIcon.sprite = item.icon; itemIcon.preserveAspect = true;
     }
 
     void Update()
