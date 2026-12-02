@@ -31,7 +31,7 @@ public class InstantiateObj : MonoBehaviour
 
             newItem = Instantiate(item.prefab, spawn.position, spawn.rotation);
 
-            newItem.GetComponent<Rigidbody>().AddForce(spawn.forward * itemForce);
+            newItem.GetComponent<Rigidbody>().AddForce(spawn.up * itemForce);
 
             item.shopStock--;
             ToDoList.Instance.materialsTaken = true;
