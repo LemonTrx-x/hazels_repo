@@ -1,6 +1,6 @@
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
+using UnityEngine.UI;
 using UnityEngine;
 
 public class ToDoList : MonoBehaviour
@@ -86,6 +86,7 @@ public class ToDoList : MonoBehaviour
 
         MoveStepGuide();
         LevitateObj();
+        HandleStepGuideSprite();
     }
 
     public void ChangeState(PlayerState newState)
@@ -237,6 +238,17 @@ public class ToDoList : MonoBehaviour
     {
         float newY = stepGuide.transform.position.y + Mathf.Sin(Time.time * speed) * amplitude;
         stepGuide.transform.position = new Vector3(stepGuide.transform.position.x, newY, stepGuide.transform.position.z);
+    }
+
+    void HandleStepGuideSprite()
+    {
+        if (stepGuideSprite == null) return;
+
+        SpriteRenderer sprite = stepGuideSprite.GetComponent<SpriteRenderer>();
+
+        if (GameManager.Instance.inDialogue) sprite.enabled = false;
+
+        else sprite.enabled = true;
     }
 
     void MoveStepGuide()

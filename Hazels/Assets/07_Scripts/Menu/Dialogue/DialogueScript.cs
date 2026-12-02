@@ -35,8 +35,9 @@ public class DialogueScript : MonoBehaviour
         index = 0;
         dialogueText.text = string.Empty;
 
-        dialoguePanel.SetActive(true);
         GameManager.Instance.inDialogue = true;
+        UIManager.Instance.HandlePlayerUI();
+        dialoguePanel.SetActive(true);
         StartCoroutine(WriteLine());
     }
 
@@ -65,6 +66,7 @@ public class DialogueScript : MonoBehaviour
         {
             dialoguePanel.SetActive(false);
             GameManager.Instance.inDialogue = false;
+            UIManager.Instance.HandlePlayerUI();
         }
     }
 }

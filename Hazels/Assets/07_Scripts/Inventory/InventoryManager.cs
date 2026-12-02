@@ -36,14 +36,14 @@ public class InventoryManager : MonoBehaviour
         {
             GameManager.Instance.inMenu = true;
 
-            Minigames.Instance.HandlePlayerUI();
+            UIManager.Instance.HandlePlayerUI();
         }
 
         else
         {
             GameManager.Instance.inMenu = false;
 
-            Minigames.Instance.HandlePlayerUI();
+            UIManager.Instance.HandlePlayerUI();
         }
     }
 }

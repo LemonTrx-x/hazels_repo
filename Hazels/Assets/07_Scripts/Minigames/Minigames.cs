@@ -18,12 +18,6 @@ public class Minigames : MonoBehaviour
 
     [Header("Player")]
     public GameObject player;
-    
-    [Header("Player UI")]
-    public GameObject playerPanel;
-    public GameObject hotBar;
-    public GameObject toDoList;
-    public GameObject customersLeft;
 
     [Header("Move Camera")]
     public MoveCameraPlayer moveCameraPlayerScript;
@@ -90,31 +84,10 @@ public class Minigames : MonoBehaviour
         HandlePlayerInMinigame();
     }
 
-    public void HandlePlayerUI()
-    {
-        if (GameManager.Instance.inMinigame || GameManager.Instance.inPC || GameManager.Instance.inMenu)
-        {
-            if (playerPanel != null) playerPanel.SetActive(false);
-            if (toDoList != null) toDoList.SetActive(false);
-            if (customersLeft != null) customersLeft.SetActive(false);
-
-            if (!GameManager.Instance.inMenu) 
-                if (hotBar != null) hotBar.SetActive(false);
-        }
-        
-        else
-        {
-            if (playerPanel != null) playerPanel.SetActive(true);
-            if (hotBar != null) hotBar.SetActive(true);
-            if (toDoList != null) toDoList.SetActive(true);
-            if (customersLeft != null) customersLeft.SetActive(true);
-        }
-    }
-
     public void HandlePlayerInMinigame()
     {
         List<ShowHandObj> handList = new List<ShowHandObj>();
-        handList.AddRange(hotBar.GetComponentsInChildren<ShowHandObj>());
+        handList.AddRange(UIManager.Instance.hotBar.GetComponentsInChildren<ShowHandObj>());
 
         for (int i = 0; i < handList.Count; i++)
         {
@@ -155,7 +128,7 @@ public class Minigames : MonoBehaviour
             timerSliderObj.SetActive(true);
 
             GameManager.Instance.inMinigame = true;
-            HandlePlayerUI();
+            UIManager.Instance.HandlePlayerUI();
         }
 
         ToDoList.Instance.stepGuide.SetActive(false);
@@ -194,7 +167,7 @@ public class Minigames : MonoBehaviour
 
             GameManager.Instance.inMinigame = false;
 
-            HandlePlayerUI();
+            UIManager.Instance.HandlePlayerUI();
 
             ToDoList.Instance.stepGuide.SetActive(true);
         }

@@ -159,7 +159,7 @@ public class BtnManager : MonoBehaviour
         {
             if (!(GameManager.Instance.inMinigame || GameManager.Instance.isGamePaused))
             {
-                AudioManager.Instance.PlaySFX(1); //BtnClicked
+                AudioManager.Instance.PlaySFX(2); //Book
 
                 bookPanel.SetActive(!bookPanel.activeSelf);
 
@@ -167,7 +167,7 @@ public class BtnManager : MonoBehaviour
                 {
                     GameManager.Instance.inMenu = true;
 
-                    Minigames.Instance.HandlePlayerUI();
+                    UIManager.Instance.HandlePlayerUI();
                     bookIcon.SetActive(false);
                 }
 
@@ -175,10 +175,19 @@ public class BtnManager : MonoBehaviour
                 {
                     GameManager.Instance.inMenu = false;
 
-                    Minigames.Instance.HandlePlayerUI();
+                    UIManager.Instance.HandlePlayerUI();
                     bookIcon.SetActive(true);
                 }
             }
+        }
+    }
+
+    //For the PlayerInputSystem
+    public void OnBookKey(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.performed)
+        {
+            Book();
         }
     }
 

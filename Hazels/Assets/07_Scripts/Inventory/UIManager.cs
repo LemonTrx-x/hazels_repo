@@ -7,6 +7,12 @@ public class UIManager : MonoBehaviour
 
     public Image ghostIcon;
 
+    [Header("Player UI")]
+    public GameObject playerPanel;
+    public GameObject hotBar;
+    public GameObject toDoList;
+    public GameObject customersLeft;
+
     void Awake()
     {
         if (Instance == null)
@@ -25,5 +31,31 @@ public class UIManager : MonoBehaviour
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
         InventoryManager.Instance.HandleInventoryUI();
+    }
+
+    public void HandlePlayerUI()
+    {
+        if (GameManager.Instance.inMinigame || 
+            GameManager.Instance.inPC || 
+            GameManager.Instance.inMenu || 
+            GameManager.Instance.inDialogue)
+        {
+            if (playerPanel != null) playerPanel.SetActive(false);
+            if (customersLeft != null) customersLeft.SetActive(false);
+
+            if (!GameManager.Instance.inMenu)
+                if (hotBar != null) hotBar.SetActive(false);
+
+            if (!(GameManager.Instance.inDialogue || GameManager.Instance.inMenu))
+                if (toDoList != null) toDoList.SetActive(false);
+        }
+
+        else
+        {
+            if (playerPanel != null) playerPanel.SetActive(true);
+            if (hotBar != null) hotBar.SetActive(true);
+            if (toDoList != null) toDoList.SetActive(true);
+            if (customersLeft != null) customersLeft.SetActive(true);
+        }
     }
 }
