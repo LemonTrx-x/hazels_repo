@@ -12,6 +12,8 @@ public class Merchant : MonoBehaviour
     public int price = 20;
     public ItemDataBase itemDataBase;
 
+    private bool soundPlayed;
+
     void Start()
     {
         goToMid = true;
@@ -45,6 +47,12 @@ public class Merchant : MonoBehaviour
         if (distance <= 0.01)
         {
             goToMid = false;
+
+            if (soundPlayed == false)
+            {
+                AudioManager.Instance.PlaySFX(8); //Bell
+                soundPlayed = true;
+            }
         }
         
         if (goToMid == true)

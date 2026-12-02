@@ -6,8 +6,12 @@ public class Minigame4 : MonoBehaviour
     public InteractMinigame interactMinigame;
 
     [Header("Minigame")]
-    public int divideAmount = 50;
-    public int difficultDivideAmount = 20;
+    [Tooltip("< 50% progress")]
+    public float divideAmount1 = 1f;
+    [Tooltip(">= 50% progress")]
+    public float divideAmount2 = 0.5f;
+    [Tooltip(">= 75% progress")]
+    public float divideAmount3 = 0.3f;
     
     [Header("Hand")]
     public GameObject hand;
@@ -98,15 +102,20 @@ public class Minigame4 : MonoBehaviour
         if (Minigames.Instance.progress > 0)
         {
             if (GameManager.Instance.isGamePaused) return;
+
+            if (Minigames.Instance.progress >= Minigames.Instance.maxProgress * 0.75f)
+            {
+                Minigames.Instance.progress -= interactMinigame.newProgressAmount / divideAmount3 * Time.deltaTime;
+            }
             
             if (Minigames.Instance.progress >= Minigames.Instance.maxProgress / 2)
             {
-                Minigames.Instance.progress -= interactMinigame.newProgressAmount / difficultDivideAmount;
+                Minigames.Instance.progress -= interactMinigame.newProgressAmount / divideAmount2 * Time.deltaTime;
             }
 
             else
             {
-                Minigames.Instance.progress -= interactMinigame.newProgressAmount / divideAmount;
+                Minigames.Instance.progress -= interactMinigame.newProgressAmount / divideAmount1 * Time.deltaTime;
             }
         }
     }

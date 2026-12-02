@@ -30684,8 +30684,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minigame4
   interactMinigame: {fileID: 1667474756}
-  divideAmount: 100
-  difficultDivideAmount: 60
+  divideAmount: 1
+  difficultDivideAmount: 0.5
+  extraDifficultDivideAmount: 0.3
   hand: {fileID: 398843487}
   handFBX: {fileID: 398843487}
   handInitialPos: {fileID: 1804318830}
@@ -36433,7 +36434,7 @@ MonoBehaviour:
   timerSliderObj: {fileID: 1749652702}
   timerSlider: {fileID: 0}
   timerMaxTime: 100
-  subtractTimer: 0.01
+  subtractTimer: 5
   progress: 0
   maxProgress: 0
   currentMinigame: 0

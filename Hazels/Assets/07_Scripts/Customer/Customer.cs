@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Customer : MonoBehaviour
 {
@@ -21,6 +21,7 @@ public class Customer : MonoBehaviour
     public bool finished = false;
     public bool goodFinish = false;
     public bool badFinish = false;
+    private bool soundPlayed;
 
     [Header("Customer Lines")]
     public string[] customerLines;
@@ -135,6 +136,12 @@ public class Customer : MonoBehaviour
         if (distance <= 0.01)
         {
             goToMid = false;
+
+            if (soundPlayed == false)
+            {
+                AudioManager.Instance.PlaySFX(8); //Bell
+                soundPlayed = true;
+            }
         }
         
         if (goToMid == true)

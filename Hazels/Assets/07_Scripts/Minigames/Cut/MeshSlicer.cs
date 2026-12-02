@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// 
-/// MADE ENTIRELY BY CLAUDE (with some instructions ans guidence)
+/// MADE ENTIRELY BY CLAUDE (with some instructions and guidence)
 /// 
 /// Cuts a mesh in two with a plane, fills the hole on both halves and
 /// creates a new GameObject for the smaller half.

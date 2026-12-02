@@ -246,7 +246,9 @@ public class ToDoList : MonoBehaviour
 
         SpriteRenderer sprite = stepGuideSprite.GetComponent<SpriteRenderer>();
 
-        if (GameManager.Instance.inDialogue) sprite.enabled = false;
+        if (GameManager.Instance.inDialogue || 
+            customer.goToMid) 
+            sprite.enabled = false;
 
         else sprite.enabled = true;
     }

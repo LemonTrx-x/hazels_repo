@@ -39,7 +39,7 @@ public class Minigames : MonoBehaviour
     [HideInInspector] public Slider timerSlider;
     [Tooltip("This are not seconds")]
     public float timerMaxTime = 100f;
-    public float subtractTimer = 0.1f;
+    public float subtractTimer = 5f;
 
     public float progress = 0;
     public float maxProgress;
@@ -193,7 +193,7 @@ public class Minigames : MonoBehaviour
         {
             if (timerSlider.value > 0)
             {
-                timerSlider.value -= subtractTimer;
+                timerSlider.value -= subtractTimer * Time.deltaTime;
             }
 
             else
