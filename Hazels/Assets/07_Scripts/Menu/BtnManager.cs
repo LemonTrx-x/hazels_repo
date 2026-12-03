@@ -159,8 +159,6 @@ public class BtnManager : MonoBehaviour
         {
             if (!(GameManager.Instance.inMinigame || GameManager.Instance.isGamePaused))
             {
-                AudioManager.Instance.PlaySFX(2); //Book
-
                 bookPanel.SetActive(!bookPanel.activeSelf);
 
                 if (bookPanel.activeSelf)
@@ -187,6 +185,8 @@ public class BtnManager : MonoBehaviour
     {
         if (callbackContext.performed)
         {
+            AudioManager.Instance.PlaySFX(2); //Book
+            
             Book();
         }
     }

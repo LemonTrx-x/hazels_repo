@@ -43,10 +43,10 @@ public class UIManager : MonoBehaviour
             if (playerPanel != null) playerPanel.SetActive(false);
             if (customersLeft != null) customersLeft.SetActive(false);
 
-            if (!GameManager.Instance.inMenu)
+            if (!GameManager.Instance.inMenu || GameManager.Instance.inPC)
                 if (hotBar != null) hotBar.SetActive(false);
 
-            if (!(GameManager.Instance.inDialogue || GameManager.Instance.inMenu))
+            if (!(GameManager.Instance.inDialogue || GameManager.Instance.inMenu) || GameManager.Instance.inPC)
                 if (toDoList != null) toDoList.SetActive(false);
         }
 
