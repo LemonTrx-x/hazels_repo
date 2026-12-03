@@ -38,20 +38,9 @@ public class BtnManager : MonoBehaviour
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
 
-        if (Screen.fullScreen)
+        if (toggle != null)
         {
-            if (toggle != null)
-            {
-                toggle.isOn = true;
-            }
-        }
-
-        else
-        {
-            if (toggle != null)
-            {
-                toggle.isOn = false;
-            }
+            toggle.SetIsOnWithoutNotify(Screen.fullScreen);
         }
 
         LookRes();
@@ -132,10 +121,8 @@ public class BtnManager : MonoBehaviour
         if (resDropdown != null)
         {
             resDropdown.AddOptions(options);
-            resDropdown.value = currentRes;
+            resDropdown.SetValueWithoutNotify(PlayerPrefs.GetInt("numResolution", currentRes));
             resDropdown.RefreshShownValue();
-
-            resDropdown.value = PlayerPrefs.GetInt("numResolution", 0);
         }
     }
 
@@ -159,6 +146,7 @@ public class BtnManager : MonoBehaviour
         {
             if (!(GameManager.Instance.inMinigame || GameManager.Instance.isGamePaused))
             {
+                AudioManager.Instance.PlaySFX(2); //Book
                 bookPanel.SetActive(!bookPanel.activeSelf);
 
                 if (bookPanel.activeSelf)
@@ -185,8 +173,6 @@ public class BtnManager : MonoBehaviour
     {
         if (callbackContext.performed)
         {
-            AudioManager.Instance.PlaySFX(2); //Book
-
             Book();
         }
     }
@@ -234,7 +220,7 @@ public class BtnManager : MonoBehaviour
                 materialsTemplate.text += " ";
                 materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
 
-                if (i < btnInfo.itemData.recipe.requiredMaterials.Count - 1)
+                if (i < btnInfo.itemData.recipe.requiredMats.Length - 1)
                 {
                     materialsTemplate.text += "\n";
                 }

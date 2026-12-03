@@ -12,6 +12,6 @@ public class RecipeData : ScriptableObject
     }
     
     public RequiredMat[] requiredMats;
-    public List<ItemData> requiredMaterials;
+    //public List<ItemData> requiredMaterials;
     public ItemData potion;
 }

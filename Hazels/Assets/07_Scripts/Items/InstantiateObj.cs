@@ -13,12 +13,12 @@ public class InstantiateObj : MonoBehaviour
 
     void Start()
     {
-        if (item != null) itemIcon.sprite = item.icon; itemIcon.preserveAspect = true;
+        if (item != null && itemIcon != null) itemIcon.sprite = item.icon; itemIcon.preserveAspect = true;
     }
 
     void Update()
     {
-        if (item != null) shopStockText.text = item.shopStock.ToString();
+        if (item != null && shopStockText != null) shopStockText.text = item.shopStock.ToString();
     }
 
     public void OnInstantiateObj()

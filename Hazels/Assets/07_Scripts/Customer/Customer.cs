@@ -61,6 +61,7 @@ public class Customer : MonoBehaviour
     public void GenerateOrder()
     {
         customerOrder.Clear();
+        potionsNames = "";
 
         if (potions == null || potions.Count == 0 || maxPotions <= 0)
         {
