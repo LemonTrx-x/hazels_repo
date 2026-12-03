@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Costumer
   customerOrder: []
+  instCustomer: {fileID: 0}
   potionsDataBase: {fileID: 11400000, guid: f219b077a7d44e540bc76a86e730eb87, type: 2}
   potions: []
   maxPotions: 1
@@ -65,7 +66,7 @@ MonoBehaviour:
   customerLines:
   - Hi!
   - Take my order.
-  - Some angels f*ck me up today, so don't you dare make me angry.
+  - Some angels f*cked me up today, so don't you dare make me angry.
   goodLines:
   - Thanks for the potion!
   badLines:
