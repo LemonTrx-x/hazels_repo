@@ -186,7 +186,7 @@ public class BtnManager : MonoBehaviour
         if (callbackContext.performed)
         {
             AudioManager.Instance.PlaySFX(2); //Book
-            
+
             Book();
         }
     }
@@ -199,35 +199,44 @@ public class BtnManager : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-                bookInfo.SetActive(!bookInfo.activeSelf);
-
                 if (bookInfo.activeSelf)
                 {
-                    EntryTemplate btnInfo = clickedBtn.GetComponent<EntryTemplate>();
-                    BookInfo bookInfoScript = bookInfo.GetComponent<BookInfo>();
+                    WriteBookInfo(clickedBtn);
+                }
 
-                    bookInfoScript.objName.text = btnInfo.itemData.itemName;
-                    bookInfoScript.objSprite.sprite = btnInfo.itemData.icon;
-                    bookInfoScript.objInfo.text = btnInfo.itemData.info;
-                    bookInfoScript.objFrase.text = btnInfo.itemData.frase;
+                else
+                {
+                    bookInfo.SetActive(!bookInfo.activeSelf);
+                    WriteBookInfo(clickedBtn);
+                }
+            }
+        }
+    }
 
-                    if (materialsPanel.activeSelf)
-                    {
-                        materialsTemplate.text = "";
+    void WriteBookInfo(Button cldBtn)
+    {
+        EntryTemplate btnInfo = cldBtn.GetComponent<EntryTemplate>();
+        BookInfo bookInfoScript = bookInfo.GetComponent<BookInfo>();
 
-                        for (int i = 0; i < btnInfo.itemData.recipe.requiredMats.Length; i++)
-                        {
-                            materialsTemplate.text += "x";
-                            materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].materialAmount;
-                            materialsTemplate.text += " ";
-                            materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
+        bookInfoScript.objName.text = btnInfo.itemData.itemName;
+        bookInfoScript.objSprite.sprite = btnInfo.itemData.icon;
+        bookInfoScript.objInfo.text = btnInfo.itemData.info;
+        bookInfoScript.objFrase.text = btnInfo.itemData.frase;
 
-                            if (i < btnInfo.itemData.recipe.requiredMaterials.Count - 1)
-                            {
-                                materialsTemplate.text += "\n";
-                            }
-                        }
-                    }
+        if (materialsPanel.activeSelf)
+        {
+            materialsTemplate.text = "";
+
+            for (int i = 0; i < btnInfo.itemData.recipe.requiredMats.Length; i++)
+            {
+                materialsTemplate.text += "x";
+                materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].materialAmount;
+                materialsTemplate.text += " ";
+                materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
+
+                if (i < btnInfo.itemData.recipe.requiredMaterials.Count - 1)
+                {
+                    materialsTemplate.text += "\n";
                 }
             }
         }
