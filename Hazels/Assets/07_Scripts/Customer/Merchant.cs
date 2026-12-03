@@ -3,6 +3,7 @@ using UnityEngine;
 public class Merchant : MonoBehaviour
 {
     [Header("Merchant")]
+    public InstantiateCustomer instCustomer;
     public GameObject midPosition;
     public GameObject endPosition;
     public int speed = 2;

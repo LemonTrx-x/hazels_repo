@@ -22,6 +22,7 @@ public class BtnManager : MonoBehaviour
     public GameObject bookIcon;
 
     public GameObject materialsPanel;
+    public TextMeshProUGUI materialsTitle;
     public TextMeshProUGUI materialsTemplate;
 
     public GameObject potionsScroll;
@@ -216,19 +217,32 @@ public class BtnManager : MonoBehaviour
 
         if (materialsPanel.activeSelf)
         {
-            materialsTemplate.text = "";
-
-            for (int i = 0; i < btnInfo.itemData.recipe.requiredMats.Length; i++)
+            if (potionsScroll.activeSelf)
             {
-                materialsTemplate.text += "x";
-                materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].materialAmount;
-                materialsTemplate.text += " ";
-                materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
+                materialsTitle.text = "Materials: ";
+                materialsTemplate.text = "";
 
-                if (i < btnInfo.itemData.recipe.requiredMats.Length - 1)
+                for (int i = 0; i < btnInfo.itemData.recipe.requiredMats.Length; i++)
                 {
-                    materialsTemplate.text += "\n";
+                    materialsTemplate.text += "x";
+                    materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].materialAmount;
+                    materialsTemplate.text += " ";
+                    materialsTemplate.text += btnInfo.itemData.recipe.requiredMats[i].material.itemName;
+
+                    if (i < btnInfo.itemData.recipe.requiredMats.Length - 1)
+                    {
+                        materialsTemplate.text += "\n";
+                        materialsTemplate.text += "\n";
+                    }
                 }
+            }
+
+            if (itemsScroll.activeSelf)
+            {
+                materialsTitle.text = "Work station: ";
+                materialsTemplate.text = "";
+
+                materialsTemplate.text = btnInfo.itemData.minigame.ToString();
             }
         }
     }
@@ -239,7 +253,6 @@ public class BtnManager : MonoBehaviour
 
         potionsScroll.SetActive(true);
         bookInfo.SetActive(false);
-        materialsPanel.SetActive(true);
         itemsScroll.SetActive(false);
     }
 
@@ -249,7 +262,6 @@ public class BtnManager : MonoBehaviour
 
         potionsScroll.SetActive(false);
         bookInfo.SetActive(false);
-        materialsPanel.SetActive(false);
         itemsScroll.SetActive(true);
     }
 

@@ -5,6 +5,7 @@ public class Customer : MonoBehaviour
 {
     [Header("Customer")]
     [HideInInspector] public List<ItemData> customerOrder = new List<ItemData>();
+    public InstantiateCustomer instCustomer;
 
     public ItemDataBase potionsDataBase;
     [HideInInspector] public List<ItemData> potions = new List<ItemData>();
@@ -116,6 +117,7 @@ public class Customer : MonoBehaviour
             GameManager.Instance.score += orderScore;
             GameManager.Instance.coins += orderCoins;
 
+            instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
         }
 
@@ -126,6 +128,7 @@ public class Customer : MonoBehaviour
             GameManager.Instance.score += orderScore/4;
             GameManager.Instance.coins += orderCoins/4;
 
+            instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
         }
     }

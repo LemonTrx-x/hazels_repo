@@ -42,6 +42,8 @@ public class InstantiateCustomer : MonoBehaviour
 
     void Update()
     {
+        customersLeftText.text = "Customers left: " + customersLeft.ToString();
+
         if (customer == null && customersLeft > 0)
         {
             for (int i = 0; i < customersPrefabs.Count; i++)
@@ -79,7 +81,8 @@ public class InstantiateCustomer : MonoBehaviour
             if (chance <= (specialChance / 100))
             {
                 Merchant merchantScript = newCustomer.GetComponent<Merchant>();
-            
+
+                merchantScript.instCustomer = this.GetComponent<InstantiateCustomer>();
                 merchantScript.midPosition = midPos;
                 merchantScript.endPosition = endPos;
 
@@ -92,15 +95,13 @@ public class InstantiateCustomer : MonoBehaviour
             Customer customerScript = newCustomer.GetComponent<Customer>();
             
             customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+            customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
             customerScript.maxPotions = newMaxPotions;
             customerScript.midPosition = midPos;
             customerScript.endPosition = endPos;
         }
 
         customer = newCustomer;
-        customersLeft--;
-
-        customersLeftText.text = "Customers left: " + customersLeft.ToString();
         customersLeftText.gameObject.SetActive(true);
     }
 }
