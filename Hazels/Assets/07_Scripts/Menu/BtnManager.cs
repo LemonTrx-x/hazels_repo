@@ -177,6 +177,11 @@ public class BtnManager : MonoBehaviour
         }
     }
 
+    public void OnBookInfoKey()
+    {
+        bookInfo.SetActive(false);
+    }
+
     public void BookInfo(Button clickedBtn)
     {
         if (bookInfo != null)
