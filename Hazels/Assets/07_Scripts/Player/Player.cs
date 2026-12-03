@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    public Raycast raycast;
+    public Raycast raycast; //CLAUDE
     private PlayerInput playerInput;
     private Vector2 inputCamera;
 
@@ -14,6 +14,15 @@ public class Player : MonoBehaviour
     [Header("Movement")]
     public CharacterController playerController;
     public float speed = 10;
+
+    //CLAUDE
+    public float gravity = -20f;
+    [Tooltip("Normals with a Y value above this are considered floor")]
+    public float floorNormalY = 0.99f;
+    [Tooltip("Layers treated as obstacles (exclude the Player layer)")]
+    public LayerMask obstacleMask = ~0;
+    float verticalVelocity;
+    //END CLAUDE
 
     [Header("Sensitivities")]
     public float gamepadSensitivity = 200f;
@@ -32,9 +41,9 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if (!(GameManager.Instance.inMenu 
-            || GameManager.Instance.inMinigame 
-            || GameManager.Instance.isGamePaused 
+        if (!(GameManager.Instance.inMenu
+            || GameManager.Instance.inMinigame
+            || GameManager.Instance.isGamePaused
             || GameManager.Instance.inDialogue
             || GameManager.Instance.inPC))
         {
@@ -49,12 +58,10 @@ public class Player : MonoBehaviour
         {
             inputCamera = playerInput.actions["Look"].ReadValue<Vector2>() * gamepadSensitivity * Time.deltaTime;
         }
-
         else
         {
             float inputX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
             float inputY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
-
             inputCamera = new Vector2(inputX, inputY);
         }
 
@@ -66,11 +73,55 @@ public class Player : MonoBehaviour
 
     public void HandleMove()
     {
-        float x = playerInput.actions["Move"].ReadValue<Vector2>().x;
-        float y = playerInput.actions["Move"].ReadValue<Vector2>().y;
+        Vector2 input = playerInput.actions["Move"].ReadValue<Vector2>();
 
-        Vector3 move = transform.right * x + transform.forward * y;
-        playerController.Move(move * speed * Time.deltaTime);
+        Vector3 move = transform.right * input.x + transform.forward * input.y;
+        move = Vector3.ClampMagnitude(move, 1f);          // Prevent faster diagonal movement
+        Vector3 horizontal = move * speed * Time.deltaTime;
+
+        //CLAUDE: Treat every obstacle as a vertical wall (two passes to handle corners)
+        horizontal = BlockClimbing(horizontal);
+        horizontal = BlockClimbing(horizontal);
+
+        //CLAUDE: Always apply gravity so the player never stays on top of anything
+        if (playerController.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        verticalVelocity += gravity * Time.deltaTime;
+
+        playerController.Move(horizontal + Vector3.up * verticalVelocity * Time.deltaTime);
+    }
+
+    //CLAUDE
+    // Casts the controller's capsule along the horizontal movement. If it hits anything
+    // that isn't flat floor, the movement is clamped to the contact point and slid along
+    // the obstacle as if it were a vertical wall, so the player can never climb it.
+    Vector3 BlockClimbing(Vector3 move)
+    {
+        float dist = move.magnitude;
+        if (dist < 1e-5f) return Vector3.zero;
+        Vector3 dir = move / dist;
+
+        // Controller capsule in world space
+        CharacterController cc = playerController;
+        Vector3 center = transform.TransformPoint(cc.center);
+        float half = Mathf.Max(0f, cc.height * 0.5f - cc.radius);
+        Vector3 top = center + Vector3.up * half;
+        Vector3 bottom = center - Vector3.up * half + Vector3.up * 0.01f; // Slightly raised to avoid touching the floor
+
+        if (!Physics.CapsuleCast(top, bottom, cc.radius, dir, out RaycastHit hit,
+                                 dist + cc.skinWidth, obstacleMask, QueryTriggerInteraction.Ignore))
+            return move;
+
+        if (hit.normal.y > floorNormalY) return move;    // Flat floor: ignore
+
+        // Flatten the hit normal so the obstacle behaves like a vertical wall
+        Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
+        if (Vector3.Dot(move, n) >= 0f) return move;     // Moving away from the obstacle
+
+        float approach = Mathf.Max(0f, hit.distance - cc.skinWidth);
+        Vector3 toContact = dir * approach;               // Move up to the contact point
+        Vector3 rest = move - toContact;
+        rest -= n * Vector3.Dot(rest, n);                 // Slide along the obstacle
+        return toContact + rest;
     }
 
     public void OnControlsChanged(PlayerInput input)
@@ -90,22 +141,6 @@ public class Player : MonoBehaviour
 
     public void DropObj(InputAction.CallbackContext callbackContext)
     {
-        /*
-        if (!GameManager.Instance.inMenu)
-        {
-            if (callbackContext.performed && handObj != null)
-            {
-                handObj.GetComponent<Rigidbody>().useGravity = true;
-                handObj.GetComponent<Rigidbody>().isKinematic = false;
-                handObj.GetComponent<Rigidbody>().AddForce(hand.transform.forward * dropForce);
-                handObj.GetComponent<Collider>().isTrigger = false;
-
-                handObj.transform.localScale *= objScale;
-                handObj.transform.SetParent(null);
-
-                handObj = null;
-            }
-        }
-        */
+        //Will be used in the future
     }
 }
