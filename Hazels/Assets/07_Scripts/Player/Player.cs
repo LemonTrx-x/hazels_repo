@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
@@ -31,7 +33,11 @@ public class Player : MonoBehaviour
     float xRotation = 0f;
     bool isGamepad;
 
-    public float dropForce = 250f;
+    [Header("HotBar Inventory")]
+    public GameObject hotBar;
+    private List<Slot> playerSlots = new List<Slot>();
+    public int dropForce = 100;
+    public GameObject dropObjSpawn;
 
     void Start()
     {
@@ -141,6 +147,41 @@ public class Player : MonoBehaviour
 
     public void DropObj(InputAction.CallbackContext callbackContext)
     {
-        //Will be used in the future
+        if (callbackContext.performed)
+        {
+            if (GameManager.Instance.inMenu
+                || GameManager.Instance.inMinigame
+                || GameManager.Instance.isGamePaused
+                || GameManager.Instance.inDialogue
+                || GameManager.Instance.inPC)
+                return;
+
+            playerSlots.Clear();
+            playerSlots.AddRange(hotBar.GetComponentsInChildren<Slot>());
+
+            int hasItems = 0;
+
+            foreach (Slot slot in playerSlots)
+            {
+                if (slot.itemData == null) continue;
+
+                hasItems += 1;
+            }
+
+            for (int i = 0; i < playerSlots.Count; i++)
+            {
+                if (hasItems < 1) return;
+                
+                if (playerSlots[i].itemData == null) continue;
+
+                GameObject newHandObj = Instantiate(playerSlots[i].itemData.prefab, dropObjSpawn.transform.position, dropObjSpawn.transform.rotation);
+
+                newHandObj.GetComponent<TakeItem>().stock = playerSlots[i].GetComponent<Slot>().stock;
+                newHandObj.GetComponent<Rigidbody>().AddForce(dropObjSpawn.transform.forward * dropForce);
+
+                playerSlots[i].ClearItem();
+                break;
+            }
+        }
     }
 }

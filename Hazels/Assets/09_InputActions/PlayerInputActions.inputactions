@@ -148,7 +148,7 @@
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Mouse&Keyboard",
                     "action": "Drop",
                     "isComposite": false,
                     "isPartOfComposite": false

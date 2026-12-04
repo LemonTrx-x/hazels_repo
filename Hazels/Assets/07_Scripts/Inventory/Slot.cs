@@ -15,14 +15,16 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     public Image icon;
     public TextMeshProUGUI stockText;
 
-    private Color iconColor;
+    public string iconColorString = "#694E32";
+    public Color iconColor;
 
     public void SetItem(ItemData itemData, int stock)
     {
         this.itemData = itemData;
         this.stock = stock;
 
-        iconColor = icon.color;
+        if (ColorUtility.TryParseHtmlString(iconColorString, out Color c)) iconColor = c;
+
         icon.sprite = itemData.icon;
         icon.color = Color.white;
 
