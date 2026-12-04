@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Merchant : MonoBehaviour
@@ -10,10 +12,29 @@ public class Merchant : MonoBehaviour
     public bool goToMid = false;
     public bool finished = false;
 
-    public int price = 20;
-    public ItemDataBase itemDataBase;
-
     private bool soundPlayed;
+
+    [Header("Inventory")]
+    public GameObject merchantInventory;
+    public TextMeshProUGUI priceText;
+    public TextMeshProUGUI amountText;
+    public int price;
+    public int amount;
+    [SerializeField] ItemData item;
+
+    public bool itemsOffered;
+    public bool spawnedItem;
+
+    private int minPrice = 1;
+    private int maxPrice = 30;
+
+    private int minAmount = 1;
+    private int maxAmount = 5;
+
+    public GameObject objSpawn;
+    public int itemForce = 50;
+
+    public ItemDataBase itemDataBase;
 
     void Start()
     {
@@ -38,7 +59,38 @@ public class Merchant : MonoBehaviour
 
     public void OfferItems()
     {
-        //Empty until we develop the offering system
+        if (itemsOffered) return;
+        
+        List<ItemData> itemsToOffer = new List<ItemData>();
+
+        foreach (ItemData item in itemDataBase.items)
+        {
+            if (item.price != 0) itemsToOffer.Add(item);
+        }
+
+        item = itemsToOffer[Random.Range(0, itemsToOffer.Count)];
+        price = Random.Range(minPrice, maxPrice + 1);
+        amount = Random.Range(minAmount, maxAmount + 1);
+
+        priceText.text = price.ToString();
+        amountText.text = "x" + amount.ToString();
+
+        instCustomer.HandleMerchantInv();
+    }
+
+    public void SpawnItem()
+    {
+        if (spawnedItem) return;
+
+        GameObject newItem = Instantiate(item.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+
+        newItem.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * itemForce);
+        newItem.GetComponent<TakeItem>().stock = amount;
+
+        GameManager.Instance.coins -= price;
+
+        instCustomer.HandleMerchantInv();
+        spawnedItem = true;
     }
 
     public void MoveToMid()

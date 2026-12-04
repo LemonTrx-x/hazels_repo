@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InstantiateCustomer : MonoBehaviour
 {
@@ -24,8 +25,14 @@ public class InstantiateCustomer : MonoBehaviour
     private GameObject customerPrefab;
 
     [Header("Merchant")]
+    private Merchant merchant;
     public GameObject merchantPrefab;
     public float specialChance = 20f;
+
+    public GameObject newInventory;
+    public TextMeshProUGUI newPriceText;
+    public TextMeshProUGUI newAmountText;
+    public GameObject newObjSpawn;
 
     float chance;
     bool merchantReleased;
@@ -81,10 +88,15 @@ public class InstantiateCustomer : MonoBehaviour
             if (chance <= (specialChance / 100))
             {
                 Merchant merchantScript = newCustomer.GetComponent<Merchant>();
+                merchant = merchantScript;
 
                 merchantScript.instCustomer = this.GetComponent<InstantiateCustomer>();
                 merchantScript.midPosition = midPos;
                 merchantScript.endPosition = endPos;
+                merchantScript.merchantInventory = newInventory;
+                merchantScript.priceText = newPriceText;
+                merchantScript.amountText = newAmountText;
+                merchantScript.objSpawn = newObjSpawn;
 
                 merchantReleased = true;
             }
@@ -103,5 +115,32 @@ public class InstantiateCustomer : MonoBehaviour
 
         customer = newCustomer;
         customersLeftText.gameObject.SetActive(true);
+    }
+
+    public void HandleMerchantInv()
+    {
+        merchant.merchantInventory.SetActive(!merchant.merchantInventory.activeSelf);
+
+        if (merchant.merchantInventory.activeSelf)
+        {
+            GameManager.Instance.inMenu = true;
+        }
+
+        else
+        {
+            GameManager.Instance.inMenu = false;
+        }
+    }
+
+    public void OnSpawnMerchantItem()
+    {
+        merchant.SpawnItem();
+
+        merchant.finished = true;
+    }
+
+    public void OnFinishMerchant()
+    {
+        merchant.finished = true;
     }
 }
