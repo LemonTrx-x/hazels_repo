@@ -804,7 +804,7 @@ TextureImporter:
         width: 280
         height: 187
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -813,6 +813,160 @@ TextureImporter:
       bones: []
       spriteID: a442a48526c8661408e38a38667867ce
       internalID: 1699457862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_0
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 1000
+        width: 1233
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19417252f38c383408a27acd2bf955a3
+      internalID: -1341199360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_1
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 690
+        width: 1271
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bba1a529eb6c2c4d88a4092f3cae76c
+      internalID: -965472670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_2
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 721
+        width: 1710
+        height: 464
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d0ee4b7c85484841aa8f572c735fae4
+      internalID: 2047175317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_3
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 454
+        width: 2475
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a92ebe3de5ad9b4d9fe458c8da2f58d
+      internalID: 1077279680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 303
+        width: 2441
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b519166222c2164f81e68719fb15500
+      internalID: 442653141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_5
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 187
+        width: 2417
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d28e55803ae73e04baca186846c8a7a9
+      internalID: -17584431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_6
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 58
+        width: 2415
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a41f4b0027d67e240aff0036e05a2dcc
+      internalID: 1677010974
       vertices: []
       indices: 
       edges: []
@@ -831,6 +985,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      SPR_UIHazelsIcons_0: -1341199360
+      SPR_UIHazelsIcons_1: -965472670
+      SPR_UIHazelsIcons_2: 2047175317
+      SPR_UIHazelsIcons_3: 1077279680
+      SPR_UIHazelsIcons_4: 442653141
+      SPR_UIHazelsIcons_5: -17584431
+      SPR_UIHazelsIcons_6: 1677010974
       UIHazelsIcons_0: 107700579
       UIHazelsIcons_1: 1241857271
       UIHazelsIcons_10: 385902805
