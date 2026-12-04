@@ -83,8 +83,9 @@ public class InstantiateCustomer : MonoBehaviour
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
 
-        if (specialChance != 0 && !merchantReleased)
+        if (!merchantReleased)
         {
+            //Merchant
             if (chance <= (specialChance / 100))
             {
                 Merchant merchantScript = newCustomer.GetComponent<Merchant>();
@@ -100,12 +101,25 @@ public class InstantiateCustomer : MonoBehaviour
 
                 merchantReleased = true;
             }
+
+            //Customer
+            else
+            {
+                Customer customerScript = newCustomer.GetComponent<Customer>();
+
+                customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+                customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
+                customerScript.maxPotions = newMaxPotions;
+                customerScript.midPosition = midPos;
+                customerScript.endPosition = endPos;
+            }
         }
 
+        //Customer
         else
         {
             Customer customerScript = newCustomer.GetComponent<Customer>();
-            
+
             customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
             customerScript.maxPotions = newMaxPotions;
