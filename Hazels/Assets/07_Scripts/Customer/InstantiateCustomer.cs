@@ -134,13 +134,15 @@ public class InstantiateCustomer : MonoBehaviour
 
     public void OnSpawnMerchantItem()
     {
+        if (GameManager.Instance.coins <= 0) return;
+        
         merchant.SpawnItem();
-
         merchant.finished = true;
     }
 
     public void OnFinishMerchant()
     {
+        HandleMerchantInv();
         merchant.finished = true;
     }
 }
