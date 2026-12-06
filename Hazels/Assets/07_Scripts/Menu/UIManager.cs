@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
     public GameObject hotBar;
     public GameObject toDoList;
     public GameObject customersLeft;
+    public GameObject repBar;
 
     void Awake()
     {
@@ -48,6 +49,7 @@ public class UIManager : MonoBehaviour
 
             if (!(GameManager.Instance.inDialogue || GameManager.Instance.inMenu) || GameManager.Instance.inPC)
                 if (toDoList != null) toDoList.SetActive(false);
+                if (repBar != null) repBar.SetActive(false);
         }
 
         else
@@ -56,6 +58,7 @@ public class UIManager : MonoBehaviour
             if (hotBar != null) hotBar.SetActive(true);
             if (toDoList != null) toDoList.SetActive(true);
             if (customersLeft != null) customersLeft.SetActive(true);
+            if (repBar != null) repBar.SetActive(true);
         }
     }
 }

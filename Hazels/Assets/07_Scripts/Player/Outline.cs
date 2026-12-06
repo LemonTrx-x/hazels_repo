@@ -8,4 +8,9 @@ public class Outline : MonoBehaviour
     {
         if (outline != null) outline.SetActive(false);
     }
+
+    void Update()
+    {
+        if (outline != null && GameManager.Instance.inMinigame) outline.SetActive(false);
+    }
 }

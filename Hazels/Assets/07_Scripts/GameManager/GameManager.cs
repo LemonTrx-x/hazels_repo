@@ -1,12 +1,14 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
     public ItemDataBase itemDataBase;
+    public LoadScene loadScene;
 
     [Header("Booleans")]
     public bool inMenu;
@@ -16,12 +18,22 @@ public class GameManager : MonoBehaviour
 
     public int dayInGame = 0;
 
-    [Header("Player Score & Money")]
-    public int score = 0;
+    [Header("Player Data")]
+    public int score;
+    public int startScore = 0;
     public TextMeshProUGUI scoreText;
-    public int coins = 500;
+
+    public float rep;
+    public float maxRep = 1;
+    public float startRep = 0.5f;
+    public Image repFill;
+
+    public int coins;
+    public int startCoins = 500;
     public TextMeshProUGUI coinsText;
+
     public TextMeshProUGUI dayText;
+
     public PlayerInput input;
 
     [Header("Pause")]
@@ -59,8 +71,10 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        score = 0;
-        coins = 500;
+        score = startScore;
+        coins = startCoins;
+        startRep = maxRep / 2;
+        rep = startRep;
     }
 
     void Update()
@@ -68,6 +82,12 @@ public class GameManager : MonoBehaviour
         if (scoreText != null) scoreText.text = score.ToString();
         if (coinsText != null) coinsText.text = coins.ToString();
         if (dayText != null) dayText.text = "DAY: " + dayInGame.ToString();
+        if (repFill != null) repFill.fillAmount = rep / maxRep;
+
+        if (rep <= 0)
+        {
+            loadScene.OnLoadScene(3);
+        }
     }
 
     public void OnPause(InputAction.CallbackContext callbackContext)
@@ -105,5 +125,23 @@ public class GameManager : MonoBehaviour
     public void HandlePauseUI()
     {
         pauseMenu.SetActive(!pauseMenu.activeSelf);
+    }
+
+    //Add rep
+    public void AddRep(float amount)
+    {
+        if (rep <= maxRep)
+        {
+            rep += amount;
+        }
+    }
+
+    //Subtract rep
+    public void SubRep(float amount)
+    {
+        if (rep > 0)
+        {
+            rep -= amount;
+        }
     }
 }

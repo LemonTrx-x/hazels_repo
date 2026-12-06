@@ -13,6 +13,7 @@ public class Customer : MonoBehaviour
     [HideInInspector] public string potionsNames = "";
     public int orderCoins = 100;
     public int orderScore = 100;
+    public float repAmount = 10;
 
     [Header("Move Customer")]
     public GameObject midPosition;
@@ -116,6 +117,7 @@ public class Customer : MonoBehaviour
             goodFinish = true;
             GameManager.Instance.score += orderScore;
             GameManager.Instance.coins += orderCoins;
+            GameManager.Instance.AddRep(repAmount);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
@@ -127,6 +129,7 @@ public class Customer : MonoBehaviour
             badFinish = true;
             GameManager.Instance.score += orderScore/4;
             GameManager.Instance.coins += orderCoins/4;
+            GameManager.Instance.SubRep(repAmount);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
