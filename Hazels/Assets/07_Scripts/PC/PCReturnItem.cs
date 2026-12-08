@@ -22,7 +22,7 @@ public class PCReturnItem : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        GameManager.Instance.coins += itemData.price * newItemScript.amount;
+        GameManager.Instance.coins += newItemScript.price * newItemScript.amount;
         newItemScript.amount = 0;
         pc.returnList.Remove(gameObject.GetComponent<PCReturnItem>());
         Destroy(gameObject);

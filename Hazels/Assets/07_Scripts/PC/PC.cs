@@ -10,7 +10,7 @@ public class PC : MonoBehaviour
     public GameObject orderTemplate;
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI scoreText;
-    [HideInInspector] public List<PCReturnItem> returnList = new List<PCReturnItem>();
+    public List<PCReturnItem> returnList = new List<PCReturnItem>();
 
     void Start()
     {
@@ -49,12 +49,14 @@ public class PC : MonoBehaviour
 
         PCNewItem newItemScript = clickedBtn.GetComponent<PCNewItem>();
 
-        if (returnList.Count == 0 && GameManager.Instance.coins <= 0)
+        //For new entries
+        if (returnList.Count == 0 && GameManager.Instance.coins > 0)
         {
             CreateEntry(newItemScript);
             return;
         }
 
+        //For already existing entries
         foreach (PCReturnItem returnItem in returnList)
         {
             if (GameManager.Instance.coins <= 0)
@@ -67,14 +69,9 @@ public class PC : MonoBehaviour
             {
                 newItemScript.amount++;
                 returnItem.itemAmount.text = newItemScript.amount.ToString();
-                GameManager.Instance.coins -= newItemScript.itemData.price;
+                GameManager.Instance.coins -= newItemScript.price;
                 return;
             }
-        }
-
-        if (newItemScript.itemData != null)
-        {
-            CreateEntry(newItemScript);
         }
     }
 
@@ -90,7 +87,7 @@ public class PC : MonoBehaviour
 
         newItem.amount++;
         returnItemScript.itemAmount.text = newItem.amount.ToString();
-        GameManager.Instance.coins -= newItem.itemData.price;
+        GameManager.Instance.coins -= newItem.price;
 
         returnItemScript.newItemScript = newItem;
         returnItemScript.itemData = newItem.itemData;
