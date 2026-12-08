@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine.UI;
 using UnityEngine;
 
 public class Customer : MonoBehaviour
@@ -25,6 +26,13 @@ public class Customer : MonoBehaviour
     public bool badFinish = false;
     private bool soundPlayed;
 
+    [Header("Customer Timer")]
+    public GameObject timerImage;
+    public Image timerFill;
+    public float time;
+    public float maxTime = 30f;
+    private bool startTimer;
+    
     [Header("Customer Lines")]
     public string[] customerLines;
     public string[] goodLines;
@@ -37,6 +45,8 @@ public class Customer : MonoBehaviour
     void Start()
     {
         goToMid = true;
+        time = maxTime;
+        startTimer = false;
 
         for (int i = 0; i < potionsDataBase.items.Count; i++)
         {
@@ -48,6 +58,7 @@ public class Customer : MonoBehaviour
     {
         MoveToMid();
         MoveToEnd();
+        OrderTimer();
 
         if (goToMid)
         {
@@ -90,6 +101,8 @@ public class Customer : MonoBehaviour
         }
 
         Debug.Log("My order is: " + potionsNames);
+        startTimer = true;
+        if (timerImage != null) timerImage.SetActive(true);
     }
 
     public void CheckOrder()
@@ -133,6 +146,28 @@ public class Customer : MonoBehaviour
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
+        }
+    }
+
+    public void OrderTimer()
+    {
+        if (!startTimer) return;
+        if (customerOrder == null || 
+            customerOrder.Count <= 0 || 
+            timerFill == null || 
+            GameManager.Instance.isGamePaused || 
+            GameManager.Instance.inDialogue) return;
+        
+        if (time > 0)
+        {
+            time -= Time.deltaTime;
+            timerFill.fillAmount = time / maxTime;
+        }
+
+        else
+        {
+            timerImage.SetActive(false);
+            Debug.Log("You're taking too long (Deltarune Reference).");
         }
     }
 

@@ -23,6 +23,13 @@ public class InstantiateCustomer : MonoBehaviour
     public GameObject customer = null;
     public List<CustomersPrefabs> customersPrefabs = new List<CustomersPrefabs>();
     private GameObject customerPrefab;
+    public GameObject customerTimerParent;
+    public Image customerTimerFill;
+
+    [Header("CustomerData")]
+    public int customersLeft = 1;
+    public TextMeshProUGUI customersLeftText;
+    public int newMaxPotions = 1;
 
     [Header("Merchant")]
     private Merchant merchant;
@@ -36,11 +43,6 @@ public class InstantiateCustomer : MonoBehaviour
 
     float chance;
     bool merchantReleased;
-
-    [Header("CustomerData")]
-    public int customersLeft = 1;
-    public TextMeshProUGUI customersLeftText;
-    public int newMaxPotions = 1;
 
     void Start()
     {
@@ -112,6 +114,8 @@ public class InstantiateCustomer : MonoBehaviour
                 customerScript.maxPotions = newMaxPotions;
                 customerScript.midPosition = midPos;
                 customerScript.endPosition = endPos;
+                customerScript.timerImage = customerTimerParent;
+                customerScript.timerFill = customerTimerFill;
             }
         }
 
@@ -125,6 +129,8 @@ public class InstantiateCustomer : MonoBehaviour
             customerScript.maxPotions = newMaxPotions;
             customerScript.midPosition = midPos;
             customerScript.endPosition = endPos;
+            customerScript.timerImage = customerTimerParent;
+            customerScript.timerFill = customerTimerFill;
         }
 
         customer = newCustomer;

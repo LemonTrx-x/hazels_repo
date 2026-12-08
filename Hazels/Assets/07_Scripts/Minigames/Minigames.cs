@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Threading;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,9 +39,8 @@ public class Minigames : MonoBehaviour
 
     public GameObject timerSliderObj;
     [HideInInspector] public Slider timerSlider;
-    [Tooltip("This are not seconds")]
-    public float timerMaxTime = 100f;
-    public float subtractTimer = 5f;
+    public float time;
+    public float timerMaxTime = 30f;
 
     public float progress = 0;
     public float maxProgress;
@@ -69,9 +70,13 @@ public class Minigames : MonoBehaviour
         timerSliderObj.SetActive(false);
         timerSlider = timerSliderObj.GetComponent<Slider>();
         
-        progressSlider.value = 0;
+        progressSlider.minValue = 0f;
         progressSlider.maxValue = 10;
+        progressSlider.value = 0;
 
+        time = timerMaxTime;
+
+        timerSlider.minValue = 0f;
         timerSlider.maxValue = timerMaxTime;
         timerSlider.value = timerSlider.maxValue;
     }
@@ -193,7 +198,8 @@ public class Minigames : MonoBehaviour
         {
             if (timerSlider.value > 0)
             {
-                timerSlider.value -= subtractTimer * Time.deltaTime;
+                time -= Time.deltaTime;
+                timerSlider.value = time;
             }
 
             else
