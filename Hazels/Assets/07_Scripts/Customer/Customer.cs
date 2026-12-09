@@ -15,6 +15,7 @@ public class Customer : MonoBehaviour
     public int orderCoins = 100;
     public int orderScore = 100;
     public float repAmount = 10;
+    public bool isBoss;
 
     [Header("Move Customer")]
     public GameObject midPosition;
@@ -82,7 +83,9 @@ public class Customer : MonoBehaviour
             return;
         }
 
-        int amountToOrder = Random.Range(1, Mathf.Min(maxPotions, potions.Count) + 1);
+        int bossOrder = maxPotions + 1;
+        
+        int amountToOrder = isBoss ? bossOrder : Random.Range(1, Mathf.Min(maxPotions, potions.Count) + 1);
 
         for (int i = 0; i < amountToOrder; i++)
         {
@@ -124,13 +127,15 @@ public class Customer : MonoBehaviour
             }
         }
 
+        float repToGuive = isBoss ? repAmount + (repAmount / 2) : repAmount;
+
         if (potionsToCheck.Count == 0)
         {
             finished = true;
             goodFinish = true;
-            GameManager.Instance.score += orderScore;
-            GameManager.Instance.coins += orderCoins;
-            GameManager.Instance.AddRep(repAmount);
+            GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore;
+            GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
+            GameManager.Instance.AddRep(repToGuive);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
@@ -140,9 +145,9 @@ public class Customer : MonoBehaviour
         {
             finished = true;
             badFinish = true;
-            GameManager.Instance.score += orderScore/4;
-            GameManager.Instance.coins += orderCoins/4;
-            GameManager.Instance.SubRep(repAmount);
+            GameManager.Instance.score += orderScore / 4;
+            GameManager.Instance.coins += orderCoins / 4;
+            GameManager.Instance.SubRep(repToGuive);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins

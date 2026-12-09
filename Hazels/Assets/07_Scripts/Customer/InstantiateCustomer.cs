@@ -64,7 +64,7 @@ public class InstantiateCustomer : MonoBehaviour
                 break;
             }
             
-            if (!merchantReleased)
+            if (!merchantReleased && customersLeft > 1)
             {
                 chance = Random.value;
                 GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
@@ -85,7 +85,7 @@ public class InstantiateCustomer : MonoBehaviour
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
 
-        if (!merchantReleased)
+        if (!merchantReleased && customersLeft > 1)
         {
             //Merchant
             if (chance <= (specialChance / 100))
@@ -123,6 +123,8 @@ public class InstantiateCustomer : MonoBehaviour
         else
         {
             Customer customerScript = newCustomer.GetComponent<Customer>();
+
+            if (customersLeft == 1) customerScript.isBoss = true;
 
             customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
