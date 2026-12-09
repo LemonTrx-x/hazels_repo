@@ -21,10 +21,10 @@ public class Customer : MonoBehaviour
     public GameObject midPosition;
     public GameObject endPosition;
     public int speed = 2;
-    public bool goToMid = false;
-    public bool finished = false;
-    public bool goodFinish = false;
-    public bool badFinish = false;
+    public bool goToMid;
+    public bool finished;
+    public bool goodFinish;
+    public bool badFinish;
     private bool soundPlayed;
 
     [Header("Customer Timer")]
@@ -83,7 +83,7 @@ public class Customer : MonoBehaviour
             return;
         }
 
-        int bossOrder = maxPotions + 1;
+        int bossOrder = maxPotions;
         
         int amountToOrder = isBoss ? bossOrder : Random.Range(1, Mathf.Min(maxPotions, potions.Count) + 1);
 
@@ -105,6 +105,7 @@ public class Customer : MonoBehaviour
 
         Debug.Log("My order is: " + potionsNames);
         startTimer = true;
+        timerFill.fillAmount = time;
         if (timerImage != null) timerImage.SetActive(true);
     }
 
@@ -202,6 +203,7 @@ public class Customer : MonoBehaviour
         if (finished == true)
         {
             this.transform.position = Vector3.Lerp(this.transform.position, endPosition.transform.position, speed * Time.deltaTime);
+            timerImage.SetActive(false);
         }
     }
 
