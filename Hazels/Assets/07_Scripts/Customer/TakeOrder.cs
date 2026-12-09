@@ -29,20 +29,11 @@ public class TakeOrder : InteractiveObj
                 dialogueScript.lines = customer.customerLines;
                 dialogueScript.dialoguePanel.SetActive(true);
                 dialogueScript.StartDialogue();
+                dialogueScript.moveCamera = true;
             }
 
             return;
         }
-
-        /*
-        for (int i = 0; i < customer.bagSlots.Count; i++)
-        {
-            if (customer.bagSlots[i].itemData != null)
-            {
-                customer.CheckOrder();
-            }
-        }
-        */
 
         if (!customer.finished)
         {
@@ -51,6 +42,7 @@ public class TakeOrder : InteractiveObj
                 dialogueScript.lines = customer.customerLines;
                 dialogueScript.dialoguePanel.SetActive(true);
                 dialogueScript.StartDialogue();
+                dialogueScript.moveCamera = true;
             }
         }
 

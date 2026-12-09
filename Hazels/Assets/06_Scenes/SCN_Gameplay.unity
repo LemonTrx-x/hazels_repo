@@ -14025,6 +14025,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4767400413853537203, guid: 193e91c5308e8464ba5f88df0585bc79, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4767400413853537203, guid: 193e91c5308e8464ba5f88df0585bc79, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -16924,6 +16928,37 @@ MonoBehaviour:
   m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &863431026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 863431031}
+  m_Layer: 0
+  m_Name: CameraTargetCustomer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &863431031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863431026}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.747, y: 1.5759001, z: 0.023000002}
+  m_LocalScale: {x: 0.33, y: 0.0549494, z: 0.33}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &867598648
 GameObject:
   m_ObjectHideFlags: 0
@@ -29460,6 +29495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   raycast: {fileID: 330585548}
+  moveCamera: {fileID: 330585549}
   cameraPlayer: {fileID: 330585546}
   mainCamera: {fileID: 330585543}
   playerController: {fileID: 1486918758}
@@ -30965,6 +31001,12 @@ MonoBehaviour:
   lines: []
   textSpeed: 0.05
   index: 0
+  camObj: {fileID: 330585546}
+  camTarget: {fileID: 863431031}
+  yawPivot: {fileID: 1486918753}
+  rotationSpeed: 5
+  maxUpAngle: 80
+  maxDownAngle: 80
 --- !u!1 &1541550421 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0db49a9a31f0235429c19a6d2eecdc7e, type: 3}
@@ -47743,6 +47785,7 @@ SceneRoots:
   - {fileID: 1696904195}
   - {fileID: 42434825}
   - {fileID: 1225271027}
+  - {fileID: 863431031}
   - {fileID: 1248793971}
   - {fileID: 1853446956}
   - {fileID: 1513349384}
