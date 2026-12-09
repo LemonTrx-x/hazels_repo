@@ -610,7 +610,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   itemDataBase: {fileID: 11400000, guid: adca0308a15059645932df533dd17684, type: 2}
+  useStartStock: 1
   loadScene: {fileID: 566279482}
+  saveData: {fileID: 11400000, guid: 3f395b00ce7fbd2429d367a3a9cf5ca2, type: 2}
   inMenu: 0
   inMinigame: 0
   inDialogue: 0
@@ -618,6 +620,7 @@ MonoBehaviour:
   dayInGame: 1
   score: 0
   startScore: 0
+  useStartScore: 1
   scoreText: {fileID: 1908584306}
   rep: 0
   maxRep: 100
@@ -625,6 +628,7 @@ MonoBehaviour:
   repFill: {fileID: 403888181}
   coins: 0
   startCoins: 500
+  useStartCoins: 1
   coinsText: {fileID: 232640967}
   dayText: {fileID: 411397970}
   input: {fileID: 1486918754}
@@ -31002,6 +31006,7 @@ MonoBehaviour:
   textSpeed: 0.05
   index: 0
   camObj: {fileID: 330585546}
+  moveCamera: 0
   camTarget: {fileID: 863431031}
   yawPivot: {fileID: 1486918753}
   rotationSpeed: 5

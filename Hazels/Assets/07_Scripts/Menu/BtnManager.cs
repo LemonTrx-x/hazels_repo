@@ -305,6 +305,8 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
+        GameManager.Instance.saveData.useThisData = true;
+
         SceneManager.LoadScene(2);
     }
     

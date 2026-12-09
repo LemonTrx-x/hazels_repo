@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,7 +9,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public ItemDataBase itemDataBase;
+    public bool useStartStock;
     public LoadScene loadScene;
+    public SaveData saveData;
 
     [Header("Booleans")]
     public bool inMenu;
@@ -21,6 +24,7 @@ public class GameManager : MonoBehaviour
     [Header("Player Data")]
     public int score;
     public int startScore = 0;
+    public bool useStartScore;
     public TextMeshProUGUI scoreText;
 
     public float rep;
@@ -30,6 +34,7 @@ public class GameManager : MonoBehaviour
 
     public int coins;
     public int startCoins = 500;
+    public bool useStartCoins;
     public TextMeshProUGUI coinsText;
 
     public TextMeshProUGUI dayText;
@@ -63,7 +68,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (itemDataBase != null)
+        UseSaveData();
+        
+        if (itemDataBase != null && useStartStock)
         {
             for (int i = 0; i < itemDataBase.items.Count; i++)
             {
@@ -71,14 +78,22 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        score = startScore;
-        coins = startCoins;
+        if (useStartScore) score = startScore;
+        if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         rep = startRep;
     }
 
     void Update()
     {
+        if (saveData != null)
+        {
+            saveData.day = dayInGame;
+            saveData.score = score;
+            saveData.rep = rep;
+            saveData.coins = coins;
+        }
+        
         if (scoreText != null) scoreText.text = score.ToString();
         if (coinsText != null) coinsText.text = coins.ToString();
         if (dayText != null) dayText.text = "DAY: " + dayInGame.ToString();
@@ -142,6 +157,21 @@ public class GameManager : MonoBehaviour
         if (rep > 0)
         {
             rep -= amount;
+        }
+    }
+
+    public void UseSaveData()
+    {
+        if (saveData.useThisData)
+        {
+            useStartCoins = false;
+            useStartScore = false;
+            useStartStock = false;
+
+            dayInGame = saveData.day;
+            score = saveData.score;
+            rep = saveData.rep;
+            coins = saveData.coins;
         }
     }
 }
