@@ -12,7 +12,8 @@ public class InstantiateCustomer : MonoBehaviour
         public bool released;
     }
 
-    public GameObject hotBarPlayer;
+    public GameObject customerBag;
+    private bool isMerchant;
 
     [Header("Positions")]
     public Transform spawn;
@@ -81,6 +82,8 @@ public class InstantiateCustomer : MonoBehaviour
 
     public void OnInstantiateCustomer(GameObject prefab)
     {
+        isMerchant = false;
+        
         GameObject newCustomer;
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
@@ -102,6 +105,7 @@ public class InstantiateCustomer : MonoBehaviour
                 merchantScript.objSpawn = newObjSpawn;
 
                 merchantReleased = true;
+                isMerchant = true;
             }
 
             //Customer
@@ -109,7 +113,7 @@ public class InstantiateCustomer : MonoBehaviour
             {
                 Customer customerScript = newCustomer.GetComponent<Customer>();
 
-                customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+                customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
                 customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
                 customerScript.maxPotions = newMaxPotions;
                 customerScript.midPosition = midPos;
@@ -126,7 +130,7 @@ public class InstantiateCustomer : MonoBehaviour
 
             if (customersLeft == 1) customerScript.isBoss = true;
 
-            customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+            customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
             customerScript.maxPotions = newMaxPotions;
             customerScript.midPosition = midPos;
@@ -137,6 +141,19 @@ public class InstantiateCustomer : MonoBehaviour
 
         customer = newCustomer;
         customersLeftText.gameObject.SetActive(true);
+    }
+
+    public void OnCustomerCheckOrder()
+    {
+        if (customer == null) return;
+        if (isMerchant) return;
+
+        Customer c = customer.GetComponent<Customer>();
+
+        if (c.customerOrder.Count == 0 || c.customerOrder == null) return;
+
+        c.CheckOrder();
+        c.GetComponent<TakeOrder>().Interact();
     }
 
     public void HandleMerchantInv()

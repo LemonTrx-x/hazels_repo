@@ -34,13 +34,15 @@ public class TakeOrder : InteractiveObj
             return;
         }
 
-        for (int i = 0; i < customer.hotBarSlots.Count; i++)
+        /*
+        for (int i = 0; i < customer.bagSlots.Count; i++)
         {
-            if (customer.hotBarSlots[i].itemData != null)
+            if (customer.bagSlots[i].itemData != null)
             {
                 customer.CheckOrder();
             }
         }
+        */
 
         if (!customer.finished)
         {

@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BtnManager : MonoBehaviour
-{
+{    
     [Header("ToDoList")]
     public GameObject playerPanel;
     public GameObject toDoList;
@@ -35,6 +35,10 @@ public class BtnManager : MonoBehaviour
     public TMP_Dropdown resDropdown;
     List<Resolution> resolutions;
 
+    [Header("Return Items")]
+    public GameObject hotBar;
+    private List<Slot> playerSlots = new List<Slot>();
+
     void Start()
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
@@ -45,6 +49,8 @@ public class BtnManager : MonoBehaviour
         }
 
         LookRes();
+
+        if (hotBar != null) playerSlots.AddRange(hotBar.GetComponentsInChildren<Slot>());
     }
 
     public void Options()
@@ -278,6 +284,19 @@ public class BtnManager : MonoBehaviour
             
             toDoList.SetActive(!toDoList.activeSelf);
             customersLeft.SetActive(!customersLeft.activeSelf);
+        }
+    }
+
+    public void ReturnItems()
+    {
+        if (playerSlots.Count == 0 || playerSlots == null || hotBar == null) return;
+
+        foreach (Slot slot in playerSlots)
+        {
+            if (slot.itemData == null) return;
+
+            slot.itemData.shopStock += slot.stock;
+            slot.ClearItem();
         }
     }
 
