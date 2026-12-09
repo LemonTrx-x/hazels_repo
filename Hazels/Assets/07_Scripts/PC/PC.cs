@@ -49,22 +49,20 @@ public class PC : MonoBehaviour
 
         PCNewItem newItemScript = clickedBtn.GetComponent<PCNewItem>();
 
-        //For new entries
-        if (returnList.Count == 0 && GameManager.Instance.coins > 0)
+        if (newItemScript.itemData == null) return;
+        if (GameManager.Instance.coins < newItemScript.price) return;
+
+        //New entries
+        if (returnList.Count == 0)
         {
             CreateEntry(newItemScript);
             return;
         }
 
-        //For already existing entries
+        //Existing entries
         foreach (PCReturnItem returnItem in returnList)
         {
-            if (GameManager.Instance.coins <= 0)
-            {
-                Debug.Log("Not enough money!");
-                return;
-            }
-            
+            //Same item
             if (returnItem.itemData == newItemScript.itemData)
             {
                 newItemScript.amount++;
@@ -73,6 +71,9 @@ public class PC : MonoBehaviour
                 return;
             }
         }
+
+        //Different item
+        CreateEntry(newItemScript);
     }
 
     public void CreateEntry(PCNewItem newItem)
