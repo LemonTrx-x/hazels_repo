@@ -213,7 +213,6 @@ public class Minigame2 : MonoBehaviour
             if (GameManager.Instance.isGamePaused) return;
 
             knifeCutterScript.cut = true;
-            Minigames.Instance.progress += interactMinigame.newProgressAmount;
         }
     }
 }

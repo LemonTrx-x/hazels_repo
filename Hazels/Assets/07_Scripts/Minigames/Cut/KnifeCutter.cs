@@ -46,13 +46,21 @@ public class KnifeCutter : MonoBehaviour
         if (!Physics.Raycast(transform.position, transform.up, out RaycastHit hit, rayDistance, cuttableLayers, QueryTriggerInteraction.Ignore)) return false;
 
         GameObject target = hit.collider.gameObject;
-        if (!target.CompareTag(cutTag)) return false;
+        if (!target.CompareTag(cutTag))
+        {
+            cut = false;
+            return false;
+        }
 
         Vector3 planeNormal = transform.TransformDirection(localCutNormal).normalized;
 
         GameObject piece = MeshSlicer.Slice(target, hit.point, planeNormal, capMaterial);
         min2.slicesList.Add(piece);
-        if (piece == null) return false;
+        if (piece == null)
+        {
+            cut = false;
+            return false;
+        }
 
         Rigidbody rb = piece.AddComponent<Rigidbody>();
         rb.mass = pieceMass;
@@ -62,6 +70,7 @@ public class KnifeCutter : MonoBehaviour
         Vector3 away = Vector3.Dot(fromKept, planeNormal) >= 0f ? planeNormal : -planeNormal;
         rb.AddForce(away * separationForce, ForceMode.Impulse);
 
+        Minigames.Instance.progress += min2.interactMinigame.newProgressAmount;
         cut = false;
         return true;
     }
