@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
 
     public float rep;
+    public bool useStartRep;
     public float maxRep = 1;
     public float startRep = 0.5f;
     public Image repFill;
@@ -68,8 +69,6 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        UseSaveData();
-        
         if (itemDataBase != null && useStartStock)
         {
             for (int i = 0; i < itemDataBase.items.Count; i++)
@@ -81,7 +80,9 @@ public class GameManager : MonoBehaviour
         if (useStartScore) score = startScore;
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
-        rep = startRep;
+        if (useStartRep) rep = startRep;
+
+        UseSaveData();
     }
 
     void Update()
@@ -167,6 +168,7 @@ public class GameManager : MonoBehaviour
             useStartCoins = false;
             useStartScore = false;
             useStartStock = false;
+            useStartRep = false;
 
             dayInGame = saveData.day;
             score = saveData.score;

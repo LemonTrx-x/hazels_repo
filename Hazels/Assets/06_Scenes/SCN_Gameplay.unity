@@ -623,6 +623,7 @@ MonoBehaviour:
   useStartScore: 1
   scoreText: {fileID: 1908584306}
   rep: 0
+  useStartRep: 1
   maxRep: 100
   startRep: 0
   repFill: {fileID: 403888181}

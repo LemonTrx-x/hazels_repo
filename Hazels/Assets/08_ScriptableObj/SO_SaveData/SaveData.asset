@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3047b03d8fc381443bb410b4633f1281, type: 3}
   m_Name: SaveData
   m_EditorClassIdentifier: Assembly-CSharp::SaveData
-  useThisData: 1
+  useThisData: 0
   day: 0
   score: 0
   rep: 0
