@@ -29,6 +29,9 @@ public class InstantiateCustomer : MonoBehaviour
 
     [Header("CustomerData")]
     public int customersLeft = 1;
+    public int customersDay1;
+    public int customersDay2;
+    public int customersDay3;
     public TextMeshProUGUI customersLeftText;
     public int newMaxPotions = 1;
 
@@ -48,6 +51,8 @@ public class InstantiateCustomer : MonoBehaviour
     void Start()
     {
         customersLeftText.gameObject.SetActive(false);
+
+        CheckDay();
     }
 
     void Update()
@@ -78,6 +83,13 @@ public class InstantiateCustomer : MonoBehaviour
                 OnInstantiateCustomer(customerPrefab);
             }
         }
+    }
+
+    public void CheckDay()
+    {
+        if (GameManager.Instance.dayInGame == 1) customersLeft = customersDay1;
+        if (GameManager.Instance.dayInGame == 2) customersLeft = customersDay2;
+        if (GameManager.Instance.dayInGame == 3) customersLeft = customersDay3;
     }
 
     public void OnInstantiateCustomer(GameObject prefab)
