@@ -2,15 +2,34 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [Header("Items")]
     public ItemDataBase itemDataBase;
+    public List<ItemData> itemsDay1 = new List<ItemData>();
+    public List<ItemData> itemsDay2 = new List<ItemData>();
+    public List<ItemData> itemsDay3 = new List<ItemData>();
+
+    [Header("Recipes")]
+    public List<RecipeData> recipesDay1 = new List<RecipeData>();
+    public List<RecipeData> recipesDay2 = new List<RecipeData>();
+    public List<RecipeData> recipesDay3 = new List<RecipeData>();
+
+    [Header("Potions")]
+    public ItemDataBase potionsDataBase;
+    public List<ItemData> potionsDay1 = new List<ItemData>();
+    public List<ItemData> potionsDay2 = new List<ItemData>();
+    public List<ItemData> potionsDay3 = new List<ItemData>();
+
+    [Header("References")]
     public bool useStartStock;
     public LoadScene loadScene;
     public SaveData saveData;
+    public PC pc;
 
     [Header("Booleans")]
     public bool inMenu;
@@ -32,8 +51,8 @@ public class GameManager : MonoBehaviour
     public float startRep = 0.5f;
     public Image repFill;
 
-    public int coins;
-    public int startCoins = 500;
+    public float coins;
+    public float startCoins = 500;
     public bool useStartCoins;
     public TextMeshProUGUI coinsText;
 
@@ -58,6 +77,8 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
 
+        CheckDay();
+        
         //Initialize the DataBase
         if (itemDataBase != null) itemDataBase.InitializeDataBase();
 
@@ -160,13 +181,61 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void CheckDay()
+    {
+        if (dayInGame == 1)
+        {
+            itemDataBase.items.Clear();
+            itemDataBase.items.AddRange(itemsDay1);
+
+            Minigames.Instance.allRecipes.Clear();
+            Minigames.Instance.allRecipes.AddRange(recipesDay1);
+
+            potionsDataBase.items.Clear();
+            potionsDataBase.items.AddRange(potionsDay1);
+        }
+
+        if (dayInGame == 2)
+        {
+            itemDataBase.items.AddRange(itemsDay2);
+
+            Minigames.Instance.allRecipes.AddRange(recipesDay2);
+
+            potionsDataBase.items.AddRange(potionsDay2);
+        }
+
+        if (dayInGame == 3)
+        {
+            itemDataBase.items.AddRange(itemsDay3);
+
+            Minigames.Instance.allRecipes.AddRange(recipesDay3);
+
+            potionsDataBase.items.AddRange(potionsDay3);
+        }
+    }
+
+    public void AddOrderItems()
+    {
+        if (pc == null) return;
+
+        if (pc.returnList == null ||
+            pc.returnList.Count <= 0)
+            return;
+        
+        foreach (PCReturnItem returnItem in pc.returnList)
+        {
+            returnItem.itemData.shopStock += returnItem.amount;
+            returnItem.amount = 0;
+        }
+    }
+
     public void UseSaveData()
     {
         if (saveData.useThisData)
         {
+            useStartStock = false;
             useStartCoins = false;
             useStartScore = false;
-            useStartStock = false;
             useStartRep = false;
 
             dayInGame = saveData.day;

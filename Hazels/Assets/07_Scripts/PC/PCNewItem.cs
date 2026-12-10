@@ -8,11 +8,12 @@ public class PCNewItem : MonoBehaviour
     public ItemData itemData;
     public Image imageSprite;
     public TextMeshProUGUI textPrice;
-    public int amount;
 
     [Header("Inflation")]
-    public int price;
-    [SerializeField, Min(0)] int priceChange = 1;
+    public float price;
+    [Tooltip("Price Change %")]
+    [SerializeField, Min(0)] int priceChange = 10;
+    float priceChangeValue;
     [SerializeField, Min(0f)] float priceUpChance = 10f;
     [SerializeField, Min(0f)] float priceDownChance = 10f;
     [SerializeField, Min(0f)] float priceNormalChance = 80f;
@@ -22,6 +23,8 @@ public class PCNewItem : MonoBehaviour
     void Start()
     {
         if (itemData != null) price = itemData.price;
+
+        priceChangeValue = (price * priceChange) / 100;
 
         result = Throw();
 
@@ -33,17 +36,17 @@ public class PCNewItem : MonoBehaviour
         float total = priceUpChance + priceDownChance + priceNormalChance;
         if (total <= 0f) return 0;
 
-        float tirada = Random.Range(0f, total);
+        float priceThrow = Random.Range(0f, total);
 
-        if (tirada < priceUpChance)
+        if (priceThrow < priceUpChance)
         {
-            price += priceChange;
+            price += priceChangeValue;
             return 1;
         }
 
-        if (tirada < priceUpChance + priceDownChance)
+        if (priceThrow < priceUpChance + priceDownChance)
         {
-            price -= priceChange;
+            price -= priceChangeValue;
             return -1;
         }
 
@@ -59,20 +62,11 @@ public class PCNewItem : MonoBehaviour
 
         imageSprite.sprite = itemData.icon;
         
-        if (result == 1)
-        {
-            textPrice.color = Color.red;
-        }
+        if (result == 1) textPrice.color = Color.red;
 
-        if (result == -1)
-        {
-            textPrice.color = Color.green;
-        }
+        if (result == -1) textPrice.color = Color.green;
 
-        if (result == 0)
-        {
-            textPrice.color = Color.white;
-        }
+        if (result == 0) textPrice.color = Color.white;
 
         textPrice.text = price.ToString();
     }

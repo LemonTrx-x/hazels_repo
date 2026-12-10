@@ -11,7 +11,7 @@ public class PCReturnItem : MonoBehaviour
     public TextMeshProUGUI itemName;
     public TextMeshProUGUI itemAmount;
     private PC pc;
-    [HideInInspector] public int amount;
+    public int amount;
 
     void Start()
     {
@@ -22,8 +22,8 @@ public class PCReturnItem : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        GameManager.Instance.coins += newItemScript.price * newItemScript.amount;
-        newItemScript.amount = 0;
+        GameManager.Instance.coins += newItemScript.price * amount;
+        amount = 0;
         pc.returnList.Remove(gameObject.GetComponent<PCReturnItem>());
         Destroy(gameObject);
     }
