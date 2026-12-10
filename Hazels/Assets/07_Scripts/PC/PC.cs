@@ -14,33 +14,18 @@ public class PC : MonoBehaviour
 
     void Start()
     {
-        if (orderTemplate != null)
-        {
-            orderTemplate.SetActive(false);
-        }
+        if (orderTemplate != null) orderTemplate.SetActive(false);
 
-        if (coinsText != null)
-        {
-            coinsText.text = GameManager.Instance.coins.ToString();
-        }
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString();
 
-        if (scoreText != null)
-        {
-            scoreText.text = GameManager.Instance.score.ToString();
-        }
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString();
     }
 
     void Update()
     {
-        if (coinsText != null)
-        {
-            coinsText.text = GameManager.Instance.coins.ToString();
-        }
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString();
 
-        if (scoreText != null)
-        {
-            scoreText.text = GameManager.Instance.score.ToString();
-        }
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString();
     }
 
     public void OrderEntry(Button clickedBtn)
@@ -65,8 +50,8 @@ public class PC : MonoBehaviour
             //Same item
             if (returnItem.itemData == newItemScript.itemData)
             {
-                newItemScript.amount++;
-                returnItem.itemAmount.text = newItemScript.amount.ToString();
+                returnItem.amount++;
+                returnItem.itemAmount.text = returnItem.amount.ToString();
                 GameManager.Instance.coins -= newItemScript.price;
                 return;
             }
@@ -86,8 +71,8 @@ public class PC : MonoBehaviour
         returnItemScript.itemSprite.sprite = newItem.itemData.icon;
         returnItemScript.itemName.text = newItem.itemData.itemName;
 
-        newItem.amount++;
-        returnItemScript.itemAmount.text = newItem.amount.ToString();
+        returnItemScript.amount++;
+        returnItemScript.itemAmount.text = returnItemScript.amount.ToString();
         GameManager.Instance.coins -= newItem.price;
 
         returnItemScript.newItemScript = newItem;

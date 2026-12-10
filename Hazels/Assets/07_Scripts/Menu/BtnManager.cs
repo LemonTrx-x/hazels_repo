@@ -2,11 +2,10 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BtnManager : MonoBehaviour
-{
+{    
     [Header("ToDoList")]
     public GameObject playerPanel;
     public GameObject toDoList;
@@ -35,6 +34,10 @@ public class BtnManager : MonoBehaviour
     public TMP_Dropdown resDropdown;
     List<Resolution> resolutions;
 
+    [Header("Return Items")]
+    public GameObject hotBar;
+    private List<Slot> playerSlots = new List<Slot>();
+
     void Start()
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
@@ -45,6 +48,8 @@ public class BtnManager : MonoBehaviour
         }
 
         LookRes();
+
+        if (hotBar != null) playerSlots.AddRange(hotBar.GetComponentsInChildren<Slot>());
     }
 
     public void Options()
@@ -281,12 +286,36 @@ public class BtnManager : MonoBehaviour
         }
     }
 
+    public void ReturnItems()
+    {
+        if (playerSlots.Count == 0 || playerSlots == null || hotBar == null) return;
+
+        foreach (Slot slot in playerSlots)
+        {
+            if (slot.itemData == null) return;
+
+            slot.itemData.shopStock += slot.stock;
+            slot.ClearItem();
+        }
+    }
+
     //For the prototype
     public void EndDay()
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        SceneManager.LoadScene(2);
+        if (GameManager.Instance.dayInGame < 3)
+        {
+            GameManager.Instance.dayInGame++;
+            GameManager.Instance.saveData.useThisData = true;
+            GameManager.Instance.AddOrderItems();
+            GameManager.Instance.loadScene.OnLoadScene(2);
+        }
+
+        else
+        {
+            GameManager.Instance.loadScene.OnLoadScene(3);
+        }
     }
     
     public void Exit()

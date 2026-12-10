@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
     public Raycast raycast; //CLAUDE
     private PlayerInput playerInput;
     private Vector2 inputCamera;
+    public MoveCameraPlayer moveCamera;
 
     [Header("Camera")]
     public Transform cameraPlayer;
@@ -47,11 +47,13 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if (!(GameManager.Instance.inMenu
-            || GameManager.Instance.inMinigame
-            || GameManager.Instance.isGamePaused
-            || GameManager.Instance.inDialogue
-            || GameManager.Instance.inPC))
+        if (!(GameManager.Instance.inMenu || 
+            GameManager.Instance.inMinigame || 
+            GameManager.Instance.isGamePaused || 
+            GameManager.Instance.inDialogue || 
+            GameManager.Instance.inPC || 
+            moveCamera.isMovingToNew || 
+            moveCamera.isMovingToOld))
         {
             HandleCamera();
             HandleMove();

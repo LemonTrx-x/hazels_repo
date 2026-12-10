@@ -40,7 +40,7 @@ public class Customer : MonoBehaviour
     public string[] badLines;
 
     [Header("Player")]
-    [HideInInspector] public List<Slot> hotBarSlots = new List<Slot>();
+    [HideInInspector] public List<Slot> bagSlots = new List<Slot>();
     [HideInInspector] public List<ItemData> potionsToCheck = new List<ItemData>();
     
     void Start()
@@ -111,12 +111,12 @@ public class Customer : MonoBehaviour
 
     public void CheckOrder()
     {
-        for (int i = 0; i < hotBarSlots.Count; i++)
+        for (int i = 0; i < bagSlots.Count; i++)
         {
-            if (hotBarSlots[i].itemData != null)
+            if (bagSlots[i].itemData != null)
             {
-                potionsToCheck.Add(hotBarSlots[i].itemData);
-                hotBarSlots[i].ClearItem();
+                potionsToCheck.Add(bagSlots[i].itemData);
+                bagSlots[i].ClearItem();
             }
         }
 
