@@ -18618,11 +18618,9 @@ MonoBehaviour:
     released: 0
   - customerPrefab: {fileID: 1597416547028590447, guid: d282cb468f6632246b0df31c33582e50, type: 3}
     released: 0
-  - customerPrefab: {fileID: 1597416547028590447, guid: 1318e9a70110991499ffe18b05c78d80, type: 3}
-    released: 0
   customerTimerParent: {fileID: 742761829}
   customerTimerFill: {fileID: 901741814}
-  customersLeft: 4
+  customersLeft: 3
   customersLeftText: {fileID: 1085441826}
   newMaxPotions: 1
   merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
