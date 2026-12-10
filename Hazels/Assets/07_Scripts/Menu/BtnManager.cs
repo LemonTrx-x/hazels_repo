@@ -5,7 +5,12 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class BtnManager : MonoBehaviour
-{    
+{
+    [Header("Ranking")]
+    public GameObject rankingPanel;
+    public TextMeshProUGUI pointsText;
+    public TextMeshProUGUI repText;
+    
     [Header("ToDoList")]
     public GameObject playerPanel;
     public GameObject toDoList;
@@ -297,6 +302,14 @@ public class BtnManager : MonoBehaviour
             slot.itemData.shopStock += slot.stock;
             slot.ClearItem();
         }
+    }
+
+    public void ShowRanking()
+    {
+        pointsText.text = "Points: " + GameManager.Instance.score.ToString();
+        repText.text = "Rep: " + GameManager.Instance.rep.ToString();
+        
+        rankingPanel.SetActive(true);
     }
 
     //For the prototype
