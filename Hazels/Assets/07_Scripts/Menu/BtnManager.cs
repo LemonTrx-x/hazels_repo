@@ -305,7 +305,7 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        if (GameManager.Instance.dayInGame > 3)
+        if (GameManager.Instance.dayInGame < 3)
         {
             GameManager.Instance.dayInGame++;
             GameManager.Instance.saveData.useThisData = true;

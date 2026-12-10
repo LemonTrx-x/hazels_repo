@@ -15,5 +15,5 @@ MonoBehaviour:
   useThisData: 0
   day: 0
   score: 0
-  rep: 0
+  rep: 1
   coins: 0

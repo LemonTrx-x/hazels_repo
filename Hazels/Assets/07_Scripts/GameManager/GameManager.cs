@@ -1,5 +1,4 @@
 using TMPro;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -69,6 +68,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        UseSaveData();
+
         if (itemDataBase != null && useStartStock)
         {
             for (int i = 0; i < itemDataBase.items.Count; i++)
@@ -81,8 +82,6 @@ public class GameManager : MonoBehaviour
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
-
-        UseSaveData();
     }
 
     void Update()

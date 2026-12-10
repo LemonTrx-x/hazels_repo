@@ -7,6 +7,6 @@ public class SaveData : ScriptableObject
 
     public int day = 0;
     public int score = 0;
-    public float rep = 0;
+    public float rep = 1;
     public int coins = 0;
 }
