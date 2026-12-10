@@ -77,8 +77,6 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        CheckDay();
-        
         //Initialize the DataBase
         if (itemDataBase != null) itemDataBase.InitializeDataBase();
 
@@ -103,6 +101,8 @@ public class GameManager : MonoBehaviour
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
+
+        CheckDay();
     }
 
     void Update()
