@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: It divides in smaller ones
   recipe: {fileID: 0}
   price: 0
+  time: 0

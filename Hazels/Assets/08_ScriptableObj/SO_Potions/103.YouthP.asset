@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: I'm oldn't
   recipe: {fileID: 11400000, guid: e90f34fc4502712408ca0b4a4a0c1918, type: 2}
   price: 0
+  time: 60

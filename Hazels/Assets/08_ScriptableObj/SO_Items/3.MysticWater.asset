@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Mega salty
   recipe: {fileID: 0}
   price: 15
+  time: 0

@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Cristal clear
   recipe: {fileID: 11400000, guid: 144794710a36dba428f896f46c632487, type: 2}
   price: 0
+  time: 60

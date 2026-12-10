@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Tummy hurts :,(
   recipe: {fileID: 11400000, guid: a63c0dee9f97a7b4da907116fb77a565, type: 2}
   price: 0
+  time: 60

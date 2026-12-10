@@ -34,6 +34,9 @@ public class InstantiateCustomer : MonoBehaviour
     public int customersDay3;
     public TextMeshProUGUI customersLeftText;
     public int newMaxPotions = 1;
+    public int maxPotionsDay1 = 2;
+    public int maxPotionsDay2 = 3;
+    public int maxPotionsDay3 = 5;
 
     [Header("Merchant")]
     private Merchant merchant;
@@ -87,9 +90,23 @@ public class InstantiateCustomer : MonoBehaviour
 
     public void CheckDay()
     {
-        if (GameManager.Instance.dayInGame == 1) customersLeft = customersDay1;
-        if (GameManager.Instance.dayInGame == 2) customersLeft = customersDay2;
-        if (GameManager.Instance.dayInGame == 3) customersLeft = customersDay3;
+        if (GameManager.Instance.dayInGame == 1)
+        {
+            customersLeft = customersDay1;
+            newMaxPotions = maxPotionsDay1;
+        }
+
+        if (GameManager.Instance.dayInGame == 2)
+        {
+            customersLeft = customersDay2;
+            newMaxPotions = maxPotionsDay2;
+        }
+
+        if (GameManager.Instance.dayInGame == 3)
+        {
+            customersLeft = customersDay3;
+            newMaxPotions = maxPotionsDay3;
+        }
     }
 
     public void OnInstantiateCustomer(GameObject prefab)

@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Toasty :)
   recipe: {fileID: 11400000, guid: b19831ac375d57e4ab3ba0da69290891, type: 2}
   price: 0
+  time: 60

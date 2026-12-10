@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Boing
   recipe: {fileID: 0}
   price: 30
+  time: 0

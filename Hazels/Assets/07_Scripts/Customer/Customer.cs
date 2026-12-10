@@ -31,7 +31,7 @@ public class Customer : MonoBehaviour
     public GameObject timerImage;
     public Image timerFill;
     public float time;
-    public float maxTime = 30f;
+    public float maxTime;
     private bool startTimer;
     
     [Header("Customer Lines")]
@@ -46,7 +46,6 @@ public class Customer : MonoBehaviour
     void Start()
     {
         goToMid = true;
-        time = maxTime;
         startTimer = false;
 
         for (int i = 0; i < potionsDataBase.items.Count; i++)
@@ -76,6 +75,8 @@ public class Customer : MonoBehaviour
     {
         customerOrder.Clear();
         potionsNames = "";
+        maxTime = 0;
+        time = 0;
 
         if (potions == null || potions.Count == 0 || maxPotions <= 0)
         {
@@ -96,6 +97,9 @@ public class Customer : MonoBehaviour
         for (int i = 0; i < customerOrder.Count; i++)
         {
             potionsNames += customerOrder[i].itemName;
+
+            maxTime += customerOrder[i].time;
+            time = maxTime;
 
             if (i < customerOrder.Count - 1)
             {

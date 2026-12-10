@@ -16,4 +16,5 @@ public class ItemData : ScriptableObject
     public string frase;
     public RecipeData recipe;
     public int price = 5;
+    public float time = 30f;
 }

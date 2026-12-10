@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: The End?
   recipe: {fileID: 0}
   price: 100
+  time: 0
