@@ -9,16 +9,47 @@ public class InstantiateObj : MonoBehaviour
     public Image itemIcon;
     public TextMeshProUGUI shopStockText;
 
+    public ItemDataBase itemDB;
+    public bool unlock;
+
     public int itemForce = 250;
 
     void Start()
     {
+        unlock = CheckItemUnlock();
+
+        if (unlock)
+        {
+            this.GetComponent<Button>().interactable = true;
+
+            itemIcon.enabled = true;
+            shopStockText.enabled = true;
+        }
+
+        else
+        {
+            this.GetComponent<Button>().interactable = false;
+
+            itemIcon.enabled = false;
+            shopStockText.enabled = false;
+        }
+
         if (item != null && itemIcon != null) itemIcon.sprite = item.icon; itemIcon.preserveAspect = true;
     }
 
     void Update()
     {
         if (item != null && shopStockText != null) shopStockText.text = item.shopStock.ToString();
+    }
+
+    public bool CheckItemUnlock()
+    {
+        for (int i = 0; i < itemDB.items.Count; i++)
+        {
+            if (item == itemDB.items[i]) return true;
+        }
+
+        return false;
     }
 
     public void OnInstantiateObj()

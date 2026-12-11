@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class PCNewItem : MonoBehaviour
 {
@@ -8,6 +9,9 @@ public class PCNewItem : MonoBehaviour
     public ItemData itemData;
     public Image imageSprite;
     public TextMeshProUGUI textPrice;
+    public ItemDataBase itemDB;
+    public Image coinSprite;
+    public bool unlock;
 
     [Header("Inflation")]
     public float price;
@@ -22,6 +26,26 @@ public class PCNewItem : MonoBehaviour
 
     void Start()
     {
+        unlock = CheckItemUnlock();
+
+        if (unlock)
+        {
+            this.GetComponent<Button>().interactable = true;
+
+            imageSprite.enabled = true;
+            coinSprite.enabled = true;
+            textPrice.enabled = true;
+        }
+
+        else
+        {
+            this.GetComponent<Button>().interactable = false;
+
+            imageSprite.enabled = false;
+            coinSprite.enabled = false;
+            textPrice.enabled = false;
+        }
+
         if (itemData != null) price = itemData.price;
 
         priceChangeValue = (price * priceChange) / 100;
@@ -29,6 +53,16 @@ public class PCNewItem : MonoBehaviour
         result = Throw();
 
         ShowItemData();
+    }
+
+    public bool CheckItemUnlock()
+    {
+        for (int i = 0; i < itemDB.items.Count; i++)
+        {
+            if (itemData == itemDB.items[i]) return true;
+        }
+
+        return false;
     }
 
     public int Throw()

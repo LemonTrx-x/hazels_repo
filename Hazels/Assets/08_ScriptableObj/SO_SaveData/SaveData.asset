@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SaveData
   m_EditorClassIdentifier: Assembly-CSharp::SaveData
   useThisData: 0
-  day: 0
+  day: 1
   score: 0
-  rep: 1
-  coins: 0
+  rep: 50
+  coins: 500
