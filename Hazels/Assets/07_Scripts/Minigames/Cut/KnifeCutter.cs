@@ -1,6 +1,8 @@
 using UnityEngine;
 
 /// <summary>
+/// Help from CLAUDE
+/// 
 /// Casts a ray along the knife (transform.up). If it hits an object with the cut tag,
 /// the object's mesh is sliced at that point, the hole is filled and the cut piece
 /// gets a Rigidbody and a MeshCollider.
@@ -65,7 +67,7 @@ public class KnifeCutter : MonoBehaviour
         Rigidbody rb = piece.AddComponent<Rigidbody>();
         rb.mass = pieceMass;
 
-        // Push the piece away from the part that stayed
+        //Push the piece away from the part that stayed
         Vector3 fromKept = piece.GetComponent<Renderer>().bounds.center - target.GetComponent<Renderer>().bounds.center;
         Vector3 away = Vector3.Dot(fromKept, planeNormal) >= 0f ? planeNormal : -planeNormal;
         rb.AddForce(away * separationForce, ForceMode.Impulse);
