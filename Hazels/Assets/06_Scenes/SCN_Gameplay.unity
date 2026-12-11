@@ -39494,13 +39494,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1850608854}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0000000037252894, y: -0.000000029802315, z: -0.7495299, w: 0.6619705}
-  m_LocalPosition: {x: 0.001016, y: -0.002368, z: -0.000117}
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.001016, y: -0.0029, z: -0.00012}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1452979080}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -97.099}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!114 &1850608856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46705,7 +46705,7 @@ MonoBehaviour:
   knifeNewPos: {fileID: 1584285212}
   knifeInitialPos: {fileID: 2131170464}
   knifeMaxDrop: {fileID: 654068232}
-  speed: 20
+  speed: 40
   dropKnife: 0
   goToNew: 0
   goToOld: 0
