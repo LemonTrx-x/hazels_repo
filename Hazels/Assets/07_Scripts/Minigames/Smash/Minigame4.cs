@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -32,7 +33,12 @@ public class Minigame4 : MonoBehaviour
     public bool goToOld;
 
     public float moveTime = 1f;
-    
+
+    [Header("References")]
+    public Transform objSpawn;
+    public GameObject objToSpawn;
+    public List<Slot> slots = new List<Slot>();
+
     void Start()
     {
         handInitialPos.position = hand.transform.position;
@@ -51,6 +57,7 @@ public class Minigame4 : MonoBehaviour
                 GetComponentInParent<Collider>().enabled = false;
 
                 LowProgress();
+                SpawnObj();
             }
 
             else
@@ -133,6 +140,31 @@ public class Minigame4 : MonoBehaviour
                 hand.transform.position = handNewPos.position;
                 returnHand = false;
                 handMoving = false;
+            }
+        }
+    }
+
+    public void SpawnObj()
+    {
+        if (objToSpawn != null) return;
+
+        slots.Clear();
+        slots.AddRange(Minigames.Instance.chestSlots);
+
+        //Needs fix. Spawns the previous item. Might be due to for loop
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i].itemData != null)
+            {
+                GameObject newObj = Instantiate(slots[i].itemData.prefab, objSpawn.position, objSpawn.rotation);
+                objToSpawn = newObj;
+
+                newObj.transform.localScale /= 4; //Temporary
+
+                //Might need to change the GetComponent to GetComponentInChildren because of how we will implemenet the art in-engine
+                newObj.GetComponent<TakeItem>().enabled = false;
+                newObj.GetComponent<Outline>().enabled = false;
+                newObj.tag = "CanSmash";
             }
         }
     }
