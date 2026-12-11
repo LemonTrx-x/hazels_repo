@@ -530,7 +530,7 @@ MonoBehaviour:
   startRep: 0
   repFill: {fileID: 403888181}
   coins: 0
-  startCoins: 500
+  startCoins: 0
   useStartCoins: 1
   coinsText: {fileID: 232640967}
   dayText: {fileID: 411397970}
