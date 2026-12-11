@@ -20,6 +20,7 @@ public class BtnManager : MonoBehaviour
     [Header("Options")]
     public GameObject optionsPanel;
     public GameObject settignsScroll;
+    public GameObject surrenderPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -316,8 +317,27 @@ public class BtnManager : MonoBehaviour
         rankingPanel.SetActive(true);
     }
 
+    public void SurrenderPanel()
+    {
+        if (surrenderPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        surrenderPanel.SetActive(!surrenderPanel.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void Surrender()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        GameManager.Instance.loadScene.OnLoadScene(3); //EndScene
+    }
+
     public void EndTutorial()
     {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
         GameManager.Instance.loadScene.OnLoadScene(0); //MainMenu
     }
 
