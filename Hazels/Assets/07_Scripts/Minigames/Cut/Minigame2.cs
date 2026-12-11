@@ -17,8 +17,12 @@ public class Minigame2 : MonoBehaviour
     private Quaternion knifeFBXInitialRot;
     private Quaternion knifeFBXNewRot = Quaternion.Euler(0, -90, 270);
 
-    public bool goToNew = false;
-    public bool goToOld = false;
+    public GameObject knifeMaxDrop;
+    public float speed = 10f;
+    public bool dropKnife;
+
+    public bool goToNew;
+    public bool goToOld;
 
     public float moveTime = 1f;
 
@@ -64,7 +68,8 @@ public class Minigame2 : MonoBehaviour
         if (Minigames.Instance.currentMinigame == interactMinigame.newCurrentMinigame && knife != null)
         {
             ChangeKnifePos();
-            
+            DropKnife();
+
             if (GameManager.Instance.inMinigame)
             {
                 GetComponentInParent<Collider>().enabled = false;
@@ -143,6 +148,23 @@ public class Minigame2 : MonoBehaviour
         }
     }
 
+    public void DropKnife()
+    {
+        if (dropKnife)
+        {
+            Vector3 dropPos = new Vector3(knife.transform.localPosition.x, knifeMaxDrop.transform.localPosition.y, knife.transform.localPosition.z);
+
+            knife.transform.localPosition = Vector3.Lerp(knife.transform.localPosition, dropPos, speed * Time.deltaTime);
+
+            if (Vector3.Distance(knife.transform.localPosition, dropPos) < 0.001f)
+            {
+                knife.transform.localPosition = dropPos;
+                knifeCutterScript.cut = true;
+                dropKnife = false;
+            }
+        }
+    }
+
     public void MouseMove()
     {
         if (goToNew || goToOld) return;
@@ -182,6 +204,7 @@ public class Minigame2 : MonoBehaviour
     private void ApplyMove()
     {
         if (goToNew || goToOld) return;
+        if (dropKnife) return;
 
         Vector3 targetPos = origin + axis * targetOffset;
 
@@ -212,7 +235,7 @@ public class Minigame2 : MonoBehaviour
         {
             if (GameManager.Instance.isGamePaused) return;
 
-            knifeCutterScript.cut = true;
+            dropKnife = true;
         }
     }
 }

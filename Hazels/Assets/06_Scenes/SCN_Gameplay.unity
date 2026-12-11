@@ -2487,6 +2487,7 @@ Transform:
   - {fileID: 1263324713}
   - {fileID: 1584285213}
   - {fileID: 2131170464}
+  - {fileID: 654068233}
   - {fileID: 2067094057}
   - {fileID: 298671749}
   - {fileID: 40524360}
@@ -13396,6 +13397,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645020005}
   m_CullTransparentMesh: 1
+--- !u!1 &654068232
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 654068233}
+  m_Layer: 0
+  m_Name: KnifeMaxDrop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &654068233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654068232}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.394, y: 0.969, z: 0.034}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 105227591}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &656239506
 GameObject:
   m_ObjectHideFlags: 0
@@ -36230,7 +36262,7 @@ Transform:
   m_GameObject: {fileID: 1696904194}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9208073, z: -0, w: 0.3900178}
-  m_LocalPosition: {x: -4.207, y: 1.02, z: 0.636}
+  m_LocalPosition: {x: -4.207, y: 1.064, z: 0.636}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36271,8 +36303,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.41010568, y: 0.36880475, z: 0.39802784}
-  m_Center: {x: 0.0070939665, y: 0.18134192, z: -0.0008991212}
+  m_Size: {x: 0.4101059, y: 0.42745274, z: 0.39802808}
+  m_Center: {x: 0.0070939665, y: 0.15201792, z: -0.0008991212}
 --- !u!54 &1696904199
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -46651,7 +46683,7 @@ MonoBehaviour:
   chestUI: {fileID: 1819056634}
   newCookedObjSpawn: {fileID: 1930198181}
   newCurrentMinigame: 2
-  newProgressAmount: 25
+  newProgressAmount: 12.5
   newMaxProgress: 100
 --- !u!114 &2078715919
 MonoBehaviour:
@@ -46672,6 +46704,9 @@ MonoBehaviour:
   knifeFBX: {fileID: 1541550421}
   knifeNewPos: {fileID: 1584285212}
   knifeInitialPos: {fileID: 2131170464}
+  knifeMaxDrop: {fileID: 654068232}
+  speed: 20
+  dropKnife: 0
   goToNew: 0
   goToOld: 0
   moveTime: 10
