@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     [Header("Player Data")]
     public int score;
     public int startScore = 0;
+    public int saveScore = 0; //For the different finals
     public TextMeshProUGUI scoreText;
 
     public float rep;
@@ -110,7 +111,7 @@ public class GameManager : MonoBehaviour
         if (saveData != null)
         {
             saveData.day = dayInGame;
-            //saveData.score = score;
+            saveData.score = saveScore;
             saveData.rep = rep;
             saveData.coins = coins;
         }
@@ -238,7 +239,7 @@ public class GameManager : MonoBehaviour
             useStartRep = false;
 
             dayInGame = saveData.day;
-            //score = saveData.score;
+            saveScore = saveData.score;
             rep = saveData.rep;
             coins = saveData.coins;
         }

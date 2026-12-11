@@ -310,7 +310,9 @@ public class BtnManager : MonoBehaviour
         pointsText.text = "Points: " + GameManager.Instance.score.ToString();
         repText.text = "Rep: " + GameManager.Instance.rep.ToString();
         rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
-        
+
+        GameManager.Instance.saveScore += GameManager.Instance.score;
+
         rankingPanel.SetActive(true);
     }
 
