@@ -10,6 +10,7 @@ public class InstantiateObj : MonoBehaviour
     public TextMeshProUGUI shopStockText;
 
     public ItemDataBase itemDB;
+    public GameObject lockIcon;
     public bool unlock;
 
     public int itemForce = 250;
@@ -22,6 +23,7 @@ public class InstantiateObj : MonoBehaviour
         {
             this.GetComponent<Button>().interactable = true;
 
+            lockIcon.SetActive(false);
             itemIcon.enabled = true;
             shopStockText.enabled = true;
         }
@@ -30,6 +32,7 @@ public class InstantiateObj : MonoBehaviour
         {
             this.GetComponent<Button>().interactable = false;
 
+            lockIcon.SetActive(true);
             itemIcon.enabled = false;
             shopStockText.enabled = false;
         }

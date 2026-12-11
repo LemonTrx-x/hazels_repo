@@ -11,6 +11,7 @@ public class PCNewItem : MonoBehaviour
     public TextMeshProUGUI textPrice;
     public ItemDataBase itemDB;
     public Image coinSprite;
+    public GameObject lockIcon;
     public bool unlock;
 
     [Header("Inflation")]
@@ -32,6 +33,7 @@ public class PCNewItem : MonoBehaviour
         {
             this.GetComponent<Button>().interactable = true;
 
+            lockIcon.SetActive(false);
             imageSprite.enabled = true;
             coinSprite.enabled = true;
             textPrice.enabled = true;
@@ -41,6 +43,7 @@ public class PCNewItem : MonoBehaviour
         {
             this.GetComponent<Button>().interactable = false;
 
+            lockIcon.SetActive(true);
             imageSprite.enabled = false;
             coinSprite.enabled = false;
             textPrice.enabled = false;
