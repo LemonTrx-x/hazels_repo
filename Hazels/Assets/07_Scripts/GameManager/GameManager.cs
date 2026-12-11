@@ -125,6 +125,8 @@ public class GameManager : MonoBehaviour
 
         if (rep <= 0)
         {
+            if (inDialogue || inMenu || inMinigame) return;
+
             loadScene.OnLoadScene(3);
         }
     }

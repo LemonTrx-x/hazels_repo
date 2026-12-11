@@ -117,6 +117,8 @@ public class Customer : MonoBehaviour
 
     public void CheckOrder()
     {
+        potionsToCheck.Clear();
+        
         for (int i = 0; i < bagSlots.Count; i++)
         {
             if (bagSlots[i].itemData != null)
@@ -124,6 +126,21 @@ public class Customer : MonoBehaviour
                 potionsToCheck.Add(bagSlots[i].itemData);
                 bagSlots[i].ClearItem();
             }
+        }
+
+        float repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
+
+        if (bagSlots.Count != customerOrder.Count)
+        {
+            //Bad Finish
+            finished = true;
+            badFinish = true;
+            GameManager.Instance.score += orderScore / 4;
+            GameManager.Instance.coins += orderCoins / 4;
+            GameManager.Instance.SubRep(repToGive);
+
+            instCustomer.customersLeft--;
+            AudioManager.Instance.PlaySFX(9); //Coins
         }
 
         foreach (ItemData item in customerOrder)
@@ -134,10 +151,9 @@ public class Customer : MonoBehaviour
             }
         }
 
-        float repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
-
         if (potionsToCheck.Count == 0)
         {
+            //Good Finish
             finished = true;
             goodFinish = true;
             GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore;
@@ -150,6 +166,7 @@ public class Customer : MonoBehaviour
 
         else
         {
+            //Bad Finish
             finished = true;
             badFinish = true;
             GameManager.Instance.score += orderScore / 4;

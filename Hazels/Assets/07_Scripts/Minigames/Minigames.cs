@@ -112,6 +112,7 @@ public class Minigames : MonoBehaviour
     public void StartMinigame()
     {
         potionMade = false;
+        time = timerMaxTime;
 
         //Move camera player
         moveCameraPlayerScript.newCameraParent = newCameraParent;

@@ -24607,7 +24607,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1156537894
 Transform:
   m_ObjectHideFlags: 0
@@ -35788,6 +35788,10 @@ MonoBehaviour:
   hand: {fileID: 398843487}
   handFBX: {fileID: 398843487}
   handInitialPos: {fileID: 1804318830}
+  handFinalPos: {fileID: 1156537894}
+  dropHand: 0
+  returnHand: 0
+  speed: 100
   handNewPos: {fileID: 47015125}
   goToNew: 0
   goToOld: 0
