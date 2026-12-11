@@ -511,6 +511,7 @@ MonoBehaviour:
   loadScene: {fileID: 566279482}
   saveData: {fileID: 11400000, guid: 3f395b00ce7fbd2429d367a3a9cf5ca2, type: 2}
   pc: {fileID: 1930462346}
+  instCustomer: {fileID: 973448600}
   inMenu: 0
   inMinigame: 0
   inDialogue: 0
@@ -518,7 +519,6 @@ MonoBehaviour:
   dayInGame: 1
   score: 0
   startScore: 0
-  useStartScore: 1
   scoreText: {fileID: 1908584306}
   rep: 0
   useStartRep: 1
@@ -10836,6 +10836,7 @@ MonoBehaviour:
   rankingPanel: {fileID: 1830826663}
   pointsText: {fileID: 1005511566}
   repText: {fileID: 1194202504}
+  rankText: {fileID: 1285556253}
   playerPanel: {fileID: 1657332764}
   toDoList: {fileID: 1245632637}
   customersLeft: {fileID: 1085441824}
@@ -18940,6 +18941,9 @@ MonoBehaviour:
   maxPotionsDay1: 2
   maxPotionsDay2: 3
   maxPotionsDay3: 5
+  newOrderCoins: 100
+  newOrderScore: 100
+  newRepAmount: 10
   merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
   specialChance: 20
   newInventory: {fileID: 822622014}

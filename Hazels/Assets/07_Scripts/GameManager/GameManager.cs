@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public LoadScene loadScene;
     public SaveData saveData;
     public PC pc;
+    public InstantiateCustomer instCustomer;
 
     [Header("Booleans")]
     public bool inMenu;
@@ -42,7 +43,6 @@ public class GameManager : MonoBehaviour
     [Header("Player Data")]
     public int score;
     public int startScore = 0;
-    public bool useStartScore;
     public TextMeshProUGUI scoreText;
 
     public float rep;
@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (useStartScore) score = startScore;
+        score = startScore;
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
@@ -110,7 +110,7 @@ public class GameManager : MonoBehaviour
         if (saveData != null)
         {
             saveData.day = dayInGame;
-            saveData.score = score;
+            //saveData.score = score;
             saveData.rep = rep;
             saveData.coins = coins;
         }
@@ -195,7 +195,7 @@ public class GameManager : MonoBehaviour
             potionsDataBase.items.AddRange(potionsDay1);
         }
 
-        if (dayInGame == 2)
+        else if (dayInGame == 2)
         {
             itemDataBase.items.AddRange(itemsDay2);
 
@@ -204,7 +204,7 @@ public class GameManager : MonoBehaviour
             potionsDataBase.items.AddRange(potionsDay2);
         }
 
-        if (dayInGame == 3)
+        else if (dayInGame == 3)
         {
             itemDataBase.items.AddRange(itemsDay3);
 
@@ -235,13 +235,55 @@ public class GameManager : MonoBehaviour
         {
             useStartStock = false;
             useStartCoins = false;
-            useStartScore = false;
             useStartRep = false;
 
             dayInGame = saveData.day;
-            score = saveData.score;
+            //score = saveData.score;
             rep = saveData.rep;
             coins = saveData.coins;
+        }
+    }
+
+    public string CalculateRank()
+    {
+        float totalCustomers;
+
+        if (dayInGame == 1) totalCustomers = instCustomer.customersDay1;
+        else if (dayInGame == 2) totalCustomers = instCustomer.customersDay2;
+        else if (dayInGame == 3) totalCustomers = instCustomer.customersDay3;
+        else totalCustomers = 1;
+        
+        //Total score the player could have gotten in the day
+        float rankScore = totalCustomers * instCustomer.newOrderScore;
+        
+        if (score >= rankScore)
+        {
+            return "S";
+        }
+
+        else if (score >= rankScore * 0.75f)
+        {
+            return "A";
+        }
+
+        else if (score >= rankScore * 0.5f)
+        {
+            return "B";
+        }
+
+        else if (score >= rankScore * 0.25f)
+        {
+            return "C";
+        }
+
+        else if (score >= rankScore * 0.15f)
+        {
+            return "D";
+        }
+
+        else
+        {
+            return "F";
         }
     }
 }

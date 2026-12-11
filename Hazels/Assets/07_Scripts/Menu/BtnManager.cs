@@ -10,6 +10,7 @@ public class BtnManager : MonoBehaviour
     public GameObject rankingPanel;
     public TextMeshProUGUI pointsText;
     public TextMeshProUGUI repText;
+    public TextMeshProUGUI rankText;
     
     [Header("ToDoList")]
     public GameObject playerPanel;
@@ -308,6 +309,7 @@ public class BtnManager : MonoBehaviour
     {
         pointsText.text = "Points: " + GameManager.Instance.score.ToString();
         repText.text = "Rep: " + GameManager.Instance.rep.ToString();
+        rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
         
         rankingPanel.SetActive(true);
     }

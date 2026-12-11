@@ -32,11 +32,16 @@ public class InstantiateCustomer : MonoBehaviour
     public int customersDay1;
     public int customersDay2;
     public int customersDay3;
+
     public TextMeshProUGUI customersLeftText;
+
     public int newMaxPotions = 1;
     public int maxPotionsDay1 = 2;
     public int maxPotionsDay2 = 3;
     public int maxPotionsDay3 = 5;
+
+    public int newOrderScore = 100;
+    public float newRepAmount = 10f;
 
     [Header("Merchant")]
     private Merchant merchant;
@@ -144,9 +149,14 @@ public class InstantiateCustomer : MonoBehaviour
 
                 customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
                 customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
+
+                customerScript.orderScore = newOrderScore;
+                customerScript.repAmount = newRepAmount;
                 customerScript.maxPotions = newMaxPotions;
+
                 customerScript.midPosition = midPos;
                 customerScript.endPosition = endPos;
+
                 customerScript.timerImage = customerTimerParent;
                 customerScript.timerFill = customerTimerFill;
             }
@@ -161,9 +171,14 @@ public class InstantiateCustomer : MonoBehaviour
 
             customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
+
+            customerScript.orderScore = newOrderScore;
+            customerScript.repAmount = newRepAmount;
             customerScript.maxPotions = newMaxPotions;
+
             customerScript.midPosition = midPos;
             customerScript.endPosition = endPos;
+
             customerScript.timerImage = customerTimerParent;
             customerScript.timerFill = customerTimerFill;
         }

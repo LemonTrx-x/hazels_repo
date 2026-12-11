@@ -12,9 +12,9 @@ public class Customer : MonoBehaviour
     [HideInInspector] public List<ItemData> potions = new List<ItemData>();
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
-    public int orderCoins = 100;
-    public int orderScore = 100;
-    public float repAmount = 10;
+    public int orderCoins = 0;
+    public int orderScore;
+    public float repAmount;
     public bool isBoss;
 
     [Header("Move Customer")]
@@ -107,6 +107,8 @@ public class Customer : MonoBehaviour
             }
         }
 
+        CalculateOrderCoins();
+
         Debug.Log("My order is: " + potionsNames);
         startTimer = true;
         timerFill.fillAmount = time;
@@ -132,7 +134,7 @@ public class Customer : MonoBehaviour
             }
         }
 
-        float repToGuive = isBoss ? repAmount + (repAmount / 2) : repAmount;
+        float repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
 
         if (potionsToCheck.Count == 0)
         {
@@ -140,7 +142,7 @@ public class Customer : MonoBehaviour
             goodFinish = true;
             GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore;
             GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
-            GameManager.Instance.AddRep(repToGuive);
+            GameManager.Instance.AddRep(repToGive);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
@@ -152,7 +154,7 @@ public class Customer : MonoBehaviour
             badFinish = true;
             GameManager.Instance.score += orderScore / 4;
             GameManager.Instance.coins += orderCoins / 4;
-            GameManager.Instance.SubRep(repToGuive);
+            GameManager.Instance.SubRep(repToGive);
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
@@ -178,6 +180,19 @@ public class Customer : MonoBehaviour
         {
             timerImage.SetActive(false);
             Debug.Log("You're taking too long (Deltarune Reference).");
+        }
+    }
+
+    public void CalculateOrderCoins()
+    {
+        orderCoins = 0;
+
+        for (int i = 0; i < customerOrder.Count; i++)
+        {
+            for (int j = 0; j < customerOrder[i].recipe.requiredMats.Length; j++)
+            {
+                orderCoins += customerOrder[i].recipe.requiredMats[j].material.price * customerOrder[i].recipe.requiredMats[j].materialAmount;
+            }
         }
     }
 
