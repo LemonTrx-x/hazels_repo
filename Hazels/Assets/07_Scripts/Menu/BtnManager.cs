@@ -316,6 +316,11 @@ public class BtnManager : MonoBehaviour
         rankingPanel.SetActive(true);
     }
 
+    public void EndTutorial()
+    {
+        GameManager.Instance.loadScene.OnLoadScene(0); //MainMenu
+    }
+
     //For the prototype
     public void EndDay()
     {
@@ -326,12 +331,12 @@ public class BtnManager : MonoBehaviour
             GameManager.Instance.dayInGame++;
             GameManager.Instance.saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
-            GameManager.Instance.loadScene.OnLoadScene(2);
+            GameManager.Instance.loadScene.OnLoadScene(2); //Gameplay
         }
 
         else
         {
-            GameManager.Instance.loadScene.OnLoadScene(3);
+            GameManager.Instance.loadScene.OnLoadScene(3); //EndScene
         }
     }
     

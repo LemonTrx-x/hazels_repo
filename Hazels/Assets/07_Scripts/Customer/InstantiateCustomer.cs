@@ -167,7 +167,7 @@ public class InstantiateCustomer : MonoBehaviour
         {
             Customer customerScript = newCustomer.GetComponent<Customer>();
 
-            if (customersLeft == 1) customerScript.isBoss = true;
+            if (customersLeft == 1 && GameManager.Instance.dayInGame > 0) customerScript.isBoss = true;
 
             customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();

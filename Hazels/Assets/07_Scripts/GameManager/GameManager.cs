@@ -110,6 +110,8 @@ public class GameManager : MonoBehaviour
     {
         if (saveData != null)
         {
+            if (dayInGame == 0) return;
+            
             saveData.day = dayInGame;
             saveData.score = saveScore;
             saveData.rep = rep;
