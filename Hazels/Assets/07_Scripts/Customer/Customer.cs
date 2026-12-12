@@ -141,6 +141,7 @@ public class Customer : MonoBehaviour
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
+            return;
         }
 
         foreach (ItemData item in customerOrder)
@@ -162,6 +163,7 @@ public class Customer : MonoBehaviour
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
+            return;
         }
 
         else
@@ -175,6 +177,7 @@ public class Customer : MonoBehaviour
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
+            return;
         }
     }
 
