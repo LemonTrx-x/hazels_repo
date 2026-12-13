@@ -44397,7 +44397,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Minigames
   min2: {fileID: 2078715919}
   min4: {fileID: 1667474757}
+  dialogueScript: {fileID: 1540056741}
   player: {fileID: 1486918749}
+  noPotionLines:
+  - This items don't make a potion.
+  - I'll put them back and try again.
+  wrongMinigameLines:
+  - This material needs another preparation.
+  - I'll take it and try another one after looking it up in the book.
+  burnedItemLines:
+  - Oh god! I burned the material. I need to be better.
   moveCameraPlayerScript: {fileID: 330585549}
   newCameraParent: {fileID: 0}
   objSpawn: {fileID: 0}

@@ -8,6 +8,7 @@ public class Minigames : MonoBehaviour
 
     public Minigame2 min2;
     public Minigame4 min4;
+    public DialogueScript dialogueScript;
 
     [System.Serializable]
     public class ItemsToCheck
@@ -18,6 +19,9 @@ public class Minigames : MonoBehaviour
 
     [Header("Player")]
     public GameObject player;
+    public string[] noPotionLines;
+    public string[] wrongMinigameLines;
+    public string[] burnedItemLines;
 
     [Header("Move Camera")]
     public MoveCameraPlayer moveCameraPlayerScript;
@@ -159,15 +163,9 @@ public class Minigames : MonoBehaviour
             progressSliderObj.SetActive(false);
             timerSliderObj.SetActive(false);
 
-            if (potionMade)
-            {
-                CookMaterials();
-            }
+            if (potionMade) CookMaterials();
 
-            else
-            {
-                GiveBurnedItem();
-            }
+            else GiveBurnedItem();
 
             GameManager.Instance.inMinigame = false;
 
@@ -225,6 +223,12 @@ public class Minigames : MonoBehaviour
 
             AudioManager.Instance.PlaySFX(7); //PUFF
         }
+
+        if (burnedItemLines.Length <= 0) return;
+
+        dialogueScript.lines = burnedItemLines;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
     }
 
     public void CookMaterials()
@@ -237,6 +241,7 @@ public class Minigames : MonoBehaviour
             ItemData item = chestSlots[i].itemData;
 
             if (item == null) continue;
+
             if (item.minigame != currentMinigame) continue;
 
             if (!item.isFinished)
@@ -307,6 +312,12 @@ public class Minigames : MonoBehaviour
         if (!recipeFound && itemsToCheck.Count > 0)
         {
             AddItemToShop(itemsToCheck);
+
+            if (noPotionLines.Length <= 0) return;
+
+            dialogueScript.lines = noPotionLines;
+            dialogueScript.dialoguePanel.SetActive(true);
+            dialogueScript.StartDialogue();
         }
     }
 

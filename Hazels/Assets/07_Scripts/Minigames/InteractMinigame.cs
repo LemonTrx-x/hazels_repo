@@ -29,13 +29,15 @@ public class InteractMinigame : InteractiveObj
                 {
                     if (slot.itemData.minigame != Minigames.Instance.currentMinigame)
                     {
+                        if ( Minigames.Instance.wrongMinigameLines.Length <= 0) return;
+
+                        Minigames.Instance.dialogueScript.lines = Minigames.Instance.wrongMinigameLines;
+                        Minigames.Instance.dialogueScript.dialoguePanel.SetActive(true);
+                        Minigames.Instance.dialogueScript.StartDialogue();
                         return;
                     }
 
-                    else
-                    {
-                        Minigames.Instance.StartMinigame();
-                    }
+                    else Minigames.Instance.StartMinigame();
                 }
             }
         }
