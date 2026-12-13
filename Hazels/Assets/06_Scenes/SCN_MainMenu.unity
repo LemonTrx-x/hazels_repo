@@ -7117,6 +7117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f20b933a076269e43860a3109b32a701, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BtnManager
+  fade: {fileID: 505196071}
   rankingPanel: {fileID: 0}
   pointsText: {fileID: 0}
   repText: {fileID: 0}
