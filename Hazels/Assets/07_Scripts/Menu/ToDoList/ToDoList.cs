@@ -1,6 +1,5 @@
 using System.Collections;
 using TMPro;
-using UnityEngine.UI;
 using UnityEngine;
 
 public class ToDoList : MonoBehaviour
@@ -37,10 +36,7 @@ public class ToDoList : MonoBehaviour
 
     public bool bookRead;
     public bool materialsTaken;
-    
-    [Header("Step Guide Levitate")]
-    public float amplitude = 0.1f;
-    public float speed = 1f;
+
     private Coroutine currentCoroutine;
     private bool isChangingState = false; //Lock to avoid loops in the same frame
 
@@ -85,7 +81,6 @@ public class ToDoList : MonoBehaviour
         }
 
         MoveStepGuide();
-        LevitateObj();
         HandleStepGuideSprite();
     }
 
@@ -232,12 +227,6 @@ public class ToDoList : MonoBehaviour
         AudioManager.Instance.PlayMusic(2); //MUS_Night
 
         yield return null;
-    }
-
-    void LevitateObj()
-    {
-        float newY = stepGuide.transform.position.y + Mathf.Sin(Time.time * speed) * amplitude;
-        stepGuide.transform.position = new Vector3(stepGuide.transform.position.x, newY, stepGuide.transform.position.z);
     }
 
     void HandleStepGuideSprite()

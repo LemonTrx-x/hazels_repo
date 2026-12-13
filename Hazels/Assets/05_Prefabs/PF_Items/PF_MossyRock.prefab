@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6112854813743526620}
   - component: {fileID: 964837638018061211}
   - component: {fileID: 6731278657570372522}
+  - component: {fileID: -4424494949662213924}
   - component: {fileID: 7254325371614037210}
   - component: {fileID: 3462208557999178566}
   m_Layer: 0
@@ -122,6 +123,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outline: {fileID: 8806830078156468946}
+--- !u!114 &-4424494949662213924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5910760457172415526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5928b5ffdc55344919aaa0164d120b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevitateObj
+  levitate: 0
+  amplitude: 0.1
+  speed: 5
 --- !u!135 &7254325371614037210
 SphereCollider:
   m_ObjectHideFlags: 0

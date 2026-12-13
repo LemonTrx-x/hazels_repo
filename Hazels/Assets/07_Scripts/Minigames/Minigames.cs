@@ -217,8 +217,11 @@ public class Minigames : MonoBehaviour
 
         if (objSpawn != null)
         {
-            GameObject newStage = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-            newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+            GameObject burned = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+
+            burned.GetComponent<Rigidbody>().useGravity = false;
+            burned.GetComponent<Rigidbody>().isKinematic = true;
+            burned.GetComponent<LevitateObj>().levitate = true;
 
             AudioManager.Instance.PlaySFX(7); //PUFF
         }
@@ -243,7 +246,9 @@ public class Minigames : MonoBehaviour
                     GameObject newStage = Instantiate(item.nextStage.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
 
                     newStage.GetComponent<TakeItem>().stock = chestSlots[i].stock;
-                    newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+                    newStage.GetComponent<Rigidbody>().useGravity = false;
+                    newStage.GetComponent<Rigidbody>().isKinematic = true;
+                    newStage.GetComponent<LevitateObj>().levitate = true;
 
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
@@ -252,10 +257,7 @@ public class Minigames : MonoBehaviour
                 }
             }
 
-            else
-            {
-                hasFinishedItems = true;
-            }
+            else hasFinishedItems = true;
         }
 
         if (hasFinishedItems)
@@ -289,7 +291,11 @@ public class Minigames : MonoBehaviour
             {
                 //Create potion
                 GameObject newPotion = Instantiate(recipe.potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-                newPotion.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+
+                newPotion.GetComponent<Rigidbody>().useGravity = false;
+                newPotion.GetComponent<Rigidbody>().isKinematic = true;
+                newPotion.GetComponent<LevitateObj>().levitate = true;
+
                 AudioManager.Instance.PlaySFX(7); //PUFF
 
                 recipeFound = true;
