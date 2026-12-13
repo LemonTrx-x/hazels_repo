@@ -2904,6 +2904,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1906466629}
   sxfToPlay: 2
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!4 &129180333 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 015c7b20c8b4afb4489238ff04d82672, type: 3}
@@ -4825,6 +4827,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 213464095}
   m_CullTransparentMesh: 1
+--- !u!1 &218010586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 218010587}
+  m_Layer: 0
+  m_Name: NewCameraParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &218010587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218010586}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.8769893, z: -0, w: 0.48050985}
+  m_LocalPosition: {x: -2.76, y: 0, z: 2.829}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1513349384}
+  m_LocalEulerAnglesHint: {x: 0, y: 122.563, z: 0}
 --- !u!1 &222367242
 GameObject:
   m_ObjectHideFlags: 0
@@ -4899,6 +4932,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1819056634}
   sxfToPlay: 0
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!114 &222367246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31924,6 +31959,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1930462342}
   sxfToPlay: 13
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!1 &1467359819
 GameObject:
   m_ObjectHideFlags: 0
@@ -33607,6 +33644,7 @@ Transform:
   - {fileID: 739463163}
   - {fileID: 1605294480}
   - {fileID: 937994936}
+  - {fileID: 218010587}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1519842616
@@ -35735,6 +35773,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MaterialsCupboard
   newInventoryUI: {fileID: 264813759}
   sxfToPlay: 3
+  moveCameraPlayer: {fileID: 330585549}
+  newCameraParent: {fileID: 218010586}
 --- !u!54 &1605294488
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -39903,6 +39943,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1867389484}
   sxfToPlay: 0
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!1 &1813291227
 GameObject:
   m_ObjectHideFlags: 0
@@ -40646,6 +40688,18 @@ MonoBehaviour:
       - m_Target: {fileID: 368583246}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: CloseUI
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1605294487}
+        m_TargetAssemblyTypeName: OpenUI, Assembly-CSharp
+        m_MethodName: ReturnCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -42224,6 +42278,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1473537512}
   sxfToPlay: 6
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!114 &1878961950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46369,6 +46425,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 197126802}
   sxfToPlay: 0
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!1 &2022797156
 GameObject:
   m_ObjectHideFlags: 0
