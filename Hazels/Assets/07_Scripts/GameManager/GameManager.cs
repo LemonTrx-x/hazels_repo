@@ -263,7 +263,7 @@ public class GameManager : MonoBehaviour
 
         float bossScore = instCustomer.newOrderScore + (instCustomer.newOrderScore / 2);
 
-        if (totalCustomers > 1) rankScore = (totalCustomers - 1) * instCustomer.newOrderScore + bossScore;
+        if (totalCustomers > 1) rankScore = (totalCustomers - 1) * instCustomer.newOrderScore + bossScore; //Common customers + boss customer
 
         else rankScore = totalCustomers * instCustomer.newOrderScore;
         
