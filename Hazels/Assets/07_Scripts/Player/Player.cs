@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
@@ -27,8 +29,12 @@ public class Player : MonoBehaviour
     //END CLAUDE
 
     [Header("Sensitivities")]
+    public Slider gamepadSensSlider;
+    public TextMeshProUGUI gamepadSensText;
+    public Slider mouseSensSlider;
+    public TextMeshProUGUI mouseSensText;
     public float gamepadSensitivity = 200f;
-    public float mouseSensitivity = 2f;
+    public float mouseSensitivity = 300f;
 
     float xRotation = 0f;
     bool isGamepad;
@@ -41,6 +47,14 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        gamepadSensitivity = PlayerPrefs.GetFloat("gamepadSens", 200);
+        gamepadSensSlider.value = gamepadSensitivity / 100;
+        gamepadSensText.text = gamepadSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+
+        mouseSensitivity = PlayerPrefs.GetFloat("mouseSens", 300);
+        mouseSensSlider.value = mouseSensitivity / 100;
+        mouseSensText.text = mouseSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+
         playerInput = GetComponent<PlayerInput>();
         OnControlsChanged(playerInput);
     }
@@ -55,6 +69,9 @@ public class Player : MonoBehaviour
             moveCamera.isMovingToNew || 
             moveCamera.isMovingToOld))
         {
+            PlayerPrefs.SetFloat("gamepadSens", gamepadSensitivity);
+            PlayerPrefs.SetFloat("mouseSens", mouseSensitivity);
+
             HandleCamera();
             HandleMove();
         }
@@ -77,6 +94,18 @@ public class Player : MonoBehaviour
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
         cameraPlayer.localRotation = Quaternion.Euler(xRotation, 0, 0);
         transform.Rotate(Vector3.up * inputCamera.x);
+    }
+
+    public void AdjustGamepadSens(float newSpeed)
+    {
+        gamepadSensitivity = newSpeed * 100;
+        gamepadSensText.text = gamepadSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public void AdjustMouseSens(float newSpeed)
+    {
+        mouseSensitivity = newSpeed * 100;
+        mouseSensText.text = mouseSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public void HandleMove()

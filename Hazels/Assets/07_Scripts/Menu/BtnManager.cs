@@ -21,6 +21,7 @@ public class BtnManager : MonoBehaviour
     public GameObject optionsPanel;
     public GameObject settignsScroll;
     public GameObject surrenderPanel;
+    public GameObject controlsPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -49,10 +50,7 @@ public class BtnManager : MonoBehaviour
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
 
-        if (toggle != null)
-        {
-            toggle.SetIsOnWithoutNotify(Screen.fullScreen);
-        }
+        if (toggle != null) toggle.SetIsOnWithoutNotify(Screen.fullScreen);
 
         LookRes();
 
@@ -61,23 +59,48 @@ public class BtnManager : MonoBehaviour
 
     public void Options()
     {
-        if (optionsPanel != null)
-        {
-            AudioManager.Instance.PlaySFX(1); //BtnClicked
+        if (optionsPanel == null) return;
 
-            optionsPanel.SetActive(!optionsPanel.activeSelf);
-        }
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
     }
 
     public void Settings()
     {
-        if (settignsScroll != null)
-        {
-            AudioManager.Instance.PlaySFX(1); //BtnClicked
+        if (settignsScroll == null) return;
 
-            settignsScroll.SetActive(!settignsScroll.activeSelf);
-            optionsPanel.SetActive(!optionsPanel.activeSelf);
-        }
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        settignsScroll.SetActive(!settignsScroll.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void SurrenderPanel()
+    {
+        if (surrenderPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        surrenderPanel.SetActive(!surrenderPanel.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void Surrender()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        GameManager.Instance.loadScene.OnLoadScene(3); //EndScene
+    }
+
+    public void ControlsPanel()
+    {
+        if (controlsPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        controlsPanel.SetActive(!controlsPanel.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
     }
 
     public void OnFullScreen(bool fullScreen)
@@ -315,23 +338,6 @@ public class BtnManager : MonoBehaviour
         GameManager.Instance.saveScore += GameManager.Instance.score;
 
         rankingPanel.SetActive(true);
-    }
-
-    public void SurrenderPanel()
-    {
-        if (surrenderPanel == null) return;
-
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        surrenderPanel.SetActive(!surrenderPanel.activeSelf);
-        optionsPanel.SetActive(!optionsPanel.activeSelf);
-    }
-
-    public void Surrender()
-    {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        GameManager.Instance.loadScene.OnLoadScene(3); //EndScene
     }
 
     public void EndTutorial()
