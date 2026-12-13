@@ -8,35 +8,38 @@ public class LoadScene : MonoBehaviour
     public GameObject loadingPanel;
     public Image bar;
 
-    AsyncOperation operation;
-
     void Start()
     {
-        if (loadingPanel != null)
-        {
-            loadingPanel.SetActive(false);
-        }
+        if (loadingPanel != null) loadingPanel.SetActive(false);
     }
-    
+
     public void OnLoadScene(int newScene)
     {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
+        //No SFX here: it’s already played by the button that starts the transition
+        if (loadingPanel != null) loadingPanel.SetActive(true);
+        if (bar != null) bar.fillAmount = 0f;
 
-        if (loadingPanel != null && bar != null)
-        {
-            loadingPanel.SetActive(true);
-            StartCoroutine(Loading(newScene));
-        }
+        StartCoroutine(Loading(newScene)); //It charges even if the panel or the bar is missing
     }
 
     IEnumerator Loading(int scene)
     {
-        operation = SceneManager.LoadSceneAsync(scene);
+        Application.backgroundLoadingPriority = ThreadPriority.High; //Faster charging
 
-        while (!operation.isDone)
+        AsyncOperation operation = SceneManager.LoadSceneAsync(scene);
+        operation.allowSceneActivation = false;
+
+        // Progress only goes up to 0.9 -> we normalise it to 0..1
+        while (operation.progress < 0.9f)
         {
-            bar.fillAmount = operation.progress;
+            if (bar != null) bar.fillAmount = operation.progress / 0.9f;
             yield return null;
         }
+
+        if (bar != null) bar.fillAmount = 1f;
+        yield return null; //A frame so that the bar appears full
+
+        Application.backgroundLoadingPriority = ThreadPriority.Normal;
+        operation.allowSceneActivation = true;
     }
 }

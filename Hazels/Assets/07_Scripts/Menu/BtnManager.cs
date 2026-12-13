@@ -92,7 +92,7 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        StartCoroutine(fade.SceneLoad(3)); //EndScene
+        fade.GoToScene(3); //EndScene
     }
 
     public void ControlsPanel()
@@ -324,7 +324,7 @@ public class BtnManager : MonoBehaviour
 
         foreach (Slot slot in playerSlots)
         {
-            if (slot.itemData == null) return;
+            if (slot.itemData == null) continue;
 
             slot.itemData.shopStock += slot.stock;
             slot.ClearItem();
@@ -344,14 +344,14 @@ public class BtnManager : MonoBehaviour
 
     public void NextScene(int sceneIndex)
     {
-        StartCoroutine(fade.SceneLoad(sceneIndex));
+        fade.GoToScene(sceneIndex);
     }
 
     public void EndTutorial()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        StartCoroutine(fade.SceneLoad(0)); //MainMenu
+        fade.GoToScene(0); //MainMenu
     }
 
     //For the prototype
@@ -365,10 +365,10 @@ public class BtnManager : MonoBehaviour
             GameManager.Instance.saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
 
-            StartCoroutine(fade.SceneLoad(2)); //Gameplay
+            fade.GoToScene(2); //Gameplay
         }
 
-        else StartCoroutine(fade.SceneLoad(3)); //EndScene
+        else fade.GoToScene(3); //EndScene
     }
     
     public void Exit()
