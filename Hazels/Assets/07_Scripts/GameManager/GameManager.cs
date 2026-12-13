@@ -257,9 +257,15 @@ public class GameManager : MonoBehaviour
         else if (dayInGame == 2) totalCustomers = instCustomer.customersDay2;
         else if (dayInGame == 3) totalCustomers = instCustomer.customersDay3;
         else totalCustomers = 1;
-        
+
         //Total score the player could have gotten in the day
-        float rankScore = totalCustomers * instCustomer.newOrderScore;
+        float rankScore;
+
+        float bossScore = instCustomer.newOrderScore + (instCustomer.newOrderScore / 2);
+
+        if (totalCustomers > 1) rankScore = (totalCustomers - 1) * instCustomer.newOrderScore + bossScore;
+
+        else rankScore = totalCustomers * instCustomer.newOrderScore;
         
         if (score >= rankScore)
         {
