@@ -12,10 +12,14 @@ public class Customer : MonoBehaviour
     [HideInInspector] public List<ItemData> potions = new List<ItemData>();
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
+
     public int orderCoins = 0;
     public int orderExtra = 5;
     public int orderScore;
+
     public float repAmount;
+    float repToGive;
+
     public bool isBoss;
 
     [Header("Move Customer")]
@@ -53,6 +57,8 @@ public class Customer : MonoBehaviour
         {
             potions.Add(potionsDataBase.items[i]);
         }
+
+        repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
     }
 
     void Update()
@@ -129,8 +135,6 @@ public class Customer : MonoBehaviour
             }
         }
 
-        float repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
-
         if (bagSlots.Count != customerOrder.Count)
         {
             //Bad Finish
@@ -197,10 +201,19 @@ public class Customer : MonoBehaviour
             timerFill.fillAmount = time / maxTime;
         }
 
-        else
+        else if (!finished)
         {
             timerImage.SetActive(false);
-            Debug.Log("You're taking too long (Deltarune Reference).");
+
+            //Bad Finish
+            finished = true;
+            badFinish = true;
+            GameManager.Instance.score += 0;
+            GameManager.Instance.coins += 0;
+            GameManager.Instance.SubRep(repToGive);
+
+            instCustomer.customersLeft--;
+            AudioManager.Instance.PlaySFX(9); //Coins
         }
     }
 
