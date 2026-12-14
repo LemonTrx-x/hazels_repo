@@ -43,6 +43,9 @@ public class Customer : MonoBehaviour
     public string[] customerLines;
     public string[] goodLines;
     public string[] badLines;
+    public string[] timerOffLines;
+    GameObject dialogueParent;
+    DialogueScript dialogueScript;
 
     [Header("Player")]
     [HideInInspector] public List<Slot> bagSlots = new List<Slot>();
@@ -214,6 +217,15 @@ public class Customer : MonoBehaviour
 
             instCustomer.customersLeft--;
             AudioManager.Instance.PlaySFX(9); //Coins
+
+            //Dialogue
+            dialogueParent = GameObject.Find("DialogueParent");
+            dialogueScript = dialogueParent.GetComponent<DialogueScript>();
+
+            dialogueScript.lines = timerOffLines;
+            dialogueScript.dialoguePanel.SetActive(true);
+            dialogueScript.StartDialogue();
+            dialogueScript.moveCamera = true;
         }
     }
 

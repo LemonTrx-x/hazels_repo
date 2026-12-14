@@ -49,12 +49,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Costumer
   customerOrder: []
+  instCustomer: {fileID: 0}
   potionsDataBase: {fileID: 11400000, guid: f219b077a7d44e540bc76a86e730eb87, type: 2}
   potions: []
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
+  orderExtra: 5
   orderScore: 100
+  repAmount: 0
+  isBoss: 0
   midPosition: {fileID: 0}
   endPosition: {fileID: 0}
   speed: 3
@@ -62,6 +66,10 @@ MonoBehaviour:
   finished: 0
   goodFinish: 0
   badFinish: 0
+  timerImage: {fileID: 0}
+  timerFill: {fileID: 0}
+  time: 0
+  maxTime: 0
   customerLines:
   - Greetings.
   - This would be my order.
@@ -70,7 +78,9 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
-  hotBarSlots: []
+  timerOffLines:
+  - Arg! You are taking TOO long!
+  bagSlots: []
   potionsToCheck: []
 --- !u!114 &5999293292902320427
 MonoBehaviour:
