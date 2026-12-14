@@ -37382,7 +37382,7 @@ MonoBehaviour:
   dropHand: 0
   returnHand: 0
   handMoving: 0
-  speed: 100
+  speed: 75
   handNewPos: {fileID: 47015125}
   goToNew: 0
   goToOld: 0
@@ -41258,7 +41258,7 @@ Transform:
   m_GameObject: {fileID: 1850608854}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.001016, y: -0.0029, z: -0.00012}
+  m_LocalPosition: {x: -0.00034, y: -0.0029, z: -0.00012}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48870,7 +48870,7 @@ MonoBehaviour:
   knifeNewPos: {fileID: 1584285212}
   knifeInitialPos: {fileID: 2131170464}
   knifeMaxDrop: {fileID: 654068232}
-  speed: 40
+  speed: 25
   dropKnife: 0
   goToNew: 0
   goToOld: 0

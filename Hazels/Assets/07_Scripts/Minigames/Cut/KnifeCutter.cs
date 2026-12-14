@@ -37,10 +37,7 @@ public class KnifeCutter : MonoBehaviour
         Debug.DrawRay(transform.position, transform.up * rayDistance, Color.red);
         Debug.DrawRay(transform.position, transform.TransformDirection(localCutNormal).normalized * 0.2f, Color.blue);
 
-        if (cut)
-        {
-            TryCut();
-        }
+        if (cut) TryCut();
     }
 
     public bool TryCut()

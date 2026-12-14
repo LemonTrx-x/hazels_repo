@@ -83,7 +83,8 @@ public class PC : MonoBehaviour
 
     public void ExitPC()
     {
-        GameManager.Instance.inPC = false;
         Minigames.Instance.EndMinigame();
+        GameManager.Instance.inPC = false;
+        UIManager.Instance.HandlePlayerUI();
     }
 }

@@ -159,9 +159,10 @@ public class Minigame2 : MonoBehaviour
             if (Vector3.Distance(knife.transform.localPosition, dropPos) < 0.001f)
             {
                 knife.transform.localPosition = dropPos;
-                knifeCutterScript.cut = true;
                 dropKnife = false;
             }
+
+            if (!dropKnife) knifeCutterScript.cut = true;
         }
     }
 
