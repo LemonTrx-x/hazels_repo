@@ -13,6 +13,7 @@ public class Customer : MonoBehaviour
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
     public int orderCoins = 0;
+    public int orderExtra = 5;
     public int orderScore;
     public float repAmount;
     public bool isBoss;
@@ -157,7 +158,7 @@ public class Customer : MonoBehaviour
             //Good Finish
             finished = true;
             goodFinish = true;
-            GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore;
+            GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
             GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
             GameManager.Instance.AddRep(repToGive);
 
@@ -171,7 +172,7 @@ public class Customer : MonoBehaviour
             //Bad Finish
             finished = true;
             badFinish = true;
-            GameManager.Instance.score += orderScore / 4;
+            GameManager.Instance.score += orderScore / 4; //250
             GameManager.Instance.coins += orderCoins / 4;
             GameManager.Instance.SubRep(repToGive);
 
@@ -209,10 +210,14 @@ public class Customer : MonoBehaviour
 
         for (int i = 0; i < customerOrder.Count; i++)
         {
+            //Per potion
             for (int j = 0; j < customerOrder[i].recipe.requiredMats.Length; j++)
             {
+                //Mat price * Mat amount
                 orderCoins += customerOrder[i].recipe.requiredMats[j].material.price * customerOrder[i].recipe.requiredMats[j].materialAmount;
             }
+
+            orderCoins += orderExtra;
         }
     }
 

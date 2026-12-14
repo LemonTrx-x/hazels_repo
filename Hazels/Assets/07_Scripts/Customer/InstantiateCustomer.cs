@@ -40,7 +40,7 @@ public class InstantiateCustomer : MonoBehaviour
     public int maxPotionsDay2 = 3;
     public int maxPotionsDay3 = 5;
 
-    public int newOrderScore = 100;
+    public int newOrderScore = 1000;
     public float newRepAmount = 10f;
 
     [Header("Merchant")]
