@@ -202,19 +202,34 @@ public class GameManager : MonoBehaviour
 
         else if (dayInGame == 2)
         {
+            itemDataBase.items.Clear();
+            itemDataBase.items.AddRange(itemsDay1);
             itemDataBase.items.AddRange(itemsDay2);
 
+            Minigames.Instance.allRecipes.Clear();
+            Minigames.Instance.allRecipes.AddRange(recipesDay1);
             Minigames.Instance.allRecipes.AddRange(recipesDay2);
 
+            potionsDataBase.items.Clear();
+            potionsDataBase.items.AddRange(potionsDay1);
             potionsDataBase.items.AddRange(potionsDay2);
         }
 
         else if (dayInGame == 3)
         {
+            itemDataBase.items.Clear();
+            itemDataBase.items.AddRange(itemsDay1);
+            itemDataBase.items.AddRange(itemsDay2);
             itemDataBase.items.AddRange(itemsDay3);
 
+            Minigames.Instance.allRecipes.Clear();
+            Minigames.Instance.allRecipes.AddRange(recipesDay1);
+            Minigames.Instance.allRecipes.AddRange(recipesDay2);
             Minigames.Instance.allRecipes.AddRange(recipesDay3);
 
+            potionsDataBase.items.Clear();
+            potionsDataBase.items.AddRange(potionsDay1);
+            potionsDataBase.items.AddRange(potionsDay2);
             potionsDataBase.items.AddRange(potionsDay3);
         }
     }
@@ -267,34 +282,16 @@ public class GameManager : MonoBehaviour
 
         else rankScore = totalCustomers * instCustomer.newOrderScore;
         
-        if (score >= rankScore)
-        {
-            return "S";
-        }
+        if (score >= rankScore) return "S";
 
-        else if (score >= rankScore * 0.75f)
-        {
-            return "A";
-        }
+        else if (score >= rankScore * 0.75f) return "A";
 
-        else if (score >= rankScore * 0.5f)
-        {
-            return "B";
-        }
+        else if (score >= rankScore * 0.5f) return "B";
 
-        else if (score >= rankScore * 0.25f)
-        {
-            return "C";
-        }
+        else if (score >= rankScore * 0.25f) return "C";
 
-        else if (score >= rankScore * 0.15f)
-        {
-            return "D";
-        }
+        else if (score >= rankScore * 0.15f) return "D";
 
-        else
-        {
-            return "F";
-        }
+        else return "F";
     }
 }

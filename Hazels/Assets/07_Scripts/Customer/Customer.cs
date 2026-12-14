@@ -138,7 +138,7 @@ public class Customer : MonoBehaviour
             }
         }
 
-        if (bagSlots.Count != customerOrder.Count)
+        if (potionsToCheck.Count != customerOrder.Count)
         {
             //Bad Finish
             finished = true;

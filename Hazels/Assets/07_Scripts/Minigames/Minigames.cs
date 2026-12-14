@@ -155,8 +155,10 @@ public class Minigames : MonoBehaviour
         min2.goToNew = false;
         min2.goToOld = true;
 
+        min4.returnHand = false;
+        min4.handMoving = false;
         min4.goToNew= false;
-        min4.goToOld= true;
+        min4.goToOld = true;
 
         if (!GameManager.Instance.inPC)
         {
