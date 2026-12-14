@@ -139,7 +139,7 @@ public class Minigames : MonoBehaviour
             UIManager.Instance.HandlePlayerUI();
         }
 
-        ToDoList.Instance.stepGuide.SetActive(false);
+        ToDoList.Instance.stepGuide.enabled = false;
     }
 
     public void EndMinigame()
@@ -171,7 +171,7 @@ public class Minigames : MonoBehaviour
 
             UIManager.Instance.HandlePlayerUI();
 
-            ToDoList.Instance.stepGuide.SetActive(true);
+            ToDoList.Instance.stepGuide.enabled = true;
         }
     }
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ToDoList : MonoBehaviour
 {
@@ -23,8 +24,9 @@ public class ToDoList : MonoBehaviour
     public PlayerState currentStateType;
 
     [Header("Step Guide")]
-    public GameObject stepGuide;
-    public GameObject stepGuideSprite;
+    public Image stepGuide;
+    public GameObject target;
+    public GameObject cameraPlayer;
     public GameObject pos1;
     public GameObject pos2;
     public GameObject pos3;
@@ -58,7 +60,7 @@ public class ToDoList : MonoBehaviour
         bookRead = false;
         materialsTaken = false;
 
-        stepGuide.SetActive(false);
+        stepGuide.enabled = false;
 
         ChangeState(PlayerState.StartDay);
     }
@@ -80,6 +82,7 @@ public class ToDoList : MonoBehaviour
             Minigames.Instance.potionMade = false;
         }
 
+        ChangeStepGuideTarget();
         MoveStepGuide();
         HandleStepGuideSprite();
     }
@@ -154,7 +157,7 @@ public class ToDoList : MonoBehaviour
 
         if (stepGuide != null)
         {
-            stepGuide.SetActive(true);
+            stepGuide.enabled = true;
         }
 
         while (true)
@@ -231,27 +234,25 @@ public class ToDoList : MonoBehaviour
 
     void HandleStepGuideSprite()
     {
-        if (stepGuideSprite == null) return;
-
-        SpriteRenderer sprite = stepGuideSprite.GetComponent<SpriteRenderer>();
+        if (stepGuide == null) return;
 
         if (customer == null) return;
 
         if (GameManager.Instance.inDialogue || 
-            customer.goToMid) 
-            sprite.enabled = false;
+            customer.goToMid)
+            stepGuide.enabled = false;
 
-        else sprite.enabled = true;
+        else stepGuide.enabled = true;
     }
 
-    void MoveStepGuide()
+    void ChangeStepGuideTarget()
     {
         if (stepGuide != null)
         {
             //Talk to customer
             if (pos1 != null)
             {
-                stepGuide.transform.position = pos1.transform.position;
+                target.transform.position = pos1.transform.position;
             }
 
             if (inOrder == true)
@@ -259,25 +260,25 @@ public class ToDoList : MonoBehaviour
                 //Read book
                 if (pos2 != null)
                 {
-                    stepGuide.transform.position = pos2.transform.position;
+                    target.transform.position = pos2.transform.position;
                 }
 
                 //Take materials
                 if (bookRead == true && pos3 != null)
                 {
-                    stepGuide.transform.position = pos3.transform.position;
+                    target.transform.position = pos3.transform.position;
                 }
 
                 //Make potions
                 if (materialsTaken == true && pos4 != null)
                 {
-                    stepGuide.transform.position = pos4.transform.position;
+                    target.transform.position = pos4.transform.position;
                 }
 
                 //Give potion to customer
                 if (Minigames.Instance.potionMade == true && pos1 != null)
                 {
-                    stepGuide.transform.position = pos1.transform.position;
+                    target.transform.position = pos1.transform.position;
                 }
                 
             }
@@ -286,9 +287,33 @@ public class ToDoList : MonoBehaviour
             {
                 if (pos5 != null)
                 {
-                    stepGuide.transform.position = pos5.transform.position;
+                    target.transform.position = pos5.transform.position;
                 }
             }
         }
+    }
+
+    void MoveStepGuide()
+    {
+        float minX = stepGuide.GetPixelAdjustedRect().width / 2;
+        float maxX = Screen.width - minX;
+
+        float minY = stepGuide.GetPixelAdjustedRect().height / 2;
+        float maxY = Screen.height - minY;
+
+        Vector2 pos = Camera.main.WorldToScreenPoint(target.transform.position);
+
+        if (Vector3.Dot((target.transform.position - cameraPlayer.transform.position), cameraPlayer.transform.forward) < 0)
+        {
+            //Target is behind the player
+            if (pos.x < Screen.width / 2) pos.x = maxX;
+
+            else pos.x = minX;
+        }
+
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        pos.y = Mathf.Clamp(pos.y, minY, maxY);
+
+        stepGuide.transform.position = pos;
     }
 }

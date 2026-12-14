@@ -1676,9 +1676,10 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Move: WASD / Left Stick\n\nCamera: Mouse / Right Stick\n\nInteract: LMB
     / South Btn\n\nDrop: RMB / D-Pad Down\n\nPause Menu: Esc / Start \n\nBook Menu:
-    Tab / D-Pad Right\n\nScrolls: Cursor / Right Stick\n\nDialogue: Space / East
-    Btn\n\nCauldron Stick: Click / Left Stick\n\nChopping Board Knife: ??? / ???\n\nOven
-    Bar: ??? / ???\n\nMortar Stick: ??? / ???"
+    Tab / D-Pad Right\n\nScroll Down/Up : Cursor / Right Stick\n\nDialogue: Space
+    / South Btn\n\nCauldron Stick: Drag with cursor / Left Stick\n\nChopping Board
+    Knife: Mouse / Left Stick and Space / South Btn\n\nMortar Stick: Space / South
+    Btn"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
   m_sharedMaterial: {fileID: 1864875796499663160, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
@@ -1705,7 +1706,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.3
+  m_fontSize: 29.2
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
