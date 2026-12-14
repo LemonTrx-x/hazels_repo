@@ -239,51 +239,44 @@ public class ToDoList : MonoBehaviour
         if (customer == null) return;
 
         if (GameManager.Instance.inDialogue || 
-            customer.goToMid)
+            customer.goToMid || 
+            GameManager.Instance.inMinigame)
             stepGuide.enabled = false;
 
-        else stepGuide.enabled = true;
+        else if (!materialsTaken) stepGuide.enabled = true;
     }
 
+    //The comments in this method say where the player has to go
     void ChangeStepGuideTarget()
     {
         if (stepGuide != null)
         {
             //Talk to customer
-            if (pos1 != null)
-            {
-                target.transform.position = pos1.transform.position;
-            }
+            if (pos1 != null) target = pos1;
 
-            if (inOrder == true)
+            if (inOrder)
             {
                 //Read book
-                if (pos2 != null)
-                {
-                    target.transform.position = pos2.transform.position;
-                }
+                if (pos2 != null) target = pos2;
 
                 //Take materials
-                if (bookRead == true && pos3 != null)
-                {
-                    target.transform.position = pos3.transform.position;
-                }
+                if (bookRead && pos3 != null) target = pos3;
 
                 //Make potions
-                if (materialsTaken == true && pos4 != null)
+                if (materialsTaken && pos4 != null)
                 {
-                    target.transform.position = pos4.transform.position;
+                    if (GameManager.Instance.dayInGame > 0) stepGuide.enabled = false;
+                    else stepGuide.enabled = true;
+
+                    target = pos4;
                 }
 
                 //Give potion to customer
-                if (Minigames.Instance.potionMade == true && pos1 != null)
-                {
-                    target.transform.position = pos1.transform.position;
-                }
-                
+                if (Minigames.Instance.potionMade == true && pos1 != null) target = pos1;
+
             }
 
-            if (goPC == true)
+            if (goPC)
             {
                 if (pos5 != null)
                 {
