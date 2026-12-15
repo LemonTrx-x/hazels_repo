@@ -623,7 +623,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 201510915}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1955304649}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &201510915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1169,7 +1181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: EMPTY SAVE FILE
+  m_text: SAVE 3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
   m_sharedMaterial: {fileID: 1864875796499663160, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
@@ -3342,7 +3354,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: EMPTY SAVE FILE
+  m_text: SAVE 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
   m_sharedMaterial: {fileID: 1864875796499663160, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
@@ -3665,7 +3677,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2030306663}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1955304649}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: SavesPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &826486979
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4267,7 +4291,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: EMPTY SAVE FILE
+  m_text: SAVE 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
   m_sharedMaterial: {fileID: 1864875796499663160, guid: 726bec5dced2409488f25b4bb034c08c, type: 2}
@@ -5302,7 +5326,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1194368883}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1955304649}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1194368883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5589,7 +5625,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1236752338
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6669,8 +6705,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1955304649}
         m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
-        m_MethodName: NextScene
-        m_Mode: 3
+        m_MethodName: SavesPanel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7270,7 +7306,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1635082678}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1955304649}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1635082678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8345,6 +8393,7 @@ MonoBehaviour:
   settignsScroll: {fileID: 0}
   surrenderPanel: {fileID: 0}
   controlsPanel: {fileID: 0}
+  savesPanel: {fileID: 1253440277}
   bookPanel: {fileID: 0}
   bookInfo: {fileID: 0}
   bookIcon: {fileID: 0}

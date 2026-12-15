@@ -24,6 +24,7 @@ public class BtnManager : MonoBehaviour
     public GameObject settignsScroll;
     public GameObject surrenderPanel;
     public GameObject controlsPanel;
+    public GameObject savesPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -51,6 +52,8 @@ public class BtnManager : MonoBehaviour
     void Start()
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
+
+        Debug.Log(Application.persistentDataPath);
 
         if (toggle != null) toggle.SetIsOnWithoutNotify(Screen.fullScreen);
 
@@ -103,6 +106,39 @@ public class BtnManager : MonoBehaviour
 
         controlsPanel.SetActive(!controlsPanel.activeSelf);
         optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void NextScene(int sceneIndex)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        fade.GoToScene(sceneIndex);
+    }
+
+    public void Save(int slotNum)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        SaveSystem.SaveGame(GameManager.Instance.saveData, slotNum);
+    }
+
+    public void Load(int slotNum)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        //Si el slot está vacío (o falla la carga) no hacemos nada
+        if (!SaveSystem.LoadGame(GameManager.Instance.saveData, slotNum)) return;
+
+        fade.GoToScene(2); //Gameplay
+    }
+
+    public void SavesPanel()
+    {
+        if (savesPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        savesPanel.SetActive(!savesPanel.activeSelf);
     }
 
     public void OnFullScreen(bool fullScreen)
@@ -341,13 +377,6 @@ public class BtnManager : MonoBehaviour
         GameManager.Instance.saveScore += GameManager.Instance.score;
 
         rankingPanel.SetActive(true);
-    }
-
-    public void NextScene(int sceneIndex)
-    {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        fade.GoToScene(sceneIndex);
     }
 
     public void EndTutorial()
