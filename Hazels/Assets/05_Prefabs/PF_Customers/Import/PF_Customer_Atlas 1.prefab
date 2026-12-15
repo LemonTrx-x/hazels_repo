@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 447155161454609966}
   - component: {fileID: 3374662557143304003}
   m_Layer: 0
-  m_Name: PF_Customer 1
+  m_Name: PF_Customer_Atlas 1
   m_TagString: Obj
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56,6 +56,7 @@ MonoBehaviour:
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
+  orderExtra: 5
   orderScore: 100
   repAmount: 10
   isBoss: 0
@@ -78,6 +79,7 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
+  timerOffLines: []
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800
@@ -216,15 +218,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: afb3b3ed26a51244b991e0577ec423a9, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.14
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: afb3b3ed26a51244b991e0577ec423a9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.14
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: afb3b3ed26a51244b991e0577ec423a9, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.14
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: afb3b3ed26a51244b991e0577ec423a9, type: 3}
       propertyPath: m_LocalPosition.x

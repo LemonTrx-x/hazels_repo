@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4726782605738231587}
   - component: {fileID: 1998039039904976325}
   m_Layer: 0
-  m_Name: PF_Customer
+  m_Name: PF_Customer_Atlas
   m_TagString: Obj
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
