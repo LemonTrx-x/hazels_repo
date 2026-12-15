@@ -138,6 +138,7 @@ public class Minigame4 : MonoBehaviour
             if (Vector3.Distance(hand.transform.position, handNewPos.position) < 0.001f)
             {
                 hand.transform.position = handNewPos.position;
+                AudioManager.Instance.PlaySFX(17); //MortarHand
                 returnHand = false;
                 handMoving = false;
             }

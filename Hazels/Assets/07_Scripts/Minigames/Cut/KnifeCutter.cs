@@ -70,6 +70,7 @@ public class KnifeCutter : MonoBehaviour
         rb.AddForce(away * separationForce, ForceMode.Impulse);
 
         Minigames.Instance.progress += min2.interactMinigame.newProgressAmount;
+        AudioManager.Instance.PlaySFX(15); //KnifeDrop
         cut = false;
         return true;
     }

@@ -135,8 +135,6 @@ public class GameManager : MonoBehaviour
     {
         if (callbackContext.performed)
         {
-            AudioManager.Instance.PlaySFX(1); //BtnClicked
-            
             if (isGamePaused)
             {
                 Resume();
@@ -151,6 +149,8 @@ public class GameManager : MonoBehaviour
 
     public void Resume()
     {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+        
         HandlePauseUI();
         Time.timeScale = 1;
         isGamePaused = false;
@@ -158,6 +158,8 @@ public class GameManager : MonoBehaviour
 
     public void Pause()
     {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
         HandlePauseUI();
         Time.timeScale = 0;
         isGamePaused = true;

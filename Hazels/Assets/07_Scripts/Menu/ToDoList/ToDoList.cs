@@ -280,6 +280,7 @@ public class ToDoList : MonoBehaviour
             {
                 if (pos5 != null)
                 {
+                    stepGuide.enabled = true;
                     target.transform.position = pos5.transform.position;
                 }
             }

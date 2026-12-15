@@ -184,7 +184,6 @@ public class BtnManager : MonoBehaviour
         {
             if (!(GameManager.Instance.inMinigame || GameManager.Instance.isGamePaused))
             {
-                AudioManager.Instance.PlaySFX(2); //Book
                 bookPanel.SetActive(!bookPanel.activeSelf);
 
                 if (bookPanel.activeSelf)
@@ -333,6 +332,8 @@ public class BtnManager : MonoBehaviour
 
     public void ShowRanking()
     {
+        AudioManager.Instance.PlaySFX(14); //BuyPC
+
         pointsText.text = "Points: " + GameManager.Instance.score.ToString();
         repText.text = "Rep: " + GameManager.Instance.rep.ToString();
         rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
@@ -344,6 +345,8 @@ public class BtnManager : MonoBehaviour
 
     public void NextScene(int sceneIndex)
     {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
         fade.GoToScene(sceneIndex);
     }
 
@@ -357,7 +360,7 @@ public class BtnManager : MonoBehaviour
     //For the prototype
     public void EndDay()
     {
-        AudioManager.Instance.PlaySFX(14); //BuyPC
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
 
         if (GameManager.Instance.dayInGame < 3)
         {
