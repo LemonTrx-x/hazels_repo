@@ -111,8 +111,8 @@ ScriptedImporter:
     spriteBone:
     - name: Mechon1
       guid: 6626beb591ddd4146826a48f2b3bfeef
-      position: {x: 368.7447, y: -167.645, z: 4}
-      rotation: {x: 0, y: 0, z: -0.70630467, w: 0.7079081}
+      position: {x: 368.7446, y: -167.6451, z: 4}
+      rotation: {x: 0, y: 0, z: -0.7063046, w: 0.7079081}
       length: 199.41513
       parentId: 2
       color:
@@ -120,36 +120,36 @@ ScriptedImporter:
         rgba: 4278255615
     - name: Mechon2
       guid: 7ec2bbb2cbbc9634fbb139bb93d4dd86
-      position: {x: 521.10504, y: -124.362366, z: 4}
-      rotation: {x: 0, y: 0, z: -0.123420656, w: 0.9923545}
-      length: 58.410107
+      position: {x: 521.10486, y: -124.36226, z: 4}
+      rotation: {x: 0, y: 0, z: -0.123420745, w: 0.99235445}
+      length: 58.4101
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4278255360
     - name: Gorra1
       guid: dae4b35da2857ae4a86a606ee83a4994
-      position: {x: 62.069397, y: -899.114, z: 4}
+      position: {x: 62.069153, y: -899.114, z: 4}
       rotation: {x: 0, y: 0, z: 0.69442374, w: 0.71956635}
-      length: 454.14938
+      length: 454.1493
       parentId: 20
       color:
         serializedVersion: 2
         rgba: 4286578943
     - name: Gorra2
       guid: 0a37cb724f7b37a4cbf17bc8883b3c39
-      position: {x: 383.25583, y: -115.85439, z: 4}
-      rotation: {x: 0, y: 0, z: 0.9990834, w: 0.042807247}
-      length: 233.87347
+      position: {x: 383.25577, y: -115.8545, z: 4}
+      rotation: {x: 0, y: 0, z: 0.9990834, w: 0.042807207}
+      length: 233.87354
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: Gorra4
       guid: d404caae5cfc9a4429e2eb525d422188
-      position: {x: 190.63815, y: 0.00022926704, z: 4}
-      rotation: {x: 0, y: 0, z: -0.55721277, w: -0.83036983}
-      length: 86.89163
+      position: {x: 190.63794, y: -0.0002814159, z: 4}
+      rotation: {x: 0, y: 0, z: -0.557214, w: -0.83036894}
+      length: 86.89161
       parentId: 39
       color:
         serializedVersion: 2
@@ -165,17 +165,17 @@ ScriptedImporter:
         rgba: 4278190335
     - name: PeloCentro
       guid: 935f33caf89009441be7f70dd66d26f7
-      position: {x: 572.584, y: 8.871131, z: -7}
-      rotation: {x: 0, y: 0, z: 0.04983572, w: 0.9987574}
-      length: 412.46234
+      position: {x: 572.58344, y: 8.871084, z: -7}
+      rotation: {x: 0, y: 0, z: 0.049835674, w: 0.9987575}
+      length: 412.4624
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4278255615
     - name: PeloIzqCentro2
       guid: ee692f3e15ff29a4ea285e3d1c100767
-      position: {x: 203.10175, y: -0.00023106414, z: -7}
-      rotation: {x: 0, y: 0, z: -0.38515466, w: 0.9228521}
+      position: {x: 203.10152, y: -0.0000646969, z: -7}
+      rotation: {x: 0, y: 0, z: -0.38515493, w: 0.922852}
       length: 291.26242
       parentId: 14
       color:
@@ -183,8 +183,8 @@ ScriptedImporter:
         rgba: 4294934528
     - name: PeloIzq4
       guid: 3edf998b456f0ff4a88c08d5af531cc6
-      position: {x: 184.53983, y: 0.00016786842, z: -7}
-      rotation: {x: 0, y: 0, z: -0.30052873, w: 0.9537728}
+      position: {x: 184.53983, y: 0.00032683613, z: -7}
+      rotation: {x: 0, y: 0, z: -0.30052963, w: 0.9537725}
       length: 220.71799
       parentId: 9
       color:
@@ -192,17 +192,17 @@ ScriptedImporter:
         rgba: 4278223103
     - name: PeloIzq3
       guid: e2ff5d617951c7844b93aaf30b15a160
-      position: {x: 616.8843, y: 497.06674, z: -7}
-      rotation: {x: 0, y: 0, z: -0.015623158, w: 0.9998779}
-      length: 184.53996
+      position: {x: 616.8837, y: 497.0667, z: -7}
+      rotation: {x: 0, y: 0, z: -0.0156221995, w: 0.999878}
+      length: 184.53966
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4286578943
     - name: PeloIzq2
       guid: 12c2f07f24270524b83c2852329951d6
-      position: {x: 171.75755, y: -0.0001963798, z: -7}
-      rotation: {x: 0, y: 0, z: -0.47829276, w: 0.8782005}
+      position: {x: 171.75774, y: 0.00029164256, z: -7}
+      rotation: {x: 0, y: 0, z: -0.47829273, w: 0.8782004}
       length: 193.71771
       parentId: 11
       color:
@@ -210,17 +210,17 @@ ScriptedImporter:
         rgba: 4294967040
     - name: PeloIzq1
       guid: 7acc09e8dba8f4b4aac95b483f1187e1
-      position: {x: 667.46576, y: 587.21893, z: -7}
-      rotation: {x: 0, y: 0, z: 0.08686461, w: 0.9962202}
-      length: 171.75743
+      position: {x: 667.4653, y: 587.21893, z: -7}
+      rotation: {x: 0, y: 0, z: 0.086864576, w: 0.9962202}
+      length: 171.75745
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4278255488
     - name: PeloMechonIzq
       guid: bfbf7d1edf347114cbbf8ebfd1d05f4e
-      position: {x: 432.4283, y: 358.72913, z: -7}
-      rotation: {x: 0, y: 0, z: 0.5192433, w: 0.8546264}
+      position: {x: 432.42776, y: 358.7291, z: -7}
+      rotation: {x: 0, y: 0, z: 0.51924336, w: 0.8546265}
       length: 314.4398
       parentId: 13
       color:
@@ -228,7 +228,7 @@ ScriptedImporter:
         rgba: 4294901888
     - name: Pelo1
       guid: 21caf9c5a506d2145a0ccd02568d2808
-      position: {x: -122.34512, y: 1663.6836, z: -7}
+      position: {x: -122.34488, y: 1663.6836, z: -7}
       rotation: {x: 0, y: 0, z: -0.013071165, w: 0.99991465}
       length: 432.30386
       parentId: 20
@@ -237,17 +237,17 @@ ScriptedImporter:
         rgba: 4278223103
     - name: PeloIzqCentro1
       guid: 0a67905d0d26e92429cd84419bce987e
-      position: {x: 548.29803, y: 258.215, z: -7}
-      rotation: {x: 0, y: 0, z: 0.22516789, w: 0.97432}
-      length: 203.10176
+      position: {x: 548.2977, y: 258.21497, z: -7}
+      rotation: {x: 0, y: 0, z: 0.22516795, w: 0.97432005}
+      length: 203.10165
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4286643968
     - name: PeloDer2
       guid: cc17c1cb3c38696449915dc74f6a0a8b
-      position: {x: 418.57306, y: -270.97604, z: -7}
-      rotation: {x: 0, y: 0, z: -0.44556615, w: 0.89524907}
+      position: {x: 418.57278, y: -270.97607, z: -7}
+      rotation: {x: 0, y: 0, z: -0.4455662, w: 0.89524907}
       length: 263.59375
       parentId: 13
       color:
@@ -255,26 +255,26 @@ ScriptedImporter:
         rgba: 4278255360
     - name: PeloDerCentro1
       guid: 88b8d81f03c8623459f4e6b6559265e5
-      position: {x: 563.8402, y: -212.62367, z: -7}
+      position: {x: 563.8399, y: -212.6237, z: -7}
       rotation: {x: 0, y: 0, z: -0.08699121, w: 0.99620914}
-      length: 262.31577
+      length: 262.3154
       parentId: 13
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: PeloDer3
       guid: c7fa227f1bfbd4b429f187d198666914
-      position: {x: 263.5937, y: 0.0001049332, z: -7}
-      rotation: {x: 0, y: 0, z: 0.1877931, w: 0.9822086}
-      length: 238.30507
+      position: {x: 263.59378, y: 0.00009228681, z: -7}
+      rotation: {x: 0, y: 0, z: 0.18779297, w: 0.9822086}
+      length: 238.3051
       parentId: 15
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: PeloDer4
       guid: 96a66911ae5c78a4cb7cdfe761ac415d
-      position: {x: 737.60284, y: -489.1042, z: -7}
-      rotation: {x: 0, y: 0, z: 0.15418684, w: 0.9880417}
+      position: {x: 737.6026, y: -489.10422, z: -7}
+      rotation: {x: 0, y: 0, z: 0.15418684, w: 0.98804176}
       length: 219.36087
       parentId: 13
       color:
@@ -282,9 +282,9 @@ ScriptedImporter:
         rgba: 4294901760
     - name: PeloDerCentro2
       guid: e613694cfa06a5140af96b7da1ea38e3
-      position: {x: 262.31595, y: -0.000041936364, z: -7}
+      position: {x: 262.31558, y: -0.00013576413, z: -7}
       rotation: {x: 0, y: 0, z: 0.3902707, w: 0.92070013}
-      length: 224.76122
+      length: 224.76125
       parentId: 16
       color:
         serializedVersion: 2
@@ -311,7 +311,7 @@ ScriptedImporter:
       guid: a50dcb91f39b59f4a813530230d13257
       position: {x: 194.00658, y: -0.000030437663, z: 1}
       rotation: {x: 0, y: 0, z: 0.13084766, w: 0.9914025}
-      length: 225.09326
+      length: 225.09325
       parentId: 23
       color:
         serializedVersion: 2
@@ -345,36 +345,36 @@ ScriptedImporter:
         rgba: 4294902015
     - name: PieIzq
       guid: 3b10109b2aa6f2b40bb841b77b84de00
-      position: {x: 630.29144, y: 57.610622, z: -4}
-      rotation: {x: 0, y: 0, z: -0.724491, w: 0.68928427}
-      length: 223.34483
+      position: {x: 605.4855, y: 29.224028, z: -4}
+      rotation: {x: 0, y: 0, z: -0.7594556, w: 0.65055907}
+      length: 188.15561
       parentId: 27
       color:
         serializedVersion: 2
         rgba: 4278223103
     - name: PiernaIzq2
       guid: 50f9e5c8c379cf5469add7ed894986a1
-      position: {x: 329.2887, y: 0.000118664175, z: -4}
-      rotation: {x: 0, y: 0, z: 0.044290643, w: 0.99901867}
-      length: 476.80463
+      position: {x: 328.80765, y: -0.00006258433, z: -4}
+      rotation: {x: 0, y: 0, z: 0.15180859, w: 0.98841}
+      length: 500.88846
       parentId: 28
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: PiernaIzq1
       guid: cdb6e79bad064d44e918448f21b7dfd6
-      position: {x: 1597.6091, y: -36.464634, z: -4}
-      rotation: {x: 0, y: 0, z: -0.7162439, w: 0.6978501}
-      length: 329.28854
+      position: {x: 1626.3462, y: -46.78621, z: -4}
+      rotation: {x: 0, y: 0, z: -0.76830673, w: 0.6400818}
+      length: 328.8074
       parentId: 5
       color:
         serializedVersion: 2
         rgba: 4294901760
     - name: PieDer
       guid: 52e0702520ca0564e83eaf0e0d6797a6
-      position: {x: 568.41, y: -50.58118, z: -3}
-      rotation: {x: 0, y: 0, z: 0.71713066, w: 0.6969389}
-      length: 201.71875
+      position: {x: 585.1655, y: -53.422802, z: -3}
+      rotation: {x: 0, y: 0, z: 0.72644216, w: 0.6872276}
+      length: 227.6719
       parentId: 30
       color:
         serializedVersion: 2
@@ -382,7 +382,7 @@ ScriptedImporter:
     - name: PiernaDer2
       guid: a166bd2b51be29b43abafa918f841f5b
       position: {x: 340.0878, y: 0.0000029113362, z: -3}
-      rotation: {x: 0, y: 0, z: -0.12613311, w: 0.99201334}
+      rotation: {x: 0, y: 0, z: -0.126133, w: 0.9920134}
       length: 439.96027
       parentId: 31
       color:
@@ -400,17 +400,17 @@ ScriptedImporter:
     - name: BrazoIzq2
       guid: fd140c6a0cce38247a699e362746ff1c
       position: {x: 324.52902, y: 0.000019686142, z: 4}
-      rotation: {x: 0, y: 0, z: 0.37588617, w: 0.9266659}
-      length: 429.10736
+      rotation: {x: 0, y: 0, z: 0.3758861, w: 0.9266659}
+      length: 429.1074
       parentId: 34
       color:
         serializedVersion: 2
         rgba: 4286643968
     - name: BrazoIzq3
       guid: e50c55f9c35711941b60c951cbdb2059
-      position: {x: -43.019146, y: -100.56744, z: 4}
-      rotation: {x: 0, y: 0, z: -0.10815424, w: 0.9941341}
-      length: 280.156
+      position: {x: -43.01904, y: -100.56743, z: 4}
+      rotation: {x: 0, y: 0, z: -0.10815434, w: 0.9941342}
+      length: 280.15594
       parentId: 32
       color:
         serializedVersion: 2
@@ -436,8 +436,8 @@ ScriptedImporter:
     - name: BrazoDer2
       guid: c05b3241b6c7a954ea88eb41fd7d5dec
       position: {x: 336.2653, y: -0.000032722593, z: 7}
-      rotation: {x: 0, y: 0, z: -0.3053028, w: 0.95225537}
-      length: 147.7784
+      rotation: {x: 0, y: 0, z: -0.30530274, w: 0.9522553}
+      length: 147.77841
       parentId: 35
       color:
         serializedVersion: 2
@@ -453,7 +453,7 @@ ScriptedImporter:
         rgba: 4278190335
     - name: Mechon3
       guid: 7cc890ed32a6d7c40a45909e96314484
-      position: {x: 517.3708, y: 41.607746, z: 4}
+      position: {x: 517.3708, y: 41.607502, z: 4}
       rotation: {x: 0, y: 0, z: 0.43056467, w: 0.9025597}
       length: 69.536354
       parentId: 2
@@ -462,16 +462,16 @@ ScriptedImporter:
         rgba: 4294902015
     - name: Gorra3
       guid: a50a73368c3e07d4da35fa3ba1572e8c
-      position: {x: 233.87361, y: -0.0002046865, z: 4}
-      rotation: {x: 0, y: 0, z: 0.1947438, w: 0.9808542}
-      length: 190.6382
+      position: {x: 233.87364, y: -0.00017459875, z: 4}
+      rotation: {x: 0, y: 0, z: 0.1947425, w: 0.98085445}
+      length: 190.63806
       parentId: 3
       color:
         serializedVersion: 2
         rgba: 4278255615
     - name: Mechon4
       guid: 5127caa918745ff46a78435ff836dd49
-      position: {x: 484.17978, y: -163.89548, z: 4}
+      position: {x: 484.17978, y: -163.89572, z: 4}
       rotation: {x: 0, y: 0, z: -0.25126562, w: 0.9679182}
       length: 80.08067
       parentId: 2
@@ -722,8 +722,8 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 67.358734, y: 2077.499}
       boneWeight:
-        weight0: 0.9161846
-        weight1: 0.08381547
+        weight0: 0.9161845
+        weight1: 0.08381546
         weight2: 0
         weight3: 0
         boneIndex0: 4
@@ -832,9 +832,9 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 3004.2703, y: 1463.7651}
       boneWeight:
-        weight0: 0.48606572
-        weight1: 0.485166
-        weight2: 0.028768385
+        weight0: 0.48606566
+        weight1: 0.48516595
+        weight2: 0.028768381
         weight3: 0
         boneIndex0: 7
         boneIndex1: 8
@@ -972,8 +972,8 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 3224.4521, y: 1607.906}
       boneWeight:
-        weight0: 0.84791213
-        weight1: 0.15208781
+        weight0: 0.84791225
+        weight1: 0.15208782
         weight2: 0
         weight3: 0
         boneIndex0: 11
@@ -1062,8 +1062,8 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 2749.562, y: 2317.468}
       boneWeight:
-        weight0: 0.9840941
-        weight1: 0.015905986
+        weight0: 0.98409396
+        weight1: 0.015905984
         weight2: 0
         weight3: 0
         boneIndex0: 13
@@ -1102,8 +1102,8 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 2501.218, y: 2273.79}
       boneWeight:
-        weight0: 0.9252925
-        weight1: 0.07470758
+        weight0: 0.9252924
+        weight1: 0.074707575
         weight2: 0
         weight3: 0
         boneIndex0: 13
@@ -1122,8 +1122,8 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 2352.368, y: 2023.978}
       boneWeight:
-        weight0: 0.8547003
-        weight1: 0.14529976
+        weight0: 0.8547002
+        weight1: 0.14529975
         weight2: 0
         weight3: 0
         boneIndex0: 15
@@ -2230,7 +2230,7 @@ ScriptedImporter:
         boneIndex1: 5
         boneIndex2: 5
         boneIndex3: 5
-    - position: {x: 3173.5762, y: 31.42395}
+    - position: {x: 3179.9993, y: 31.42395}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -2240,26 +2240,26 @@ ScriptedImporter:
         boneIndex1: 5
         boneIndex2: 5
         boneIndex3: 5
-    - position: {x: 3158.6821, y: 178.68597}
+    - position: {x: 3165.1052, y: 178.68597}
       boneWeight:
-        weight0: 0.8575265
-        weight1: 0.14247352
+        weight0: 0.7199999
+        weight1: 0.2800001
         weight2: 0
         weight3: 0
         boneIndex0: 27
         boneIndex1: 26
-        boneIndex2: 5
-        boneIndex3: 5
-    - position: {x: 3170.192, y: 188.89398}
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3182.5793, y: 225.59773}
       boneWeight:
-        weight0: 0.9246803
-        weight1: 0.0753197
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 27
-        boneIndex1: 26
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 3175.6182, y: 334.87598}
       boneWeight:
         weight0: 1
@@ -2267,9 +2267,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 27
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 3183.5, y: 489.712}
       boneWeight:
         weight0: 1
@@ -2282,34 +2282,34 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 3170.63, y: 632.634}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.9462813
+        weight1: 0.053718686
         weight2: 0
         weight3: 0
         boneIndex0: 27
-        boneIndex1: 0
+        boneIndex1: 28
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 3193.5, y: 654.046}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.89086175
+        weight1: 0.10913825
         weight2: 0
         weight3: 0
         boneIndex0: 27
-        boneIndex1: 0
+        boneIndex1: 28
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 3177.54, y: 757.076}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.53279513
+        weight1: 0.46720487
         weight2: 0
         weight3: 0
-        boneIndex0: 28
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex0: 27
+        boneIndex1: 28
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 3153.26, y: 883.49}
       boneWeight:
         weight0: 1
@@ -2382,18 +2382,18 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 2930.78, y: 728.06396}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.7364814
+        weight1: 0.26351857
         weight2: 0
         weight3: 0
         boneIndex0: 28
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 27
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2936.342, y: 667.998}
       boneWeight:
-        weight0: 0.583413
-        weight1: 0.416587
+        weight0: 0.743413
+        weight1: 0.25658703
         weight2: 0
         weight3: 0
         boneIndex0: 27
@@ -2422,12 +2422,12 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 3000.322, y: 232.66603}
       boneWeight:
-        weight0: 0.68
-        weight1: 0.32
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 27
-        boneIndex1: 26
+        boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 2957.4521, y: 117.43993}
@@ -2477,9 +2477,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2731.516, y: 73.48401}
       boneWeight:
         weight0: 1
@@ -2487,37 +2487,37 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2719.7703, y: 111.91526}
       boneWeight:
-        weight0: 0.8001795
-        weight1: 0.19982053
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 30
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2683.775, y: 127.616}
       boneWeight:
-        weight0: 0.79107213
-        weight1: 0.20892791
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 30
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2644.0562, y: 249.85797}
       boneWeight:
-        weight0: 0.84000003
-        weight1: 0.16
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 30
-        boneIndex1: 29
+        boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 2617.84, y: 373.39398}
@@ -2527,9 +2527,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 30
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2625.726, y: 517.68}
       boneWeight:
         weight0: 1
@@ -2652,28 +2652,28 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 2403.044, y: 711.43396}
       boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 31
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 2396.95, y: 655.54956}
-      boneWeight:
-        weight0: 0.84
-        weight1: 0.16000003
+        weight0: 0.50223076
+        weight1: 0.49776924
         weight2: 0
         weight3: 0
         boneIndex0: 31
         boneIndex1: 30
         boneIndex2: 0
         boneIndex3: 0
+    - position: {x: 2396.95, y: 655.54956}
+      boneWeight:
+        weight0: 0.7385125
+        weight1: 0.26148748
+        weight2: 0
+        weight3: 0
+        boneIndex0: 30
+        boneIndex1: 31
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2406.83, y: 590.3739}
       boneWeight:
-        weight0: 0.52
-        weight1: 0.48000002
+        weight0: 0.8989425
+        weight1: 0.10105753
         weight2: 0
         weight3: 0
         boneIndex0: 30
@@ -2687,9 +2687,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 30
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2447.262, y: 369.54602}
       boneWeight:
         weight0: 1
@@ -2697,39 +2697,39 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 30
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2463.2559, y: 240.31598}
       boneWeight:
-        weight0: 0.84000003
-        weight1: 0.16
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 30
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2469.342, y: 101.86597}
+      boneWeight:
+        weight0: 0.7999999
+        weight1: 0.2000001
         weight2: 0
         weight3: 0
         boneIndex0: 30
         boneIndex1: 29
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 2469.342, y: 101.86597}
-      boneWeight:
-        weight0: 0.9265232
-        weight1: 0.07347681
-        weight2: 0
-        weight3: 0
-        boneIndex0: 29
-        boneIndex1: 30
-        boneIndex2: 5
-        boneIndex3: 5
     - position: {x: 2466.48, y: 28.517944}
       boneWeight:
-        weight0: 0.9851298
-        weight1: 0.014870237
+        weight0: 0.52000004
+        weight1: 0.47999996
         weight2: 0
         weight3: 0
         boneIndex0: 29
         boneIndex1: 30
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2481.85, y: 9.5}
       boneWeight:
         weight0: 1
@@ -2737,9 +2737,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 2631.5, y: 1.5}
       boneWeight:
         weight0: 1
@@ -2747,9 +2747,9 @@ ScriptedImporter:
         weight2: 0
         weight3: 0
         boneIndex0: 29
-        boneIndex1: 5
-        boneIndex2: 5
-        boneIndex3: 5
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     - position: {x: 1328.448, y: 97.96399}
       boneWeight:
         weight0: 1
@@ -3442,9 +3442,9 @@ ScriptedImporter:
         boneIndex3: 5
     - position: {x: 3131.533, y: 1497.2225}
       boneWeight:
-        weight0: 0.4984413
-        weight1: 0.35562414
-        weight2: 0.14593454
+        weight0: 0.49844137
+        weight1: 0.35562417
+        weight2: 0.14593455
         weight3: 0
         boneIndex0: 11
         boneIndex1: 9
@@ -3682,12 +3682,12 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 2478.3267, y: 649.47375}
       boneWeight:
-        weight0: 0.6008537
-        weight1: 0.39914632
+        weight0: 0.8539057
+        weight1: 0.14609432
         weight2: 0
         weight3: 0
-        boneIndex0: 31
-        boneIndex1: 30
+        boneIndex0: 30
+        boneIndex1: 31
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 2533.0056, y: 717.1388}
@@ -3702,8 +3702,8 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 2529.5881, y: 558.5703}
       boneWeight:
-        weight0: 0.71638817
-        weight1: 0.28361183
+        weight0: 0.9563881
+        weight1: 0.043611884
         weight2: 0
         weight3: 0
         boneIndex0: 30
@@ -3712,33 +3712,33 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 3008.5752, y: 659.7637}
       boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 27
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 3124.6746, y: 675.8649}
-      boneWeight:
-        weight0: 0.9030523
-        weight1: 0.09694773
+        weight0: 0.7151534
+        weight1: 0.2848466
         weight2: 0
         weight3: 0
         boneIndex0: 27
         boneIndex1: 28
         boneIndex2: 0
         boneIndex3: 0
+    - position: {x: 3124.6746, y: 675.8649}
+      boneWeight:
+        weight0: 0.6973416
+        weight1: 0.3009252
+        weight2: 0.001733197
+        weight3: 0
+        boneIndex0: 27
+        boneIndex1: 28
+        boneIndex2: 26
+        boneIndex3: 0
     - position: {x: 3064.506, y: 719.93164}
       boneWeight:
-        weight0: 0.94711983
-        weight1: 0.052880168
-        weight2: 0
+        weight0: 0.5220876
+        weight1: 0.47749016
+        weight2: 0.00042222132
         weight3: 0
         boneIndex0: 28
         boneIndex1: 27
-        boneIndex2: 0
+        boneIndex2: 26
         boneIndex3: 0
     - position: {x: 3074.6755, y: 563.1557}
       boneWeight:
@@ -4062,10 +4062,10 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 529.26276, y: 2063.4346}
       boneWeight:
-        weight0: 0.56
-        weight1: 0.24640003
-        weight2: 0.1741651
-        weight3: 0.019434951
+        weight0: 0.55999994
+        weight1: 0.2464
+        weight2: 0.17416508
+        weight3: 0.01943495
         boneIndex0: 3
         boneIndex1: 40
         boneIndex2: 1
@@ -4200,8 +4200,138 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
+    - position: {x: 3039.1018, y: 258.12122}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 27
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3141.3337, y: 248.05557}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 27
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2985.3206, y: 171.47342}
+      boneWeight:
+        weight0: 0.55999994
+        weight1: 0.44000006
+        weight2: 0
+        weight3: 0
+        boneIndex0: 27
+        boneIndex1: 26
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2514.6821, y: 148.91808}
+      boneWeight:
+        weight0: 0.92
+        weight1: 0.08
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 30
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2617.8596, y: 148.91808}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2557.991, y: 190.95338}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2546.5269, y: 69.94278}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 2657.3472, y: 73.764206}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3075.152, y: 197.32236}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 27
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3017.8313, y: 143.82297}
+      boneWeight:
+        weight0: 0.92
+        weight1: 0.08
+        weight2: 0
+        weight3: 0
+        boneIndex0: 26
+        boneIndex1: 27
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3115.9136, y: 141.27542}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 26
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3034.3906, y: 80.13319}
+      boneWeight:
+        weight0: 0.9406936
+        weight1: 0.059234824
+        weight2: 0.000071557995
+        weight3: 0
+        boneIndex0: 26
+        boneIndex1: 27
+        boneIndex2: 28
+        boneIndex3: 0
+    - position: {x: 2633.1448, y: 192.22725}
+      boneWeight:
+        weight0: 0.5589917
+        weight1: 0.44100833
+        weight2: 0
+        weight3: 0
+        boneIndex0: 29
+        boneIndex1: 30
+        boneIndex2: 0
+        boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 23000000250100002801000023000000290000004e010000400000002f010000410000005200000033010000530000003f000000300100004000000040000000300100002f010000230000004e0100004c01000023000000270100003c010000230000004d01000027010000230000002801000029000000230000003c0100002501000035000000250100002a010000360000002c01000037000000360000002a0100002c0100003100000028010000250100003100000025010000340000003400000025010000350000004d0000004f0000004e000000350000002a010000360000003000000028010000310000003200000034000000330000002f0000005201000028010000370000002e010000380000003f0000002d010000300100002d00000050010000520100003100000034000000320000002c00000051010000500100002c000000500100002d0000002b0000004a010000510100002b000000510100002c0000002d000000520100002e0000002f0000002801000030000000390000002d0100003a0000002e000000520100002f0000004b000000500000004c0000004c000000500000004d000000560000003401000057000000540000003201000055000000510000003301000052000000510000003101000033010000530000003301000054000000470000004a000000490000004a000000500000004b0000003b0000002d0100003c000000450000004a00000046000000460000004a0000004700000045000000510000004a000000440000003101000051000000440000005100000045000000430000002f010000310100002f0100003d0100003e010000540000003301000032010000410000002f01000043000000380000002e0100002d0100004f01000050010000510100003d0000002d0100003e000000410000004300000042000000370000002c0100002e0100003c0000002d0100003d0000003a0000002d0100003b0000002a0000004a0100002b000000380000002d01000039000000260100003e0100003d01000025000000270000002600000029000000500100004f01000026010000270100003401000026010000290100003c0100002f0100003e010000310100002900000052010000500100002601000034010000320100002b010000300100002e0100002d0100002e01000030010000290100002c0100002a010000290100003d0100002b010000290100002b0100002c010000290100002a0100003c0100002b0100002e0100002c0100002900000028010000520100002f010000300100003d0100004b0100004c0100004e010000310100003e0100003301000032010000330100003e0100004a0100004f010000510100004700000049000000480000004d000000500000004f0000002b0100003d01000030010000260100003c0100002701000026010000320100003e010000240000002700000025000000280000004c0100004b010000430000003101000044000000240000004c01000028000000240000002800000027000000250100003c0100002a01000022000000270100004d0100002100000027010000220000002000000057000000340100002000000034010000270100002000000027010000210000005500000032010000560000005600000032010000340100003e0000002d0100003f000000260100003d010000290100004a0000005100000050000000c00000004301000046010000ad000000c3000000b0000000b3000000c100000046010000b400000044010000b5000000b2000000c2000000c1000000b2000000c1000000b3000000b1000000c2000000b2000000b0000000c3000000c2000000ad000000b0000000af000000b500000044010000b6000000ad000000af000000ae000000ac000000c3000000ad000000ac000000c4000000c3000000b0000000c2000000b1000000b7000000bd000000bb000000b40000004601000044010000b300000046010000b4000000b600000045010000b7000000430100004501000044010000ac000000c5000000c4000000b60000004401000045010000ac000000c6000000c5000000430100004401000046010000be0000004501000043010000be00000043010000bf000000b700000045010000bd000000bf00000043010000c0000000bb000000bd000000bc000000bd00000045010000be000000b8000000bb000000ba000000b7000000bb000000b8000000b8000000ba000000b9000000c000000046010000c1000000cb000000de000000cc000000ca000000e2000000df000000ca000000df000000cb000000d3000000d7000000d6000000cc000000dc00000042010000cc000000de000000dd000000cb000000df000000de000000cc00000042010000cd000000d4000000d6000000d5000000d3000000d8000000d7000000cc000000dd000000dc000000cd0000003f010000ce000000d1000000d3000000d2000000c8000000ca000000c9000000ce0000003f010000cf000000d3000000d6000000d4000000c8000000e2000000ca000000d90000004101000040010000cf00000041010000d0000000d900000040010000da000000c7000000e2000000c8000000d800000041010000d9000000d000000041010000d8000000d0000000d3000000d1000000cd000000420100003f0100003f0100004201000040010000da00000040010000db000000d0000000d8000000d30000003f0100004001000041010000cf0000003f01000041010000df000000e1000000e0000000db0000004001000042010000df000000e2000000e1000000db00000042010000dc000000a20000003a010000a30000009e0000003a010000a1000000a30000003a010000a4000000a10000003a010000a20000009b000000390100009c000000a500000039010000a7000000a8000000aa000000a90000009c000000390100003a010000a5000000a7000000a6000000a40000003a01000039010000aa00000039010000ab000000a800000039010000aa0000009c0000003a0100009d0000009e000000a00000009f000000a700000039010000a80000009d0000003a0100009e0000009b000000ab000000390100009e000000a1000000a0000000a400000039010000a50000006d000000360100006e0000007300000038010000780000006e000000700000006f0000007300000075000000740000008500000036010000860000007300000078000000750000007e00000037010000810000007000000036010000370100008100000037010000820000007d00000038010000370100007200000038010000730000007a0000007c0000007b0000006e00000036010000700000007800000038010000790000008600000036010000870000007d000000370100007e0000007e000000800000007f000000820000003701000036010000830000008500000084000000790000007d0000007a0000007500000078000000760000008200000036010000830000008300000036010000850000007600000078000000770000006d00000087000000360100007e000000810000008000000071000000380100007200000071000000370100003801000079000000380100007d0000007000000037010000710000007a0000007d0000007c0000006000000047010000610000006300000047010000490100005c000000350100005d0000006300000049010000640000005d000000480100005e000000470100004801000049010000640000004901000065000000590000005c0000005a00000058000000660000004901000059000000350100005c0000005e000000480100005f0000005800000049010000350100005800000035010000590000005d00000035010000480100006000000048010000470100005f00000048010000600000006100000047010000620000006200000047010000630000003501000049010000480100005a0000005c0000005b0000006500000049010000660000009100000095000000930000009100000093000000920000008e000000900000008f0000006c000000710100006c0100006b000000710100006c000000950000009700000096000000690000006e0100006a0000006c010000710100006e0100006c0000006c0100008a000000670000008900000070010000980000009a0000009900000069000000700100006e0100006d010000720100006f0100006700000070010000680000006d010000730100006e0100006d0100006f010000730100006a000000710100006b0000006c0100006e010000730100006d0100006e010000700100008b000000720100006b0100008d00000098000000970000008a000000730100006f010000880000006d01000089000000880000006b010000720100009300000095000000940000008a0000006c010000730100008a0000006f0100008b00000088000000720100006d010000890000006d010000700100008d000000900000008e0000009000000097000000910000008b0000006f010000720100008c0000009a000000980000006a0000006e010000710100008c000000980000008d0000006800000070010000690000009100000097000000950000008d00000097000000900000000b0000005a010000600100000800000057010000090000005b0100005f01000060010000e8000000fb000000e90000000f0000002401000010000000e3000000e8000000e7000000e3000000fb000000e8000000e4000000e7000000e5000000e9000000fb000000fa000000e9000000fa000000f9000000e5000000e7000000e6000000e3000000e7000000e40000000700000057010000560100000b000000540100005a010000e9000000f9000000f8000000000000001d000000020000000e000000240100000f0000000b00000060010000630100000800000056010000570100005c0100005d0100005e0100000c000000230100000d0000000c00000054010000530100000500000007000000060000005801000060010000610100005c0100005e0100005f010000100000006a01000012000000000000001e0000001d0000000700000068010000570100000a000000680100005401000010000000240100006a010000590100006201000061010000100000001200000011000000030000001b000000530100000700000066010000680100000d000000230100000e000000540100006801000066010000040000006601000007000000030000001c0000001b00000004000000070000000500000013000000670100001800000006000000070000005501000024010000690100006a0100005401000066010000650100000a000000540100000b000000130000006901000067010000030000005301000064010000000000001f0000001e0000005301000065010000640100000c0000005a010000540100000c0000005301000023010000020000001d0000001c0000005b0100005c0100005f010000020000001c000000030000001a00000067010000240100001600000018000000170000001300000018000000140000000000000002000000010000000a00000057010000680100005801000061010000620100000e000000230100002401000014000000180000001500000058010000630100006001000019000000670100001a0000002401000067010000690100005a0100005b010000600100001a000000240100001b0000005301000054010000650100001b00000024010000230100001500000018000000160000001b0000002301000053010000e9000000eb000000ea000000e9000000f8000000ec000000e9000000ec000000eb000000ec000000ee000000ed000000ec000000f8000000f7000000ec000000ef000000ee000000ec000000f7000000ef000000ef000000f7000000f6000000ef000000f6000000f0000000f0000000f6000000f5000000f1000000f5000000f4000000f1000000f3000000f2000000f1000000f4000000f3000000f0000000f5000000f10000001301000019010000160100001001000012010000110100001b0100001d0100001c010000190100001d0100001b0100001301000016010000140100000f01000020010000100100000f010000220100002101000012010000200100001301000010010000200100001201000014010000160100001501000016010000180100001701000016010000190100001801000013010000200100001f0100000f0100002101000020010000130100001f0100001e010000190100001b0100001a010000130100001e0100001d010000130100001d01000019010000080100003b01000009010000070100003b01000008010000fc00000009010000fd0000000c0100000e0100000d010000fc0000000e0100000c010000010100000501000003010000010100000701000005010000050100000701000006010000030100000501000004010000fc0000000c01000009010000010100003b01000007010000010100000301000002010000000100003b01000001010000fd000000090100003b010000fd0000003b010000fe000000ff0000003b01000000010000fe0000003b010000ff000000090100000b0100000a010000090100000c0100000b010000
+    indices: 2300000025010000280100002300000028010000290000003100000028010000250100005200000033010000530000003000000028010000310000002900000028010000520100002f00000028010000300000002f00000052010000280100003f00000030010000400000002b0100002e0100002c010000410000002f01000043000000290100002a0100003c010000290100002b0100002c010000290100003d0100002b0100004100000043000000420000003c0000002d0100003d000000290100002c0100002a0100003f0000002d01000030010000260100003e0100003d01000026010000290100003c0100002601000027010000340100002b010000300100002e0100002900000052010000500100002d000000520100002e0000002a0000004a0100002b0000003a0000002d0100003b00000026010000320100003e0100002f010000300100003d010000440000005100000045000000460000004a000000470000002f0100003e0100003101000020000000270100002100000020000000340100002701000020000000570000003401000022000000270100004d010000240000002700000025000000240000002800000027000000240000004c01000028000000280000004c0100004b01000029000000500100004f0100002500000027000000260000002b0100003d01000030010000250100003c0100002a010000260100003c010000270100004f01000050010000510100004b0100004c0100004e0100004a0100004f0100005101000032010000330100003e010000310100003e010000330100002f0100003d0100003e0100004300000031010000440000002d0100002e010000300100003e0000002d0100003f0000002c000000500100002d0000002601000034010000320100002d0000005001000052010000450000004a000000460000002e000000520100002f000000380000002e0100002d010000310000003400000032000000310000002501000034000000340000002501000035000000350000002a01000036000000440000003101000051000000370000002c0100002e010000380000002d01000039000000360000002a0100002c010000360000002c0100003700000035000000250100002a01000023000000270100003c010000230000003c01000025010000230000004d0100002701000040000000300100002f010000230000004e0100004c01000023000000290000004e010000400000002f01000041000000370000002e01000038000000510000003301000052000000430000002f010000310100003d0000002d0100003e0000002b0000004a0100005101000045000000510000004a000000210000002701000022000000470000004900000048000000470000004a000000490000004a000000500000004b0000004b000000500000004c0000004c000000500000004d0000004d0000004f0000004e0000004d000000500000004f0000005100000031010000330100002c00000051010000500100005300000033010000540000005400000032010000550000005400000033010000320100005500000032010000560000005600000034010000570000005600000032010000340100002b000000510100002c0000003b0000002d0100003c000000390000002d0100003a000000320000003400000033000000260100003d010000290100004a0000005100000050000000ac0000007f010000ad000000c100000074010000c2000000b200000074010000c1000000b300000046010000b4000000b3000000c100000046010000b400000044010000b5000000b40000004601000044010000b500000044010000b6000000b000000075010000b1000000af0000007e010000b0000000430100004401000046010000b600000045010000b7000000ad000000af000000ae000000ac000000c6000000c5000000c30000007d0100007f0100007d0100007e0100007f0100007c0100007e0100007d010000760100007c0100007d01000074010000750100007c010000c3000000760100007d010000430100004501000044010000ad0000007e010000af000000b100000075010000b2000000b00000007c01000075010000c00000004301000046010000b20000007501000074010000ad0000007f0100007e010000b2000000c1000000b3000000c2000000740100007c010000b60000004401000045010000b7000000bb000000b8000000b7000000bd000000bb000000be00000043010000bf000000b8000000bb000000ba000000b00000007e0100007c010000b700000045010000bd000000bd00000045010000be000000c000000046010000c1000000ac000000c4000000c3000000bb000000bd000000bc000000bf00000043010000c0000000be0000004501000043010000c20000007c01000076010000ac000000c5000000c4000000b8000000ba000000b9000000ac000000c30000007f010000c7000000e20000007b010000cd0000003f010000ce000000ca0000007b01000078010000c70000007b010000c8000000c80000007b010000c9000000cb000000de000000cc000000ca00000080010000cb000000d0000000d3000000d1000000c90000007b010000ca000000d000000041010000d8000000cd000000420100003f010000d3000000d7000000d6000000d3000000d6000000d4000000d0000000d8000000d3000000d1000000d3000000d2000000cf0000003f01000041010000cc000000dc00000042010000ca0000007801000080010000cf00000041010000d0000000ce0000003f010000cf000000d4000000d6000000d5000000cc000000dd000000dc000000cc000000de000000dd000000df000000770100007a010000d90000004101000040010000db00000042010000dc000000e10000007a010000e2000000cc00000042010000cd000000da00000040010000db000000cb00000079010000de000000cb0000008001000079010000d900000040010000da000000de00000077010000df0000003f0100004001000041010000d800000041010000d9000000df0000007a010000e00000003f0100004201000040010000e20000007a0100007b010000e00000007a010000e1000000780100007901000080010000db0000004001000042010000de0000007901000077010000d3000000d8000000d7000000780100007b0100007a01000077010000780100007a0100007701000079010000780100009c0000003a0100009d0000009b000000390100009c0000009d0000003a0100009e0000009c000000390100003a010000a400000039010000a5000000aa00000039010000ab000000a800000039010000aa000000a700000039010000a80000009b000000ab00000039010000a5000000a7000000a6000000a40000003a01000039010000a8000000aa000000a9000000a30000003a010000a4000000a10000003a010000a20000009e0000003a010000a10000009e000000a1000000a0000000a500000039010000a70000009e000000a00000009f000000a20000003a010000a30000007a0000007d0000007c0000007300000075000000740000007000000036010000370100007000000037010000710000006e00000036010000700000008200000036010000830000008200000037010000360100008300000036010000850000006e000000700000006f0000008300000085000000840000007100000038010000720000006d00000087000000360100008500000036010000860000007100000037010000380100007800000038010000790000007200000038010000730000008100000037010000820000006d000000360100006e0000008600000036010000870000007e00000081000000800000007e000000800000007f0000007d00000038010000370100007d000000370100007e0000007300000078000000750000007a0000007c0000007b00000079000000380100007d000000790000007d0000007a0000007e00000037010000810000007500000078000000760000007600000078000000770000007300000038010000780000006300000049010000640000005c000000350100005d0000006100000047010000620000006400000049010000650000005f00000048010000600000006300000047010000490100005e000000480100005f0000006000000048010000470100006200000047010000630000006000000047010000610000005d000000480100005e0000003501000049010000480100005d0000003501000048010000580000003501000059000000590000005c0000005a0000005800000049010000350100004701000048010000490100005a0000005c0000005b00000058000000660000004901000065000000490100006600000059000000350100005c0000008a000000730100006f0100008b0000006f0100007201000069000000700100006e0100006c0000006c0100008a0000006800000070010000690000006700000089000000700100006b000000710100006c0000008a0000006c010000730100006a000000710100006b0000008a0000006f0100008b00000095000000970000009600000088000000720100006d010000880000006b010000720100008b000000720100006b010000890000006d01000070010000670000007001000068000000690000006e0100006a0000008d00000098000000970000006a0000006e010000710100008e000000900000008f0000008c000000980000008d0000009000000097000000910000008c0000009a000000980000009100000097000000950000006c000000710100006c0100008d00000097000000900000009100000095000000930000006c0100006e010000730100009300000095000000940000009100000093000000920000006d010000730100006e0100006c010000710100006e010000980000009a00000099000000880000006d010000890000006d0100006e010000700100006d0100006f010000730100006d010000720100006f0100008d000000900000008e000000e9000000fa000000f9000000530100006501000064010000000000000200000001000000e9000000fb000000fa000000590100006201000061010000030000005301000064010000540100006801000066010000040000000700000005000000530100005401000065010000580100006001000061010000580100006101000062010000030000001b00000053010000140000001800000015000000e9000000f9000000f8000000540100006601000065010000e8000000fb000000e9000000130000001800000014000000e3000000e8000000e70000005a0100005b010000600100001500000018000000160000001600000018000000170000005801000063010000600100001b00000023010000530100001a00000067010000240100001b00000024010000230100001300000069010000670100001a000000240100001b00000013000000670100001800000005000000070000000600000019000000670100001a000000e3000000fb000000e8000000e4000000e7000000e5000000e3000000e7000000e4000000e5000000e7000000e60000002401000067010000690100000c0000005a010000540100005c0100005d0100005e0100000c00000054010000530100000a000000540100000b0000000a00000068010000540100000a00000057010000680100000800000057010000090000000700000068010000570100001000000012000000110000000700000066010000680100000b0000005a010000600100000c00000053010000230100000d000000230100000e0000000e000000240100000f0000000b000000540100005a0100000e0000002301000024010000020000001c00000003000000000000001d00000002000000070000005701000056010000020000001d0000001c0000000f00000024010000100000005c0100005e0100005f010000030000001c0000001b0000005b0100005c0100005f010000000000001e0000001d000000000000001f0000001e0000000b000000600100006301000004000000660100000700000024010000690100006a010000100000006a0100001200000010000000240100006a0100000800000056010000570100000600000007000000550100005b0100005f010000600100000c000000230100000d000000e9000000eb000000ea000000e9000000f8000000ec000000e9000000ec000000eb000000ec000000ee000000ed000000ec000000f8000000f7000000ec000000ef000000ee000000ec000000f7000000ef000000ef000000f7000000f6000000f0000000f6000000f5000000ef000000f6000000f0000000f0000000f5000000f1000000f1000000f3000000f2000000f1000000f4000000f3000000f1000000f5000000f4000000160100001801000017010000130100001d01000019010000130100001e0100001d010000130100001f0100001e01000013010000200100001f0100001401000016010000150100001601000019010000180100000f0100002101000020010000130100001901000016010000190100001d0100001b010000190100001b0100001a0100001301000016010000140100000f01000020010000100100001201000020010000130100001001000012010000110100001001000020010000120100001b0100001d0100001c0100000f0100002201000021010000050100000701000006010000030100000501000004010000010100000301000002010000010100003b01000007010000090100000b0100000a010000010100000501000003010000070100003b010000080100000c0100000e0100000d010000fc0000000c01000009010000000100003b01000001010000fd0000003b010000fe000000fc0000000e0100000c010000ff0000003b01000000010000010100000701000005010000fe0000003b010000ff000000fd000000090100003b010000090100000c0100000b010000080100003b01000009010000fc00000009010000fd000000
     edges:
     - {x: 0, y: 1}
     - {x: 0, y: 31}
@@ -4410,8 +4540,9 @@ ScriptedImporter:
     - {x: 191, y: 192}
     - {x: 192, y: 193}
     - {x: 193, y: 194}
-    - {x: 194, y: 195}
+    - {x: 194, y: 374}
     - {x: 195, y: 196}
+    - {x: 195, y: 374}
     - {x: 196, y: 197}
     - {x: 197, y: 198}
     - {x: 199, y: 200}
@@ -4559,7 +4690,7 @@ ScriptedImporter:
     - name: PiernaDer2
       guid: a166bd2b51be29b43abafa918f841f5b
       position: {x: 340.0878, y: -0.00006837582, z: -3}
-      rotation: {x: 0, y: 0, z: -0.1261332, w: 0.99201334}
+      rotation: {x: 0, y: 0, z: -0.12613308, w: 0.9920134}
       length: 439.96027
       parentId: 1
       color:
@@ -4567,36 +4698,36 @@ ScriptedImporter:
         rgba: 4278255360
     - name: PieDer
       guid: 52e0702520ca0564e83eaf0e0d6797a6
-      position: {x: 568.41003, y: -50.581364, z: -3}
-      rotation: {x: 0, y: 0, z: 0.71713066, w: 0.6969389}
-      length: 201.71877
+      position: {x: 585.1655, y: -53.422897, z: -3}
+      rotation: {x: 0, y: -0, z: 0.7264421, w: 0.68722767}
+      length: 227.67197
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: PiernaIzq1
       guid: cdb6e79bad064d44e918448f21b7dfd6
-      position: {x: 1597.6091, y: -36.464634, z: -4}
-      rotation: {x: 0, y: -0, z: -0.7162439, w: 0.6978501}
-      length: 329.28854
+      position: {x: 1626.3462, y: -46.78621, z: -4}
+      rotation: {x: 0, y: -0, z: -0.7683068, w: 0.6400818}
+      length: 328.80737
       parentId: 0
       color:
         serializedVersion: 2
         rgba: 4294901760
     - name: PiernaIzq2
       guid: 50f9e5c8c379cf5469add7ed894986a1
-      position: {x: 329.28857, y: 0.000120622935, z: -4}
-      rotation: {x: 0, y: 0, z: 0.04429056, w: 0.9990187}
-      length: 476.80463
+      position: {x: 328.80743, y: 0.0000773698, z: -4}
+      rotation: {x: 0, y: 0, z: 0.15180871, w: 0.98840994}
+      length: 500.88855
       parentId: 4
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: PieIzq
       guid: 3b10109b2aa6f2b40bb841b77b84de00
-      position: {x: 630.29144, y: 57.610672, z: -4}
-      rotation: {x: 0, y: 0, z: -0.72449094, w: 0.6892843}
-      length: 223.3448
+      position: {x: 605.48584, y: 29.224373, z: -4}
+      rotation: {x: 0, y: -0, z: -0.75945574, w: 0.65055907}
+      length: 188.15561
       parentId: 5
       color:
         serializedVersion: 2
@@ -4622,7 +4753,7 @@ ScriptedImporter:
     - name: Cuerpo3
       guid: a50dcb91f39b59f4a813530230d13257
       position: {x: 194.00648, y: 0.000008209658, z: 1}
-      rotation: {x: 0, y: 0, z: 0.1308476, w: 0.9914025}
+      rotation: {x: 0, y: 0, z: 0.1308476, w: 0.99140257}
       length: 225.09322
       parentId: 8
       color:
@@ -4667,16 +4798,16 @@ ScriptedImporter:
     - name: Gorra2
       guid: 0a37cb724f7b37a4cbf17bc8883b3c39
       position: {x: 383.25577, y: -115.854324, z: 4}
-      rotation: {x: 0, y: -0, z: 0.99908334, w: 0.042807207}
-      length: 233.87352
+      rotation: {x: 0, y: -0, z: 0.99908334, w: 0.04280721}
+      length: 233.8736
       parentId: 11
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: Gorra4
       guid: d404caae5cfc9a4429e2eb525d422188
-      position: {x: 190.63815, y: -0.00019297554, z: 4}
-      rotation: {x: 0, y: 0, z: -0.5572127, w: -0.8303699}
+      position: {x: 190.63803, y: 0.000055759778, z: 4}
+      rotation: {x: 0, y: 0, z: -0.5572139, w: -0.830369}
       length: 86.89164
       parentId: 40
       color:
@@ -4712,7 +4843,7 @@ ScriptedImporter:
     - name: BrazoIzq2
       guid: fd140c6a0cce38247a699e362746ff1c
       position: {x: 324.5289, y: 0.000029921981, z: 4}
-      rotation: {x: 0, y: 0, z: 0.37588617, w: 0.92666584}
+      rotation: {x: 0, y: 0, z: 0.37588614, w: 0.9266659}
       length: 429.10733
       parentId: 18
       color:
@@ -4739,7 +4870,7 @@ ScriptedImporter:
     - name: BrazoDer2
       guid: c05b3241b6c7a954ea88eb41fd7d5dec
       position: {x: 336.26544, y: -0.000010182768, z: 7}
-      rotation: {x: 0, y: 0, z: -0.30530286, w: 0.9522553}
+      rotation: {x: 0, y: 0, z: -0.30530283, w: 0.95225537}
       length: 147.77841
       parentId: 21
       color:
@@ -4757,7 +4888,7 @@ ScriptedImporter:
     - name: PeloDer2
       guid: cc17c1cb3c38696449915dc74f6a0a8b
       position: {x: 418.5728, y: -270.97598, z: -7}
-      rotation: {x: 0, y: 0, z: -0.44556612, w: 0.89524907}
+      rotation: {x: 0, y: 0, z: -0.44556615, w: 0.89524907}
       length: 263.59366
       parentId: 23
       color:
@@ -4765,8 +4896,8 @@ ScriptedImporter:
         rgba: 4278255360
     - name: PeloDer3
       guid: c7fa227f1bfbd4b429f187d198666914
-      position: {x: 263.59357, y: 0.000058680183, z: -7}
-      rotation: {x: 0, y: 0, z: 0.18779315, w: 0.9822086}
+      position: {x: 263.59366, y: 0.00006445736, z: -7}
+      rotation: {x: 0, y: 0, z: 0.18779305, w: 0.98220867}
       length: 238.30501
       parentId: 24
       color:
@@ -4785,15 +4916,15 @@ ScriptedImporter:
       guid: 88b8d81f03c8623459f4e6b6559265e5
       position: {x: 563.8399, y: -212.62358, z: -7}
       rotation: {x: 0, y: 0, z: -0.08699118, w: 0.9962091}
-      length: 262.3157
+      length: 262.31534
       parentId: 23
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: PeloDerCentro2
       guid: e613694cfa06a5140af96b7da1ea38e3
-      position: {x: 262.3156, y: 0.00012780742, z: -7}
-      rotation: {x: 0, y: 0, z: 0.39027074, w: 0.9207002}
+      position: {x: 262.31525, y: 0.00003397961, z: -7}
+      rotation: {x: 0, y: 0, z: 0.39027077, w: 0.9207002}
       length: 224.76114
       parentId: 27
       color:
@@ -4811,16 +4942,16 @@ ScriptedImporter:
     - name: PeloIzqCentro1
       guid: 0a67905d0d26e92429cd84419bce987e
       position: {x: 548.29767, y: 258.21497, z: -7}
-      rotation: {x: 0, y: 0, z: 0.22516797, w: 0.97432}
-      length: 203.1017
+      rotation: {x: 0, y: 0, z: 0.22516806, w: 0.97431993}
+      length: 203.1016
       parentId: 23
       color:
         serializedVersion: 2
         rgba: 4286643968
     - name: PeloIzqCentro2
       guid: ee692f3e15ff29a4ea285e3d1c100767
-      position: {x: 203.10161, y: -0.00005937426, z: -7}
-      rotation: {x: 0, y: 0, z: -0.38515472, w: 0.92285204}
+      position: {x: 203.10161, y: 0.00006933979, z: -7}
+      rotation: {x: 0, y: 0, z: -0.3851549, w: 0.922852}
       length: 291.26233
       parentId: 30
       color:
@@ -4838,16 +4969,16 @@ ScriptedImporter:
     - name: PeloIzq3
       guid: e2ff5d617951c7844b93aaf30b15a160
       position: {x: 616.88385, y: 497.06668, z: -7}
-      rotation: {x: 0, y: 0, z: -0.0156230945, w: 0.999878}
-      length: 184.5399
+      rotation: {x: 0, y: 0, z: -0.01562214, w: 0.999878}
+      length: 184.5396
       parentId: 23
       color:
         serializedVersion: 2
         rgba: 4286578943
     - name: PeloIzq4
       guid: 3edf998b456f0ff4a88c08d5af531cc6
-      position: {x: 184.53978, y: 0.00021773644, z: -7}
-      rotation: {x: 0, y: 0, z: -0.30052873, w: 0.9537728}
+      position: {x: 184.53961, y: 0.00010157273, z: -7}
+      rotation: {x: 0, y: 0, z: -0.3005296, w: 0.9537725}
       length: 220.7179
       parentId: 33
       color:
@@ -4865,7 +4996,7 @@ ScriptedImporter:
     - name: PeloIzq2
       guid: 12c2f07f24270524b83c2852329951d6
       position: {x: 171.7574, y: -0.00007174077, z: -7}
-      rotation: {x: 0, y: 0, z: -0.4782928, w: 0.8782005}
+      rotation: {x: 0, y: 0, z: -0.47829282, w: 0.8782005}
       length: 193.71767
       parentId: 35
       color:
@@ -4900,9 +5031,9 @@ ScriptedImporter:
         rgba: 4278190335
     - name: Gorra3
       guid: a50a73368c3e07d4da35fa3ba1572e8c
-      position: {x: 233.87357, y: -0.00006711225, z: 4}
-      rotation: {x: 0, y: 0, z: 0.19474378, w: 0.98085415}
-      length: 190.63818
+      position: {x: 233.87364, y: -0.000050725605, z: 4}
+      rotation: {x: 0, y: 0, z: 0.19474249, w: 0.9808544}
+      length: 190.63805
       parentId: 14
       color:
         serializedVersion: 2
