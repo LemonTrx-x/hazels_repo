@@ -12,8 +12,7 @@ public static class SaveSystem
     private static readonly byte[] aesKey = Encoding.UTF8.GetBytes("LlaveSupetSecret");
     private static readonly byte[] aesIV  = Encoding.UTF8.GetBytes("LlaveSupetSecret");
 
-    public static string GetSavePath(int slot) =>
-        Path.Combine(Application.persistentDataPath, $"game_{slot:00}.save");
+    public static string GetSavePath(int slot) => Path.Combine(Application.persistentDataPath, $"game_{slot:00}.save");
 
     public static bool IsValidSlot(int slot) => slot >= 1 && slot <= MaxSlots;
 
@@ -37,6 +36,7 @@ public static class SaveSystem
             Debug.Log("Saved data in: " + path);
             return true;
         }
+        
         catch (Exception e)
         {
             Debug.LogError("Error saving slot " + slot + ": " + e);
@@ -62,6 +62,7 @@ public static class SaveSystem
             Debug.Log("Data loaded from slot " + slot);
             return true;
         }
+
         catch (Exception e)
         {
             Debug.LogError("Error loading slot " + slot + ": " + e);
@@ -80,6 +81,7 @@ public static class SaveSystem
             {
                 sw.Write(plainText);
             }
+            
             return ms.ToArray();
         }
     }
