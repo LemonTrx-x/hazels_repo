@@ -4,6 +4,12 @@ using System.Collections;
 using System.Security.Cryptography;
 using System.Text;
 
+/// <summary>
+/// 
+/// Taken from a tutorial on YouTube
+/// 
+/// </summary>
+
 public static class SaveSystem
 {
     //Just to have samples here
