@@ -25,6 +25,7 @@ public class BtnManager : MonoBehaviour
     public GameObject settignsScroll;
     public GameObject surrenderPanel;
     public GameObject controlsPanel;
+    public GameObject savesPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -51,6 +52,8 @@ public class BtnManager : MonoBehaviour
 
     void Start()
     {
+        Debug.Log(Application.persistentDataPath);
+        
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
 
         if (toggle != null) toggle.SetIsOnWithoutNotify(Screen.fullScreen);
@@ -351,6 +354,15 @@ public class BtnManager : MonoBehaviour
         fade.GoToScene(sceneIndex);
     }
 
+    public void SavesPanel()
+    {
+        if (savesPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        savesPanel.SetActive(!savesPanel.activeSelf);
+    }
+
     //Restart SaveData values to default
     public void RestartSaveData()
     {
@@ -365,6 +377,23 @@ public class BtnManager : MonoBehaviour
 
         saveData.customers.Clear();
         saveData.items.Clear();
+    }
+
+    public void Save(int slotNum)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        SaveSystem.SaveGame(GameManager.Instance.saveData, slotNum);
+    }
+
+    public void Load(int slotNum)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        //Si el slot está vacío (o falla la carga) no hacemos nada
+        if (!SaveSystem.LoadGame(GameManager.Instance.saveData, slotNum)) return;
+
+        fade.GoToScene(2); //Gameplay
     }
 
     public void EndTutorial()
