@@ -16,6 +16,18 @@ public class SaveData : ScriptableObject
             itemShopStock = data.shopStock;
         }
     }
+
+    [System.Serializable]
+    public class Customers
+    {
+        public GameObject customerPrefabs;
+        public bool released;
+
+        public Customers(GameObject cPrefab)
+        {
+            customerPrefabs = cPrefab;
+        }
+    }
     
     [Header("Bool")]
     public bool useThisData;
@@ -25,6 +37,10 @@ public class SaveData : ScriptableObject
     public int score = 0;
     public float rep = 1;
     public float coins = 0;
+
+    [Header("Customers")]
+    public int customersServed = 0;
+    public List<Customers> customers = new List<Customers>();
 
     [Header("Items Stock")]
     public List<SavedItems> items = new List<SavedItems>();

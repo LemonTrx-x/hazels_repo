@@ -380,6 +380,14 @@ public class BtnManager : MonoBehaviour
         if (GameManager.Instance.dayInGame < 3)
         {
             GameManager.Instance.dayInGame++;
+
+            GameManager.Instance.saveData.customersServed = 0;
+            GameManager.Instance.FillSaveData();
+            foreach (SaveData.Customers customer in saveData.customers)
+            {
+                customer.released = false;
+            }
+
             GameManager.Instance.saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
 

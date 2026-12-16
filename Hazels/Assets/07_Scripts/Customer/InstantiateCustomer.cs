@@ -61,6 +61,7 @@ public class InstantiateCustomer : MonoBehaviour
         customersLeftText.gameObject.SetActive(false);
 
         CheckDay();
+        GameManager.Instance.UseCustomersSaved();
     }
 
     void Update()
@@ -222,12 +223,20 @@ public class InstantiateCustomer : MonoBehaviour
         if (GameManager.Instance.coins <= 0) return;
         
         merchant.SpawnItem();
+
+        customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
         merchant.finished = true;
     }
 
     public void OnFinishMerchant()
     {
         HandleMerchantInv();
+
+        customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
         merchant.finished = true;
     }
 }
