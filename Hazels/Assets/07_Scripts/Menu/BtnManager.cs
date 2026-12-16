@@ -361,7 +361,9 @@ public class BtnManager : MonoBehaviour
         saveData.score = 0;
         saveData.rep = 1;
         saveData.coins = 0;
+        saveData.customersServed = 0;
 
+        saveData.customers.Clear();
         saveData.items.Clear();
     }
 
@@ -381,14 +383,14 @@ public class BtnManager : MonoBehaviour
         {
             GameManager.Instance.dayInGame++;
 
-            GameManager.Instance.saveData.customersServed = 0;
+            saveData.customersServed = 0;
             GameManager.Instance.FillSaveData();
             foreach (SaveData.Customers customer in saveData.customers)
             {
                 customer.released = false;
             }
 
-            GameManager.Instance.saveData.useThisData = true;
+            saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
 
             fade.GoToScene(2); //Gameplay
