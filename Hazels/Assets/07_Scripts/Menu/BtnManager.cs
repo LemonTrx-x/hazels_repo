@@ -383,7 +383,11 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        SaveSystem.SaveGame(GameManager.Instance.saveData, slotNum);
+        //Volcar el estado actual del juego a SaveData antes de escribir el archivo
+        GameManager.Instance.FillSaveData();
+        saveData.useThisData = true;
+
+        SaveSystem.SaveGame(saveData, slotNum);
     }
 
     public void Load(int slotNum)
@@ -391,7 +395,9 @@ public class BtnManager : MonoBehaviour
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
         //Si el slot está vacío (o falla la carga) no hacemos nada
-        if (!SaveSystem.LoadGame(GameManager.Instance.saveData, slotNum)) return;
+        if (!SaveSystem.LoadGame(saveData, slotNum)) return;
+
+        saveData.useThisData = true; //Por si el save es antiguo y se guardó en false
 
         fade.GoToScene(2); //Gameplay
     }
@@ -419,6 +425,7 @@ public class BtnManager : MonoBehaviour
                 customer.released = false;
             }
 
+            saveData.dayScore = 0;
             saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
 

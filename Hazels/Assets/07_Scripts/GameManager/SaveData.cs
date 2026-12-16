@@ -7,12 +7,12 @@ public class SaveData : ScriptableObject
     [System.Serializable]
     public class SavedItems
     {
-        public ItemData itemData;
+        public string itemId;      //Nombre del asset ItemData
         public int itemShopStock;
 
         public SavedItems(ItemData data)
         {
-            itemData = data;
+            itemId = data.name;
             itemShopStock = data.shopStock;
         }
     }
@@ -20,12 +20,12 @@ public class SaveData : ScriptableObject
     [System.Serializable]
     public class Customers
     {
-        public GameObject customerPrefabs;
+        public string customerId;  //Nombre del prefab
         public bool released;
 
         public Customers(GameObject cPrefab)
         {
-            customerPrefabs = cPrefab;
+            customerId = cPrefab.name;
         }
     }
     
@@ -35,6 +35,7 @@ public class SaveData : ScriptableObject
     [Header("Data")]
     public int day = 0;
     public int score = 0;
+    public int dayScore = 0;
     public float rep = 1;
     public float coins = 0;
 

@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
         //Give SaveData items
         foreach (ItemData item in itemDataBase.items)
         {
-            bool exists = saveData.items.Any(s => s.itemData == item);
+            bool exists = saveData.items.Any(s => s.itemId == item.name);
 
             if (!exists)
             {
@@ -111,7 +111,7 @@ public class GameManager : MonoBehaviour
         //Add customers to SaveData
         foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
         {
-            bool exists = saveData.customers.Any(c => c.customerPrefabs == customer.customerPrefab);
+            bool exists = saveData.customers.Any(c => c.customerId == customer.customerPrefab.name);
 
             if (!exists)
             {
@@ -216,13 +216,14 @@ public class GameManager : MonoBehaviour
 
             saveData.day = dayInGame;
             saveData.score = saveScore;
+            saveData.dayScore = score;
             saveData.rep = rep;
             saveData.coins = coins;
 
             //Add shopStock from each item to SaveData
             foreach (ItemData item in itemDataBase.items)
             {
-                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemId == item.name);
 
                 if (saved != null) saved.itemShopStock = item.shopStock;
 
@@ -237,7 +238,7 @@ public class GameManager : MonoBehaviour
             //Check if customers have been released
             foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
             {
-                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerPrefabs == customer.customerPrefab);
+                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerId == customer.customerPrefab.name);
 
                 if (customerSaved != null) customerSaved.released = customer.released;
             }
@@ -254,6 +255,7 @@ public class GameManager : MonoBehaviour
 
             dayInGame = saveData.day;
             saveScore = saveData.score;
+            score = saveData.dayScore;
             rep = saveData.rep;
             coins = saveData.coins;
         }
@@ -313,7 +315,7 @@ public class GameManager : MonoBehaviour
         {
             foreach (ItemData item in itemDataBase.items)
             {
-                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemId == item.name);
 
                 //Give the items the saved stock
                 if (saved != null)  item.shopStock = saved.itemShopStock;
@@ -329,7 +331,7 @@ public class GameManager : MonoBehaviour
 
             foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
             {
-                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerPrefabs == customer.customerPrefab);
+                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerId == customer.customerPrefab.name);
 
                 //If customer was released, bool to true
                 if (customerSaved != null) customer.released = customerSaved.released;

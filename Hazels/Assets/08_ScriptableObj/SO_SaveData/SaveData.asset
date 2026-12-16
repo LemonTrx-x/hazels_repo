@@ -15,6 +15,7 @@ MonoBehaviour:
   useThisData: 0
   day: 0
   score: 0
+  dayScore: 0
   rep: 1
   coins: 0
   customersServed: 0

@@ -72,25 +72,39 @@ public class InstantiateCustomer : MonoBehaviour
 
         if (customer == null && customersLeft > 0)
         {
-            for (int i = 0; i < customersPrefabs.Count; i++)
-            {
-                if (customersPrefabs[i].released) continue;
-
-                customerPrefab = customersPrefabs[i].customerPrefab;
-                customersPrefabs[i].released = true;
-                break;
-            }
-            
             if (!merchantReleased && customersLeft > 1)
             {
                 chance = Random.value;
                 GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
+
+                bool isMerchant = chance <= (specialChance / 100);
+
+                if (!isMerchant)
+                {
+                    for (int i = 0; i < customersPrefabs.Count; i++)
+                    {
+                        if (customersPrefabs[i].released) continue;
+
+                        customerPrefab = customersPrefabs[i].customerPrefab;
+                        customersPrefabs[i].released = true;
+                        break;
+                    }
+                }
 
                 OnInstantiateCustomer(prefabToUse);
             }
 
             else
             {
+                for (int i = 0; i < customersPrefabs.Count; i++)
+                {
+                    if (customersPrefabs[i].released) continue;
+
+                    customerPrefab = customersPrefabs[i].customerPrefab;
+                    customersPrefabs[i].released = true;
+                    break;
+                }
+                
                 OnInstantiateCustomer(customerPrefab);
             }
         }

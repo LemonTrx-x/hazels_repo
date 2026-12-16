@@ -21524,7 +21524,7 @@ MonoBehaviour:
   newOrderScore: 100
   newRepAmount: 10
   merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
-  specialChance: 20
+  specialChance: 100
   newInventory: {fileID: 822622014}
   newPriceText: {fileID: 1314435529}
   newAmountText: {fileID: 1227856383}
