@@ -148,6 +148,8 @@ public class Customer : MonoBehaviour
             GameManager.Instance.SubRep(repToGive);
 
             instCustomer.customersLeft--;
+            GameManager.Instance.saveData.customersServed++;
+
             AudioManager.Instance.PlaySFX(9); //Coins
             return;
         }
@@ -170,6 +172,8 @@ public class Customer : MonoBehaviour
             GameManager.Instance.AddRep(repToGive);
 
             instCustomer.customersLeft--;
+            GameManager.Instance.saveData.customersServed++;
+
             AudioManager.Instance.PlaySFX(9); //Coins
             return;
         }
@@ -184,6 +188,8 @@ public class Customer : MonoBehaviour
             GameManager.Instance.SubRep(repToGive);
 
             instCustomer.customersLeft--;
+            GameManager.Instance.saveData.customersServed++;
+
             AudioManager.Instance.PlaySFX(9); //Coins
             return;
         }
@@ -216,6 +222,8 @@ public class Customer : MonoBehaviour
             GameManager.Instance.SubRep(repToGive);
 
             instCustomer.customersLeft--;
+            GameManager.Instance.saveData.customersServed++;
+
             AudioManager.Instance.PlaySFX(9); //Coins
 
             //Dialogue

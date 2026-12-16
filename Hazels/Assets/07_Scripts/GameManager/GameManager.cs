@@ -1,8 +1,10 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using System.Collections.Generic;
+using static SaveData;
 
 public class GameManager : MonoBehaviour
 {
@@ -37,7 +39,9 @@ public class GameManager : MonoBehaviour
     public bool inMinigame;
     public bool inDialogue;
     public bool inPC;
+    public bool customerCanSpawn;
 
+    [Header("Day")]
     public int dayInGame = 0;
 
     [Header("Player Data")]
@@ -81,6 +85,8 @@ public class GameManager : MonoBehaviour
         //Initialize the DataBase
         if (itemDataBase != null) itemDataBase.InitializeDataBase();
 
+        customerCanSpawn = false;
+
         Cursor.lockState = CursorLockMode.Locked;
 
         Time.timeScale = 1;
@@ -89,6 +95,31 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UseSaveData();
+        CheckDay();
+
+        //Give SaveData items
+        foreach (ItemData item in itemDataBase.items)
+        {
+            bool exists = saveData.items.Any(s => s.itemData == item);
+
+            if (!exists)
+            {
+                saveData.items.Add(new SavedItems(item));
+            }
+        }
+
+        //Add customers to SaveData
+        foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
+        {
+            bool exists = saveData.customers.Any(c => c.customerPrefabs == customer.customerPrefab);
+
+            if (!exists)
+            {
+                saveData.customers.Add(new Customers(customer.customerPrefab));
+            }
+        }
+
+        UseItemsSavedStock();
 
         if (itemDataBase != null && useStartStock)
         {
@@ -102,22 +133,10 @@ public class GameManager : MonoBehaviour
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
-
-        CheckDay();
     }
 
     void Update()
     {
-        if (saveData != null)
-        {
-            if (dayInGame == 0) return;
-            
-            saveData.day = dayInGame;
-            saveData.score = saveScore;
-            saveData.rep = rep;
-            saveData.coins = coins;
-        }
-        
         if (scoreText != null) scoreText.text = score.ToString();
         if (coinsText != null) coinsText.text = coins.ToString();
         if (dayText != null) dayText.text = "DAY: " + dayInGame.ToString();
@@ -188,6 +207,58 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void FillSaveData()
+    {
+        //Give SaveData values to save
+        if (saveData != null)
+        {
+            if (dayInGame == 0) return;
+
+            saveData.day = dayInGame;
+            saveData.score = saveScore;
+            saveData.rep = rep;
+            saveData.coins = coins;
+
+            //Add shopStock from each item to SaveData
+            foreach (ItemData item in itemDataBase.items)
+            {
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+
+                if (saved != null) saved.itemShopStock = item.shopStock;
+
+                else
+                {
+                    SavedItems n = new SavedItems(item);
+                    n.itemShopStock = item.shopStock;
+                    saveData.items.Add(n);
+                }
+            }
+
+            //Check if customers have been released
+            foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
+            {
+                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerPrefabs == customer.customerPrefab);
+
+                if (customerSaved != null) customerSaved.released = customer.released;
+            }
+        }
+    }
+
+    public void UseSaveData()
+    {
+        if (saveData.useThisData)
+        {
+            useStartStock = false;
+            useStartCoins = false;
+            useStartRep = false;
+
+            dayInGame = saveData.day;
+            saveScore = saveData.score;
+            rep = saveData.rep;
+            coins = saveData.coins;
+        }
+    }
+
     public void CheckDay()
     {
         if (dayInGame == 1)
@@ -236,6 +307,43 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void UseItemsSavedStock()
+    {
+        if (saveData.useThisData)
+        {
+            foreach (ItemData item in itemDataBase.items)
+            {
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+
+                //Give the items the saved stock
+                if (saved != null)  item.shopStock = saved.itemShopStock;
+            }
+        }
+    }
+
+    public void UseCustomersSaved()
+    {
+        if (saveData.useThisData)
+        {
+            if (saveData.customersServed > 0) instCustomer.customersLeft -= saveData.customersServed;
+
+            foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
+            {
+                Customers customerSaved = saveData.customers.FirstOrDefault(c => c.customerPrefabs == customer.customerPrefab);
+
+                //If customer was released, bool to true
+                if (customerSaved != null) customer.released = customerSaved.released;
+            }
+
+            customerCanSpawn = true;
+        }
+
+        else
+        {
+            customerCanSpawn = true;
+        }
+    }
+
     public void AddOrderItems()
     {
         if (pc == null) return;
@@ -248,21 +356,6 @@ public class GameManager : MonoBehaviour
         {
             returnItem.itemData.shopStock += returnItem.amount;
             returnItem.amount = 0;
-        }
-    }
-
-    public void UseSaveData()
-    {
-        if (saveData.useThisData)
-        {
-            useStartStock = false;
-            useStartCoins = false;
-            useStartRep = false;
-
-            dayInGame = saveData.day;
-            saveScore = saveData.score;
-            rep = saveData.rep;
-            coins = saveData.coins;
         }
     }
 

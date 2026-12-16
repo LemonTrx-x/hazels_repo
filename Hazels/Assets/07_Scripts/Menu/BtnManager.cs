@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class BtnManager : MonoBehaviour
 {
     public FadeInOut fade;
+    public SaveData saveData;
 
     [Header("Ranking")]
     public GameObject rankingPanel;
@@ -24,7 +25,6 @@ public class BtnManager : MonoBehaviour
     public GameObject settignsScroll;
     public GameObject surrenderPanel;
     public GameObject controlsPanel;
-    public GameObject savesPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -52,8 +52,6 @@ public class BtnManager : MonoBehaviour
     void Start()
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
-
-        Debug.Log(Application.persistentDataPath);
 
         if (toggle != null) toggle.SetIsOnWithoutNotify(Screen.fullScreen);
 
@@ -106,39 +104,6 @@ public class BtnManager : MonoBehaviour
 
         controlsPanel.SetActive(!controlsPanel.activeSelf);
         optionsPanel.SetActive(!optionsPanel.activeSelf);
-    }
-
-    public void NextScene(int sceneIndex)
-    {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        fade.GoToScene(sceneIndex);
-    }
-
-    public void Save(int slotNum)
-    {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        SaveSystem.SaveGame(GameManager.Instance.saveData, slotNum);
-    }
-
-    public void Load(int slotNum)
-    {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        //Si el slot está vacío (o falla la carga) no hacemos nada
-        if (!SaveSystem.LoadGame(GameManager.Instance.saveData, slotNum)) return;
-
-        fade.GoToScene(2); //Gameplay
-    }
-
-    public void SavesPanel()
-    {
-        if (savesPanel == null) return;
-
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
-
-        savesPanel.SetActive(!savesPanel.activeSelf);
     }
 
     public void OnFullScreen(bool fullScreen)
@@ -379,6 +344,29 @@ public class BtnManager : MonoBehaviour
         rankingPanel.SetActive(true);
     }
 
+    public void NextScene(int sceneIndex)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        fade.GoToScene(sceneIndex);
+    }
+
+    //Restart SaveData values to default
+    public void RestartSaveData()
+    {
+        if (saveData == null) return;
+        
+        saveData.useThisData = false;
+        saveData.day = 0;
+        saveData.score = 0;
+        saveData.rep = 1;
+        saveData.coins = 0;
+        saveData.customersServed = 0;
+
+        saveData.customers.Clear();
+        saveData.items.Clear();
+    }
+
     public void EndTutorial()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
@@ -394,7 +382,15 @@ public class BtnManager : MonoBehaviour
         if (GameManager.Instance.dayInGame < 3)
         {
             GameManager.Instance.dayInGame++;
-            GameManager.Instance.saveData.useThisData = true;
+
+            saveData.customersServed = 0;
+            GameManager.Instance.FillSaveData();
+            foreach (SaveData.Customers customer in saveData.customers)
+            {
+                customer.released = false;
+            }
+
+            saveData.useThisData = true;
             GameManager.Instance.AddOrderItems();
 
             fade.GoToScene(2); //Gameplay
