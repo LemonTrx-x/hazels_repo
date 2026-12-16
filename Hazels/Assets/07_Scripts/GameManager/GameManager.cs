@@ -1,8 +1,10 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using System.Collections.Generic;
+using static SaveData;
 
 public class GameManager : MonoBehaviour
 {
@@ -89,6 +91,20 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UseSaveData();
+        CheckDay();
+
+        //Give SaveData items
+        foreach (ItemData item in itemDataBase.items)
+        {
+            bool exists = saveData.items.Any(s => s.itemData == item);
+
+            if (!exists)
+            {
+                saveData.items.Add(new SavedItems(item));
+            }
+        }
+
+        UseItemsSavedStock();
 
         if (itemDataBase != null && useStartStock)
         {
@@ -102,12 +118,11 @@ public class GameManager : MonoBehaviour
         if (useStartCoins) coins = startCoins;
         startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
-
-        CheckDay();
     }
 
     void Update()
     {
+        //Give SaveData values to save
         if (saveData != null)
         {
             if (dayInGame == 0) return;
@@ -116,6 +131,21 @@ public class GameManager : MonoBehaviour
             saveData.score = saveScore;
             saveData.rep = rep;
             saveData.coins = coins;
+
+            //Add shopStock from each item to SaveData
+            foreach (ItemData item in itemDataBase.items)
+            {
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+
+                if (saved != null) saved.itemShopStock = item.shopStock;
+
+                else
+                {
+                    SavedItems n = new SavedItems(item);
+                    n.itemShopStock = item.shopStock;
+                    saveData.items.Add(n);
+                }
+            }
         }
         
         if (scoreText != null) scoreText.text = score.ToString();
@@ -188,6 +218,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void UseSaveData()
+    {
+        if (saveData.useThisData)
+        {
+            useStartStock = false;
+            useStartCoins = false;
+            useStartRep = false;
+
+            dayInGame = saveData.day;
+            saveScore = saveData.score;
+            rep = saveData.rep;
+            coins = saveData.coins;
+        }
+    }
+
     public void CheckDay()
     {
         if (dayInGame == 1)
@@ -236,6 +281,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void UseItemsSavedStock()
+    {
+        if (saveData.useThisData)
+        {
+            foreach (ItemData item in itemDataBase.items)
+            {
+                SavedItems saved = saveData.items.FirstOrDefault(s => s.itemData == item);
+
+                if (saved != null)  item.shopStock = saved.itemShopStock;
+            }
+        }
+    }
+
     public void AddOrderItems()
     {
         if (pc == null) return;
@@ -248,21 +306,6 @@ public class GameManager : MonoBehaviour
         {
             returnItem.itemData.shopStock += returnItem.amount;
             returnItem.amount = 0;
-        }
-    }
-
-    public void UseSaveData()
-    {
-        if (saveData.useThisData)
-        {
-            useStartStock = false;
-            useStartCoins = false;
-            useStartRep = false;
-
-            dayInGame = saveData.day;
-            saveScore = saveData.score;
-            rep = saveData.rep;
-            coins = saveData.coins;
         }
     }
 

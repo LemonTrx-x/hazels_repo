@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class BtnManager : MonoBehaviour
 {
     public FadeInOut fade;
+    public SaveData saveData;
 
     [Header("Ranking")]
     public GameObject rankingPanel;
@@ -348,6 +349,20 @@ public class BtnManager : MonoBehaviour
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
         fade.GoToScene(sceneIndex);
+    }
+
+    //Restart SaveData values to default
+    public void RestartSaveData()
+    {
+        if (saveData == null) return;
+        
+        saveData.useThisData = false;
+        saveData.day = 0;
+        saveData.score = 0;
+        saveData.rep = 1;
+        saveData.coins = 0;
+
+        saveData.items.Clear();
     }
 
     public void EndTutorial()

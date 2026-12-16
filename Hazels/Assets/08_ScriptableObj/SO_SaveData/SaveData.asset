@@ -17,3 +17,4 @@ MonoBehaviour:
   score: 0
   rep: 1
   coins: 0
+  items: []

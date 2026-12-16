@@ -2266,6 +2266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BtnManager
   fade: {fileID: 539150209}
+  saveData: {fileID: 11400000, guid: 3f395b00ce7fbd2429d367a3a9cf5ca2, type: 2}
   rankingPanel: {fileID: 0}
   pointsText: {fileID: 0}
   repText: {fileID: 0}
