@@ -39,7 +39,9 @@ public class GameManager : MonoBehaviour
     public bool inMinigame;
     public bool inDialogue;
     public bool inPC;
+    public bool customerCanSpawn;
 
+    [Header("Day")]
     public int dayInGame = 0;
 
     [Header("Player Data")]
@@ -83,6 +85,8 @@ public class GameManager : MonoBehaviour
         //Initialize the DataBase
         if (itemDataBase != null) itemDataBase.InitializeDataBase();
 
+        customerCanSpawn = false;
+
         Cursor.lockState = CursorLockMode.Locked;
 
         Time.timeScale = 1;
@@ -105,6 +109,7 @@ public class GameManager : MonoBehaviour
         }
 
         UseItemsSavedStock();
+        UseCustomersSaved();
 
         if (itemDataBase != null && useStartStock)
         {
@@ -291,6 +296,21 @@ public class GameManager : MonoBehaviour
 
                 if (saved != null)  item.shopStock = saved.itemShopStock;
             }
+        }
+    }
+
+    public void UseCustomersSaved()
+    {
+        if (saveData.useThisData)
+        {
+            //Code
+
+            customerCanSpawn = true;
+        }
+
+        else
+        {
+            customerCanSpawn = true;
         }
     }
 

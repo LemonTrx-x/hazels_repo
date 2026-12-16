@@ -65,6 +65,8 @@ public class InstantiateCustomer : MonoBehaviour
 
     void Update()
     {
+        if (!GameManager.Instance.customerCanSpawn) return;
+
         customersLeftText.text = "Customers left: " + customersLeft.ToString();
 
         if (customer == null && customersLeft > 0)
