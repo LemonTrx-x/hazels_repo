@@ -8,8 +8,8 @@ public class Slot : MonoBehaviour, IPointerClickHandler
     //Slot whose item is currently "held" (picked up). Only one at a time.
     public static Slot heldSlot { get; private set; }
 
-    [HideInInspector] public ItemData itemData;
-    [HideInInspector] public int stock;
+    public ItemData itemData;
+    public int stock;
 
     public Image nullIcon;
     public Image icon;

@@ -597,7 +597,7 @@ MonoBehaviour:
   inDialogue: 0
   inPC: 0
   customerCanSpawn: 0
-  dayInGame: 0
+  dayInGame: 1
   score: 0
   startScore: 0
   saveScore: 0
@@ -18000,7 +18000,7 @@ Transform:
   m_GameObject: {fileID: 835516976}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5129999, z: 0.59500015}
+  m_LocalPosition: {x: 0, y: -0.218, z: 0.59500015}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

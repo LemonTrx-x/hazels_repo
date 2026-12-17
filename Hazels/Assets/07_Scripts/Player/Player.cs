@@ -1,8 +1,9 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 using UnityEngine.UI;
-using TMPro;
 
 public class Player : MonoBehaviour
 {
@@ -205,12 +206,19 @@ public class Player : MonoBehaviour
                 
                 if (playerSlots[i].itemData == null) continue;
 
-                GameObject newHandObj = Instantiate(playerSlots[i].itemData.prefab, dropObjSpawn.transform.position, dropObjSpawn.transform.rotation);
+                ItemData item = playerSlots[i].itemData;
+                Slot itemSlot = playerSlots[i].GetComponent<Slot>();
 
-                newHandObj.GetComponent<TakeItem>().stock = playerSlots[i].GetComponent<Slot>().stock;
+                GameObject newHandObj = Instantiate(item.prefab, dropObjSpawn.transform.position, dropObjSpawn.transform.rotation);
+
+                newHandObj.GetComponent<TakeItem>().stock = 1;
+                itemSlot.stock--;
+                itemSlot.stockText.text = itemSlot.stock.ToString();
+
                 newHandObj.GetComponent<Rigidbody>().AddForce(dropObjSpawn.transform.forward * dropForce);
 
-                playerSlots[i].ClearItem();
+                if (itemSlot.stock <= 0) playerSlots[i].ClearItem();
+
                 break;
             }
         }
