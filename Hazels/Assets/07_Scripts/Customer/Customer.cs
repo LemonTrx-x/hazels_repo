@@ -30,6 +30,7 @@ public class Customer : MonoBehaviour
     public bool finished;
     public bool goodFinish;
     public bool badFinish;
+    public bool superBadFinish;
     private bool soundPlayed;
 
     [Header("Customer Timer")]
@@ -140,17 +141,7 @@ public class Customer : MonoBehaviour
 
         if (potionsToCheck.Count != customerOrder.Count)
         {
-            //Bad Finish
-            finished = true;
-            badFinish = true;
-            GameManager.Instance.score += orderScore / 4;
-            GameManager.Instance.coins += orderCoins / 4;
-            GameManager.Instance.SubRep(repToGive);
-
-            instCustomer.customersLeft--;
-            GameManager.Instance.saveData.customersServed++;
-
-            AudioManager.Instance.PlaySFX(9); //Coins
+            BadFinish();
             return;
         }
 
@@ -164,35 +155,66 @@ public class Customer : MonoBehaviour
 
         if (potionsToCheck.Count == 0)
         {
-            //Good Finish
-            finished = true;
-            goodFinish = true;
-            GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
-            GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
-            GameManager.Instance.AddRep(repToGive);
-
-            instCustomer.customersLeft--;
-            GameManager.Instance.saveData.customersServed++;
-
-            AudioManager.Instance.PlaySFX(9); //Coins
-            return;
+            GoodFinish();
         }
 
         else
         {
-            //Bad Finish
-            finished = true;
-            badFinish = true;
-            GameManager.Instance.score += orderScore / 4; //250
-            GameManager.Instance.coins += orderCoins / 4;
-            GameManager.Instance.SubRep(repToGive);
-
-            instCustomer.customersLeft--;
-            GameManager.Instance.saveData.customersServed++;
-
-            AudioManager.Instance.PlaySFX(9); //Coins
-            return;
+            BadFinish();
         }
+    }
+
+    public void GoodFinish()
+    {
+        finished = true;
+        goodFinish = true;
+        GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
+        GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
+        GameManager.Instance.AddRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9); //Coins
+    }
+
+    public void BadFinish()
+    {
+        //Bad Finish
+        finished = true;
+        badFinish = true;
+        GameManager.Instance.score += orderScore / 4; //250
+        GameManager.Instance.coins += orderCoins / 4;
+        GameManager.Instance.SubRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9); //Coins
+    }
+
+    public void SuperBadFinish()
+    {
+        //Super Bad Finish
+        finished = true;
+        superBadFinish = true;
+        GameManager.Instance.score += 0;
+        GameManager.Instance.coins += 0;
+        GameManager.Instance.SubRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9); //Coins
+
+        //Dialogue
+        dialogueParent = GameObject.Find("DialogueParent");
+        dialogueScript = dialogueParent.GetComponent<DialogueScript>();
+
+        dialogueScript.lines = timerOffLines;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
+        dialogueScript.moveCamera = true;
     }
 
     public void OrderTimer()
@@ -214,26 +236,7 @@ public class Customer : MonoBehaviour
         {
             timerImage.SetActive(false);
 
-            //Bad Finish
-            finished = true;
-            badFinish = true;
-            GameManager.Instance.score += 0;
-            GameManager.Instance.coins += 0;
-            GameManager.Instance.SubRep(repToGive);
-
-            instCustomer.customersLeft--;
-            GameManager.Instance.saveData.customersServed++;
-
-            AudioManager.Instance.PlaySFX(9); //Coins
-
-            //Dialogue
-            dialogueParent = GameObject.Find("DialogueParent");
-            dialogueScript = dialogueParent.GetComponent<DialogueScript>();
-
-            dialogueScript.lines = timerOffLines;
-            dialogueScript.dialoguePanel.SetActive(true);
-            dialogueScript.StartDialogue();
-            dialogueScript.moveCamera = true;
+            SuperBadFinish();
         }
     }
 

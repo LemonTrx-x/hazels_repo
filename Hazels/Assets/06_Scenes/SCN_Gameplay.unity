@@ -597,7 +597,7 @@ MonoBehaviour:
   inDialogue: 0
   inPC: 0
   customerCanSpawn: 0
-  dayInGame: 1
+  dayInGame: 0
   score: 0
   startScore: 0
   saveScore: 0
