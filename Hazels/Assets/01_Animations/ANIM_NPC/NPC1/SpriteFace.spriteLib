@@ -17,18 +17,18 @@ MonoBehaviour:
     m_Hash: 152830095
     m_CategoryList: []
     m_OverrideEntries:
-    - m_Name: Surprised
-      m_Hash: 946724262
-      m_Sprite: {fileID: 1404908834, guid: 93682979f090b0741b2e816ba70032fe, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 1404908834, guid: 93682979f090b0741b2e816ba70032fe, type: 3}
     - m_Name: StarPlaceholder
       m_Hash: 941427835
       m_Sprite: {fileID: 224050520, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 224050520, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
+    - m_Name: Surprised
+      m_Hash: 946724262
+      m_Sprite: {fileID: -1965683031, guid: c252c984958512348ae5ce7ac4e90898, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1965683031, guid: c252c984958512348ae5ce7ac4e90898, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 2
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639330396025829062
+  m_ModificationHash: 639331316990598386
   m_Version: 1

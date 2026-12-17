@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fcf9ad1ce6bfed748a48c85541788543
+guid: c252c984958512348ae5ce7ac4e90898
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -95,12 +95,34 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: SPR_FacesNPC1_0
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 2093
+        width: 285
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f3282c526e7384387d8d6e9c3b77d5
+      internalID: -1965683031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 76ecec3d237aa194fa790b189978d102
     internalID: 0
     vertices: []
     indices: 
@@ -109,7 +131,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SPR_FacesNPC1_0: -1965683031
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
