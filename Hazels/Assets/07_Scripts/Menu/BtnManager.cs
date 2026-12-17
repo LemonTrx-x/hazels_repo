@@ -381,6 +381,7 @@ public class BtnManager : MonoBehaviour
 
         if (GameManager.Instance.dayInGame < 3)
         {
+            GameManager.Instance.AddOrderItems();
             GameManager.Instance.dayInGame++;
 
             saveData.customersServed = 0;
@@ -391,7 +392,6 @@ public class BtnManager : MonoBehaviour
             }
 
             saveData.useThisData = true;
-            GameManager.Instance.AddOrderItems();
 
             fade.GoToScene(2); //Gameplay
         }

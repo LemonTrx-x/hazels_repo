@@ -23507,7 +23507,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.5882353}
+  m_Color: {r: 0.254717, g: 0.254717, b: 0.254717, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -31210,7 +31210,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ==BUY==
+  m_text: -=-=-=- BUY -=-=-=-
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bda904b1ae9a43c4aa67ef7c3b118f52, type: 2}
   m_sharedMaterial: {fileID: 6326742650593018465, guid: bda904b1ae9a43c4aa67ef7c3b118f52, type: 2}
