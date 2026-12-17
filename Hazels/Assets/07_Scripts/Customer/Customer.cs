@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using UnityEngine.UI;
 using UnityEngine;
+using UnityEngine.UI;
+using static SaveData;
 
 public class Customer : MonoBehaviour
 {
@@ -46,6 +47,7 @@ public class Customer : MonoBehaviour
     public string[] badLines;
     public string[] timerOffLines;
     public string[] objThrowLines;
+    public string[] givenNoPotions;
     GameObject dialogueParent;
     DialogueScript dialogueScript;
 
@@ -130,6 +132,8 @@ public class Customer : MonoBehaviour
     public void CheckOrder()
     {
         potionsToCheck.Clear();
+
+        int hasPotions = 0;
         
         for (int i = 0; i < bagSlots.Count; i++)
         {
@@ -137,7 +141,14 @@ public class Customer : MonoBehaviour
             {
                 potionsToCheck.Add(bagSlots[i].itemData);
                 bagSlots[i].ClearItem();
+                hasPotions++;
             }
+        }
+
+        if (hasPotions <= 0)
+        {
+            SuperBadFinish(givenNoPotions);
+            return;
         }
 
         if (potionsToCheck.Count != customerOrder.Count)

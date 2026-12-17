@@ -84,6 +84,8 @@ MonoBehaviour:
   - Arg! You are taking TOO long!
   objThrowLines:
   - '*GASP* How do you dare!?'
+  givenNoPotions:
+  - Nothing? Really?
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800
