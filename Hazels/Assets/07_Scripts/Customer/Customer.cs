@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using static SaveData;
 
 public class Customer : MonoBehaviour
 {
@@ -125,7 +124,6 @@ public class Customer : MonoBehaviour
 
         CalculateOrderCoins();
 
-        Debug.Log("My order is: " + potionsNames);
         startTimer = true;
         timerFill.fillAmount = time;
         if (timerImage != null) timerImage.SetActive(true);
@@ -153,32 +151,28 @@ public class Customer : MonoBehaviour
             return;
         }
 
-        if (potionsToCheck.Count != customerOrder.Count)
-        {
-            BadFinish();
-            return;
-        }
-
-        int potionsInBag = 0;
+        float correctPotions = 0;
 
         foreach (ItemData item in customerOrder)
         {
             if (potionsToCheck.Contains(item))
             {
                 potionsToCheck.Remove(item);
-                potionsInBag++;
+                correctPotions++;
             }
         }
 
-        if (potionsToCheck.Count == 0)
+        Debug.Log("Correct potions: " + correctPotions + " / " + customerOrder.Count);
+
+        if (correctPotions == customerOrder.Count)
         {
             GoodFinish();
+            return;
         }
 
-        if (potionsInBag > 0)
+        if (correctPotions > 0)
         {
-            MidFinish(potionsInBag, totalPotions);
-            return;
+            MidFinish(correctPotions);
         }
 
         else
@@ -202,16 +196,16 @@ public class Customer : MonoBehaviour
         AudioManager.Instance.PlaySFX(9); //Coins
     }
 
-    public void MidFinish(int givenPotions, int allPotions)
+    public void MidFinish(float givenPotions)
     {
         finished= true;
         midFinish = true;
 
-        float rewardsToGuive = givenPotions / allPotions; //If givenPotions = allPotions, rewardsToGive = 1
+        float rewards = givenPotions / customerOrder.Count;
 
-        GameManager.Instance.score += isBoss ? (int)((orderScore + (orderScore / 2)) * rewardsToGuive) : (int)(orderScore * rewardsToGuive); //1500 : 1000
-        GameManager.Instance.coins += isBoss ? (orderCoins + (orderCoins / 2)) * rewardsToGuive : orderCoins * rewardsToGuive;
-        GameManager.Instance.AddRep(repToGive * rewardsToGuive);
+        GameManager.Instance.score += isBoss ? (orderScore + (orderScore / 2)) * rewards : orderScore * rewards; //1500 : 1000 in normal conditions
+        GameManager.Instance.coins += isBoss ? (orderCoins + (orderCoins / 2)) * rewards : orderCoins * rewards;
+        GameManager.Instance.AddRep(repToGive * rewards);
 
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
@@ -303,6 +297,7 @@ public class Customer : MonoBehaviour
                 orderCoins += customerOrder[i].recipe.requiredMats[j].material.price * customerOrder[i].recipe.requiredMats[j].materialAmount;
             }
 
+            //Per potion
             orderCoins += orderExtra;
         }
     }

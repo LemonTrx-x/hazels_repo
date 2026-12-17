@@ -16,16 +16,16 @@ public class PC : MonoBehaviour
     {
         if (orderTemplate != null) orderTemplate.SetActive(false);
 
-        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString();
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
 
-        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString();
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     void Update()
     {
-        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString();
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
 
-        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString();
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public void OrderEntry(Button clickedBtn)

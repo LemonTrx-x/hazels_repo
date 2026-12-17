@@ -335,8 +335,8 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        pointsText.text = "Points: " + GameManager.Instance.score.ToString();
-        repText.text = "Rep: " + GameManager.Instance.rep.ToString();
+        pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
         rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
 
         GameManager.Instance.saveScore += GameManager.Instance.score;

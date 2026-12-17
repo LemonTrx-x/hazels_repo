@@ -34,7 +34,7 @@ public class SaveData : ScriptableObject
 
     [Header("Data")]
     public int day = 0;
-    public int score = 0;
+    public float score = 0;
     public float rep = 1;
     public float coins = 0;
 

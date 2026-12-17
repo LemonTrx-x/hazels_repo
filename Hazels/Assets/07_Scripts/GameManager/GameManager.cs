@@ -45,9 +45,9 @@ public class GameManager : MonoBehaviour
     public int dayInGame = 0;
 
     [Header("Player Data")]
-    public int score;
-    public int startScore = 0;
-    public int saveScore = 0; //For the different finals
+    public float score;
+    public float startScore = 0;
+    public float saveScore = 0; //For the different finals
     public TextMeshProUGUI scoreText;
 
     public float rep;
@@ -137,8 +137,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (scoreText != null) scoreText.text = score.ToString();
-        if (coinsText != null) coinsText.text = coins.ToString();
+        if (scoreText != null) scoreText.text = score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        if (coinsText != null) coinsText.text = coins.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
         if (dayText != null) dayText.text = "DAY: " + dayInGame.ToString();
         if (repFill != null) repFill.fillAmount = rep / maxRep;
 

@@ -66,6 +66,7 @@ MonoBehaviour:
   goToMid: 0
   finished: 0
   goodFinish: 0
+  midFinish: 0
   badFinish: 0
   superBadFinish: 0
   timerImage: {fileID: 0}
@@ -86,6 +87,8 @@ MonoBehaviour:
   - '*GASP* How do you dare!?'
   givenNoPotions:
   - Nothing? Really?
+  givenPartOfOrder:
+  - Thank you, I guess...
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800
