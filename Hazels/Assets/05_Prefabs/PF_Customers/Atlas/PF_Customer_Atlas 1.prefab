@@ -67,6 +67,7 @@ MonoBehaviour:
   finished: 0
   goodFinish: 0
   badFinish: 0
+  superBadFinish: 0
   timerImage: {fileID: 0}
   timerFill: {fileID: 0}
   time: 0
@@ -81,6 +82,8 @@ MonoBehaviour:
   - That wasn't my order...
   timerOffLines:
   - Arg! You are taking TOO long!
+  objThrowLines:
+  - '*GASP* How do you dare!?'
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800

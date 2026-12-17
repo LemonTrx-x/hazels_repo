@@ -45,6 +45,7 @@ public class Customer : MonoBehaviour
     public string[] goodLines;
     public string[] badLines;
     public string[] timerOffLines;
+    public string[] objThrowLines;
     GameObject dialogueParent;
     DialogueScript dialogueScript;
 
@@ -193,7 +194,7 @@ public class Customer : MonoBehaviour
         AudioManager.Instance.PlaySFX(9); //Coins
     }
 
-    public void SuperBadFinish()
+    public void SuperBadFinish(string[] lines)
     {
         //Super Bad Finish
         finished = true;
@@ -211,7 +212,7 @@ public class Customer : MonoBehaviour
         dialogueParent = GameObject.Find("DialogueParent");
         dialogueScript = dialogueParent.GetComponent<DialogueScript>();
 
-        dialogueScript.lines = timerOffLines;
+        dialogueScript.lines = lines;
         dialogueScript.dialoguePanel.SetActive(true);
         dialogueScript.StartDialogue();
         dialogueScript.moveCamera = true;
@@ -236,7 +237,7 @@ public class Customer : MonoBehaviour
         {
             timerImage.SetActive(false);
 
-            SuperBadFinish();
+            SuperBadFinish(timerOffLines);
         }
     }
 
@@ -293,6 +294,11 @@ public class Customer : MonoBehaviour
         {
             finished = false;
             Destroy(gameObject);
+        }
+
+        if (other.gameObject.CompareTag("Obj"))
+        {
+            SuperBadFinish(objThrowLines);
         }
     }
 }

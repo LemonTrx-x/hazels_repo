@@ -18,31 +18,5 @@ MonoBehaviour:
   rep: 1
   coins: 0
   customersServed: 0
-  customers:
-  - customerPrefabs: {fileID: 322544326782291691, guid: 480e873108931f441873e78cb88282a0, type: 3}
-    released: 0
-  - customerPrefabs: {fileID: 7541525457781426612, guid: 1140c29b8f99a074dbbf5c6a0d0c02a1, type: 3}
-    released: 0
-  - customerPrefabs: {fileID: 1597416547028590447, guid: d282cb468f6632246b0df31c33582e50, type: 3}
-    released: 0
-  items:
-  - itemData: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: ae0205d833da2274c98cc99f8a2578ce, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 01fc16113075be54082ae57fbb0fb5b3, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 8a72c8cfd4c979a41ae4207454ce754c, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: d14bfbadf522bd74096d03a39d7ce12f, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 58f7a4f347103ab46b85414aded77974, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 1aee9e1b1af21424eb7269e221781e79, type: 2}
-    itemShopStock: 5
-  - itemData: {fileID: 11400000, guid: 8098225a643f60b42ac92fc19fdae800, type: 2}
-    itemShopStock: 5
+  customers: []
+  items: []

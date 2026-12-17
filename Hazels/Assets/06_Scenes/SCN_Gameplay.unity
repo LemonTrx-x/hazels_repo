@@ -32960,7 +32960,7 @@ MonoBehaviour:
   gamepadSensitivity: 200
   mouseSensitivity: 300
   hotBar: {fileID: 1915247549}
-  dropForce: 250
+  dropForce: 500
   dropObjSpawn: {fileID: 835516976}
 --- !u!114 &1486918756
 MonoBehaviour:
