@@ -49,6 +49,7 @@ public class Customer : MonoBehaviour
     public string[] timerOffLines;
     public string[] objThrowLines;
     public string[] givenNoPotions;
+    public string[] givenPartOfOrder;
     GameObject dialogueParent;
     DialogueScript dialogueScript;
 
@@ -134,7 +135,7 @@ public class Customer : MonoBehaviour
     {
         potionsToCheck.Clear();
 
-        int hasPotions = 0;
+        int totalPotions = 0;
         
         for (int i = 0; i < bagSlots.Count; i++)
         {
@@ -142,11 +143,11 @@ public class Customer : MonoBehaviour
             {
                 potionsToCheck.Add(bagSlots[i].itemData);
                 bagSlots[i].ClearItem();
-                hasPotions++;
+                totalPotions++;
             }
         }
 
-        if (hasPotions <= 0)
+        if (totalPotions <= 0)
         {
             SuperBadFinish(givenNoPotions);
             return;
@@ -174,6 +175,12 @@ public class Customer : MonoBehaviour
             GoodFinish();
         }
 
+        if (potionsInBag > 0)
+        {
+            MidFinish(potionsInBag, totalPotions);
+            return;
+        }
+
         else
         {
             BadFinish();
@@ -195,19 +202,30 @@ public class Customer : MonoBehaviour
         AudioManager.Instance.PlaySFX(9); //Coins
     }
 
-    public void MidFinish(int n)
+    public void MidFinish(int givenPotions, int allPotions)
     {
         finished= true;
         midFinish = true;
 
-        GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
-        GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
-        GameManager.Instance.AddRep(repToGive);
+        float rewardsToGuive = givenPotions / allPotions; //If givenPotions = allPotions, rewardsToGive = 1
+
+        GameManager.Instance.score += isBoss ? (int)((orderScore + (orderScore / 2)) * rewardsToGuive) : (int)(orderScore * rewardsToGuive); //1500 : 1000
+        GameManager.Instance.coins += isBoss ? (orderCoins + (orderCoins / 2)) * rewardsToGuive : orderCoins * rewardsToGuive;
+        GameManager.Instance.AddRep(repToGive * rewardsToGuive);
 
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
         AudioManager.Instance.PlaySFX(9); //Coins
+
+        //Dialogue
+        dialogueParent = GameObject.Find("DialogueParent");
+        dialogueScript = dialogueParent.GetComponent<DialogueScript>();
+
+        dialogueScript.lines = givenPartOfOrder;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
+        dialogueScript.moveCamera = true;
     }
 
     public void BadFinish()
