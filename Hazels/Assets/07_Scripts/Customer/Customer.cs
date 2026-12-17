@@ -30,6 +30,7 @@ public class Customer : MonoBehaviour
     public bool goToMid;
     public bool finished;
     public bool goodFinish;
+    public bool midFinish;
     public bool badFinish;
     public bool superBadFinish;
     private bool soundPlayed;
@@ -157,11 +158,14 @@ public class Customer : MonoBehaviour
             return;
         }
 
+        int potionsInBag = 0;
+
         foreach (ItemData item in customerOrder)
         {
             if (potionsToCheck.Contains(item))
             {
                 potionsToCheck.Remove(item);
+                potionsInBag++;
             }
         }
 
@@ -180,6 +184,22 @@ public class Customer : MonoBehaviour
     {
         finished = true;
         goodFinish = true;
+
+        GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
+        GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
+        GameManager.Instance.AddRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9); //Coins
+    }
+
+    public void MidFinish(int n)
+    {
+        finished= true;
+        midFinish = true;
+
         GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
         GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
         GameManager.Instance.AddRep(repToGive);
@@ -192,9 +212,9 @@ public class Customer : MonoBehaviour
 
     public void BadFinish()
     {
-        //Bad Finish
         finished = true;
         badFinish = true;
+
         GameManager.Instance.score += orderScore / 4; //250
         GameManager.Instance.coins += orderCoins / 4;
         GameManager.Instance.SubRep(repToGive);
@@ -207,9 +227,9 @@ public class Customer : MonoBehaviour
 
     public void SuperBadFinish(string[] lines)
     {
-        //Super Bad Finish
         finished = true;
         superBadFinish = true;
+
         GameManager.Instance.score += 0;
         GameManager.Instance.coins += 0;
         GameManager.Instance.SubRep(repToGive);
