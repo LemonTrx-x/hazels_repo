@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7329948251170076778}
   - component: {fileID: 2852743840209570943}
   - component: {fileID: 5183968440635086904}
+  - component: {fileID: 3981691292199045229}
   m_Layer: 0
   m_Name: PF_SpeedP
   m_TagString: Obj
@@ -106,6 +107,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!136 &3981691292199045229
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5363969168563268372}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.071467996
+  m_Height: 0.25891578
+  m_Direction: 1
+  m_Center: {x: -0.00089108944, y: 0.121031344, z: 0}
 --- !u!1001 &756072956002292225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -252,38 +276,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e823beb5d5b10d84cb79db99a3dd6f17, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1818780553787632698}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e823beb5d5b10d84cb79db99a3dd6f17, type: 3}
---- !u!1 &3902591204015538885 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e823beb5d5b10d84cb79db99a3dd6f17, type: 3}
-  m_PrefabInstance: {fileID: 4245104255085854612}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1818780553787632698
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3902591204015538885}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -559187907549962669, guid: e823beb5d5b10d84cb79db99a3dd6f17, type: 3}
 --- !u!4 &4423408573910440063 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e823beb5d5b10d84cb79db99a3dd6f17, type: 3}

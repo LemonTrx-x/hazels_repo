@@ -79,7 +79,8 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
-  timerOffLines: []
+  timerOffLines:
+  - Arg! You are taking TOO long!
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800

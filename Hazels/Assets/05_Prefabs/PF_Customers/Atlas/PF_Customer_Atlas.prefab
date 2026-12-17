@@ -56,6 +56,7 @@ MonoBehaviour:
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
+  orderExtra: 5
   orderScore: 100
   repAmount: 10
   isBoss: 0
@@ -78,6 +79,8 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
+  timerOffLines:
+  - Arg! You are taking TOO long!
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &2497409751239044553
