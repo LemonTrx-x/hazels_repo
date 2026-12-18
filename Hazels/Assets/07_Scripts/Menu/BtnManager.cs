@@ -140,10 +140,7 @@ public class BtnManager : MonoBehaviour
 
         resolutions = new List<Resolution>(best.Values);
 
-        if (resDropdown != null)
-        {
-            resDropdown.ClearOptions();
-        }
+        if (resDropdown != null) resDropdown.ClearOptions();
 
         List<string> options = new List<string>();
         int currentRes = 0;
@@ -223,7 +220,7 @@ public class BtnManager : MonoBehaviour
 
     public void OnBookInfoKey()
     {
-        bookInfo.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
     }
 
     public void BookInfo(Button clickedBtn)
@@ -253,6 +250,8 @@ public class BtnManager : MonoBehaviour
         EntryTemplate btnInfo = cldBtn.GetComponent<EntryTemplate>();
         BookInfo bookInfoScript = bookInfo.GetComponent<BookInfo>();
 
+        if (btnInfo == null || bookInfoScript == null) return;
+
         bookInfoScript.objName.text = btnInfo.itemData.itemName;
         bookInfoScript.objSprite.sprite = btnInfo.itemData.icon;
         bookInfoScript.objInfo.text = btnInfo.itemData.info;
@@ -262,6 +261,8 @@ public class BtnManager : MonoBehaviour
         {
             if (potionsScroll.activeSelf)
             {
+                if (materialsTitle == null || materialsTemplate == null) return;
+                
                 materialsTitle.text = "Materials: ";
                 materialsTemplate.text = "";
 
@@ -370,8 +371,8 @@ public class BtnManager : MonoBehaviour
                 GameManager.Instance.isGamePaused)
                 return;
             
-            toDoList.SetActive(!toDoList.activeSelf);
-            customersLeft.SetActive(!customersLeft.activeSelf);
+            if (toDoList != null) toDoList.SetActive(!toDoList.activeSelf);
+            if (customersLeft != null) customersLeft.SetActive(!customersLeft.activeSelf);
         }
     }
 
@@ -392,9 +393,11 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-        repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-        rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
+        if (rankingPanel == null) return;
+
+        if (pointsText != null) pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        if (repText != null) repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        if (rankText != null) rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
 
         GameManager.Instance.saveScore += GameManager.Instance.score;
 
@@ -404,6 +407,8 @@ public class BtnManager : MonoBehaviour
     public void NextScene(int sceneIndex)
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (fade == null) return;
 
         fade.GoToScene(sceneIndex);
     }
@@ -428,6 +433,8 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
+        if (fade == null) return;
+
         fade.GoToScene(0); //MainMenu
     }
 
@@ -435,6 +442,8 @@ public class BtnManager : MonoBehaviour
     public void EndDay()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (fade == null) return;
 
         if (GameManager.Instance.dayInGame < 3)
         {
@@ -459,6 +468,8 @@ public class BtnManager : MonoBehaviour
     public void Exit()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (fade == null) return;
 
         fade.CloseGame();
     }
