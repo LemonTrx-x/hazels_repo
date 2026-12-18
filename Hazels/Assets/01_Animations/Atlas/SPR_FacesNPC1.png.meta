@@ -105,7 +105,7 @@ TextureImporter:
         width: 285
         height: 255
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -114,6 +114,28 @@ TextureImporter:
       bones: []
       spriteID: 23f3282c526e7384387d8d6e9c3b77d5
       internalID: -1965683031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_FacesNPC1_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1840
+        width: 244
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5930e4929760f8a419f4b3a688c9cfdd
+      internalID: 1722597901
       vertices: []
       indices: 
       edges: []
@@ -133,6 +155,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       SPR_FacesNPC1_0: -1965683031
+      SPR_FacesNPC1_1: 1722597901
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
