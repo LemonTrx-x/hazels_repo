@@ -2298,9 +2298,12 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
-  timerOffLines: []
-  objThrowLines: []
-  givenNoPotions: []
+  timerOffLines:
+  - Arg! You are taking TOO long!
+  objThrowLines:
+  - '*GASP* How do you dare!?'
+  givenNoPotions:
+  - Nothing? Really?
   givenPartOfOrder: []
   bagSlots: []
   potionsToCheck: []
