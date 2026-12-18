@@ -6,6 +6,7 @@ public class Minigames : MonoBehaviour
 {
     public static Minigames Instance { get; private set; }
 
+    public Minigame1 min1;
     public Minigame2 min2;
     public Minigame4 min4;
     public DialogueScript dialogueScript;
@@ -123,7 +124,9 @@ public class Minigames : MonoBehaviour
         moveCameraPlayerScript.isMovingToNew = true;
         moveCameraPlayerScript.isMovingToOld = false;
 
-        //For Minigame2 & Minigame4
+        //For Minigames Scripts
+        min1.outline.SetActive(true);
+
         min2.goToNew = true;
         min2.goToOld = false;
 
@@ -151,7 +154,9 @@ public class Minigames : MonoBehaviour
         moveCameraPlayerScript.isMovingToNew = false;
         moveCameraPlayerScript.isMovingToOld = true;
 
-        //For Minigame2 & Minigame4
+        //For Minigames Scripts
+        min1.outline.SetActive(false);
+
         min2.goToNew = false;
         min2.goToOld = true;
 
