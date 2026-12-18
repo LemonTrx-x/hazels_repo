@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class Minigame4 : MonoBehaviour
 {
     public InteractMinigame interactMinigame;
+    public AudioSource source;
 
     [Header("Minigame")]
     [Tooltip("< 50% progress")]
@@ -138,7 +139,7 @@ public class Minigame4 : MonoBehaviour
             if (Vector3.Distance(hand.transform.position, handNewPos.position) < 0.001f)
             {
                 hand.transform.position = handNewPos.position;
-                AudioManager.Instance.PlaySFX(17); //MortarHand
+                AudioManager.Instance.PlaySFX(17, source); //MortarHand
                 returnHand = false;
                 handMoving = false;
             }

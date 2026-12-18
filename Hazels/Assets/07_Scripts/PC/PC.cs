@@ -5,6 +5,8 @@ using TMPro;
 
 public class PC : MonoBehaviour
 {
+    public AudioSource source;
+    
     [Header("Template")]
     public Transform orderParent;
     public GameObject orderTemplate;
@@ -30,7 +32,7 @@ public class PC : MonoBehaviour
 
     public void OrderEntry(Button clickedBtn)
     {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
+        AudioManager.Instance.PlaySFX(1, source); //BtnClicked
 
         PCNewItem newItemScript = clickedBtn.GetComponent<PCNewItem>();
 

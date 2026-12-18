@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 8991512188851542633}
   sfxSource: {fileID: 1214045530188998641}
+  defaultSFXSource: {fileID: 1214045530188998641}
   musicList:
   - {fileID: 8300000, guid: beb29034808aa0440b4cc6e438d63f81, type: 3}
   - {fileID: 8300000, guid: 366535132f42ff6468e26327738e42a9, type: 3}

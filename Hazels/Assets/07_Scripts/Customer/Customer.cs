@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class Customer : MonoBehaviour
 {
+    public AudioSource source;
+    
     [Header("Customer")]
     [HideInInspector] public List<ItemData> customerOrder = new List<ItemData>();
     public InstantiateCustomer instCustomer;
@@ -193,7 +195,7 @@ public class Customer : MonoBehaviour
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        AudioManager.Instance.PlaySFX(9); //Coins
+        AudioManager.Instance.PlaySFX(9, source); //Coins
     }
 
     public void MidFinish(float givenPotions)
@@ -210,7 +212,7 @@ public class Customer : MonoBehaviour
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        AudioManager.Instance.PlaySFX(9); //Coins
+        AudioManager.Instance.PlaySFX(9, source); //Coins
 
         //Dialogue
         dialogueParent = GameObject.Find("DialogueParent");
@@ -234,7 +236,7 @@ public class Customer : MonoBehaviour
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        AudioManager.Instance.PlaySFX(9); //Coins
+        AudioManager.Instance.PlaySFX(9, source); //Coins
     }
 
     public void SuperBadFinish(string[] lines)
@@ -249,7 +251,7 @@ public class Customer : MonoBehaviour
         instCustomer.customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        AudioManager.Instance.PlaySFX(9); //Coins
+        AudioManager.Instance.PlaySFX(9, source); //Coins
 
         //Dialogue
         dialogueParent = GameObject.Find("DialogueParent");

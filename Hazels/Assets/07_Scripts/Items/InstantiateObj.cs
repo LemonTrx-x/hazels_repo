@@ -5,6 +5,7 @@ using TMPro;
 public class InstantiateObj : MonoBehaviour
 {
     public Transform spawn;
+    public AudioSource source;
     public ItemData item;
     public Image itemIcon;
     public TextMeshProUGUI shopStockText;
@@ -59,7 +60,7 @@ public class InstantiateObj : MonoBehaviour
     {
         if (item != null && item.shopStock > 0)
         {
-            AudioManager.Instance.PlaySFX(4); //Material
+            AudioManager.Instance.PlaySFX(4, source); //Material
 
             GameObject newItem;
 

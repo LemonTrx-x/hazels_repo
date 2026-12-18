@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Merchant : MonoBehaviour
 {
+    public AudioSource source;
+    
     [Header("Merchant")]
     public InstantiateCustomer instCustomer;
     public GameObject midPosition;
@@ -103,7 +105,7 @@ public class Merchant : MonoBehaviour
 
             if (soundPlayed == false)
             {
-                AudioManager.Instance.PlaySFX(8); //Bell
+                AudioManager.Instance.PlaySFX(8, source); //Bell
                 soundPlayed = true;
             }
         }

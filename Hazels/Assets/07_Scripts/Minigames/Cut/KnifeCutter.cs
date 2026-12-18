@@ -10,6 +10,7 @@ using UnityEngine;
 public class KnifeCutter : MonoBehaviour
 {
     public Minigame2 min2;
+    public AudioSource source;
     
     [Header("Detection")]
     [Tooltip("Layers that can be cut. The knife itself must NOT be on these layers.")]
@@ -70,7 +71,7 @@ public class KnifeCutter : MonoBehaviour
         rb.AddForce(away * separationForce, ForceMode.Impulse);
 
         Minigames.Instance.progress += min2.interactMinigame.newProgressAmount;
-        AudioManager.Instance.PlaySFX(15); //KnifeDrop
+        AudioManager.Instance.PlaySFX(15, source); //KnifeDrop
         cut = false;
         return true;
     }
