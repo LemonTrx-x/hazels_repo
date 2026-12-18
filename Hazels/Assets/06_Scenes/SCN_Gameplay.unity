@@ -40994,7 +40994,7 @@ PrefabInstance:
       addedObject: {fileID: 1816280589}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f9f63d5d929a124786fdacde539ffe7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1816280592}
+      addedObject: {fileID: 1816280590}
   m_SourcePrefab: {fileID: 100100000, guid: 6f9f63d5d929a124786fdacde539ffe7, type: 3}
 --- !u!4 &1816280587 stripped
 Transform:
@@ -41023,8 +41023,8 @@ MonoBehaviour:
   dragActive: 0
   rotationSpeed: 15
   degreesNeeded: 360
---- !u!65 &1816280592
-BoxCollider:
+--- !u!64 &1816280590
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -41038,12 +41038,13 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.023480268, y: 0.020000014, z: 0.014022366}
-  m_Center: {x: -0.07101184, y: -0.0000001057471, z: 0.000011004617}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7891779296415825867, guid: 6f9f63d5d929a124786fdacde539ffe7, type: 3}
 --- !u!1 &1817994816
 GameObject:
   m_ObjectHideFlags: 0
