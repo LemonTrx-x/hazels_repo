@@ -18630,7 +18630,7 @@ Transform:
   m_GameObject: {fileID: 832947646}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -4.111, y: 1.174, z: -0.085}
+  m_LocalPosition: {x: -4.111, y: -0.247, z: -0.085}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21865,7 +21865,7 @@ Transform:
   m_GameObject: {fileID: 973448593}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -8.49, y: -0.247, z: -5.187}
+  m_LocalPosition: {x: -5.72, y: -0.247, z: -5.187}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21890,9 +21890,9 @@ MonoBehaviour:
   endPos: {fileID: 1649565495}
   customer: {fileID: 0}
   customersPrefabs:
-  - customerPrefab: {fileID: 1597416547028590447, guid: ee093bd604111254dbb3580d76d2d5bb, type: 3}
+  - customerPrefab: {fileID: 7541525457781426612, guid: 302ea03f7e42bf7478c7c0c6d7ba797c, type: 3}
     released: 0
-  - customerPrefab: {fileID: 1597416547028590447, guid: 763a618a191641f47b366149b71bc0aa, type: 3}
+  - customerPrefab: {fileID: 322544326782291691, guid: 75fea3a5f5092f549922f4ffeabd4d46, type: 3}
     released: 0
   - customerPrefab: {fileID: 1597416547028590447, guid: d282cb468f6632246b0df31c33582e50, type: 3}
     released: 0
