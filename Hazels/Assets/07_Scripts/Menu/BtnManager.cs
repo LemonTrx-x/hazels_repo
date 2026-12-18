@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,6 +38,11 @@ public class BtnManager : MonoBehaviour
 
     public GameObject potionsScroll;
     public GameObject itemsScroll;
+    public GameObject minigamesScroll;
+    public GameObject minInfoPanel;
+    public TextMeshProUGUI minName;
+    public Image minImage;
+    public TextMeshProUGUI minDes;
 
     [Header("Fullscreen")]
     public Toggle toggle;
@@ -288,18 +294,69 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        potionsScroll.SetActive(true);
-        bookInfo.SetActive(false);
-        itemsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (itemsScroll != null) itemsScroll.SetActive(false);
+        if (minigamesScroll != null) minigamesScroll.SetActive(false);
+
+        if (potionsScroll != null) potionsScroll.SetActive(true);
     }
 
     public void ItemsBookBtn()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        potionsScroll.SetActive(false);
-        bookInfo.SetActive(false);
-        itemsScroll.SetActive(true);
+        if (potionsScroll != null) potionsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (minigamesScroll != null) minigamesScroll.SetActive(false);
+
+        if (itemsScroll != null) itemsScroll.SetActive(true);
+    }
+
+    public void MinigamesBookBtn()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (potionsScroll != null) potionsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (itemsScroll != null) itemsScroll.SetActive(false);
+
+        if (minigamesScroll != null) minigamesScroll.SetActive(true);
+    }
+
+    public void MinigamesInfo(Button cBtn)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        MinInfo minInfo = cBtn.GetComponent<MinInfo>();
+
+        if (minInfo == null || minInfoPanel == null) return;
+
+        minInfoPanel.SetActive(!minInfoPanel.activeSelf);
+
+        if (minInfoPanel.activeSelf)
+        {
+            if (minName == null || minImage == null || minDes == null) return;
+            
+            if (minInfo.minName != null) minName.text = minInfo.minName;
+            if (minInfo.minSprite != null) minImage.sprite = minInfo.minSprite; minImage.preserveAspect = true;
+            if (minInfo.minDes != null) minDes.text = minInfo.minDes;
+        }
+
+        else
+        {
+            if (minName == null || minImage == null || minDes == null) return;
+
+            minName.text = "";
+            minImage.sprite = null;
+            minDes.text = "";
+        }
+    }
+
+    public void CloseMinigamesInfo()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (minInfoPanel != null) minInfoPanel.SetActive(false);
     }
 
     public void ToggleToDoList(InputAction.CallbackContext callbackContext)

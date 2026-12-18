@@ -10385,7 +10385,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 253621980}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: CloseMinigamesInfo
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &426973339
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13248,6 +13260,11 @@ MonoBehaviour:
   materialsTemplate: {fileID: 1757315245}
   potionsScroll: {fileID: 465974570}
   itemsScroll: {fileID: 155518990}
+  minigamesScroll: {fileID: 2110073267}
+  minInfoPanel: {fileID: 878929497}
+  minName: {fileID: 953222954}
+  minImage: {fileID: 963080006}
+  minDes: {fileID: 1707778344}
   toggle: {fileID: 2099698970}
   resDropdown: {fileID: 1611233338}
   hotBar: {fileID: 1915247549}
@@ -23257,7 +23274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -24162,7 +24179,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &992480100
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24226,7 +24243,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 992480102}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: MinigamesBookBtn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &992480102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25667,9 +25696,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -26936,6 +26965,7 @@ GameObject:
   - component: {fileID: 1096174065}
   - component: {fileID: 1096174064}
   - component: {fileID: 1096174063}
+  - component: {fileID: 1096174066}
   m_Layer: 5
   m_Name: MinTemplateBtn
   m_TagString: Untagged
@@ -27007,7 +27037,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1096174064}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: MinigamesInfo
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1096174063}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1096174064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27046,6 +27088,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1096174061}
   m_CullTransparentMesh: 1
+--- !u!114 &1096174066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096174061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63d1fe247536042b177bb9e2727d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinInfo
+  minName: NAME
+  minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
+  minDes: DESCRIPTION
 --- !u!1 &1097176669
 GameObject:
   m_ObjectHideFlags: 0
@@ -27103,9 +27160,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -32634,6 +32691,7 @@ GameObject:
   - component: {fileID: 1350227469}
   - component: {fileID: 1350227468}
   - component: {fileID: 1350227467}
+  - component: {fileID: 1350227470}
   m_Layer: 5
   m_Name: MinSmash
   m_TagString: Untagged
@@ -32705,7 +32763,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1350227468}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: MinigamesInfo
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1350227467}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1350227468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32744,6 +32814,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1350227465}
   m_CullTransparentMesh: 1
+--- !u!114 &1350227470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350227465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63d1fe247536042b177bb9e2727d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinInfo
+  minName: Smash
+  minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
+  minDes: You move hand
 --- !u!1 &1353282519 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6507901977716847365, guid: 5d1f7f2f388a75b4696fdd6a59230606, type: 3}
@@ -32872,6 +32957,7 @@ GameObject:
   - component: {fileID: 1372491866}
   - component: {fileID: 1372491865}
   - component: {fileID: 1372491864}
+  - component: {fileID: 1372491867}
   m_Layer: 5
   m_Name: MinCauldron
   m_TagString: Untagged
@@ -32943,7 +33029,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1372491865}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: MinigamesInfo
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1372491864}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1372491865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32982,6 +33080,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1372491862}
   m_CullTransparentMesh: 1
+--- !u!114 &1372491867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372491862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63d1fe247536042b177bb9e2727d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinInfo
+  minName: Cauldron
+  minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
+  minDes: You move stick
 --- !u!1001 &1374501948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37380,6 +37493,7 @@ GameObject:
   - component: {fileID: 1513348757}
   - component: {fileID: 1513348756}
   - component: {fileID: 1513348755}
+  - component: {fileID: 1513348758}
   m_Layer: 5
   m_Name: MinCut
   m_TagString: Untagged
@@ -37451,7 +37565,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1513348756}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 566279481}
+        m_TargetAssemblyTypeName: BtnManager, Assembly-CSharp
+        m_MethodName: MinigamesInfo
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1513348755}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1513348756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37490,6 +37616,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1513348753}
   m_CullTransparentMesh: 1
+--- !u!114 &1513348758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513348753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63d1fe247536042b177bb9e2727d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinInfo
+  minName: Cut
+  minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
+  minDes: You move knife
 --- !u!1 &1513349378
 GameObject:
   m_ObjectHideFlags: 0
@@ -38664,9 +38805,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -42589,7 +42730,7 @@ GameObject:
   - component: {fileID: 1707778345}
   - component: {fileID: 1707778344}
   m_Layer: 5
-  m_Name: MaterialsTemplate
+  m_Name: MinDes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47216,7 +47357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1868815210
 RectTransform:
   m_ObjectHideFlags: 0
