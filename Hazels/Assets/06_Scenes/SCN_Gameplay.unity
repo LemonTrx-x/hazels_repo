@@ -21890,9 +21890,9 @@ MonoBehaviour:
   endPos: {fileID: 1649565495}
   customer: {fileID: 0}
   customersPrefabs:
-  - customerPrefab: {fileID: 322544326782291691, guid: 480e873108931f441873e78cb88282a0, type: 3}
+  - customerPrefab: {fileID: 1597416547028590447, guid: ee093bd604111254dbb3580d76d2d5bb, type: 3}
     released: 0
-  - customerPrefab: {fileID: 7541525457781426612, guid: 1140c29b8f99a074dbbf5c6a0d0c02a1, type: 3}
+  - customerPrefab: {fileID: 1597416547028590447, guid: 763a618a191641f47b366149b71bc0aa, type: 3}
     released: 0
   - customerPrefab: {fileID: 1597416547028590447, guid: d282cb468f6632246b0df31c33582e50, type: 3}
     released: 0
