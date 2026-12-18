@@ -591,7 +591,7 @@ MonoBehaviour:
   loadScene: {fileID: 566279482}
   saveData: {fileID: 11400000, guid: 3f395b00ce7fbd2429d367a3a9cf5ca2, type: 2}
   pc: {fileID: 1930462346}
-  instCustomer: {fileID: 0}
+  instCustomer: {fileID: 973448600}
   inMenu: 0
   inMinigame: 0
   inDialogue: 0
@@ -605,7 +605,7 @@ MonoBehaviour:
   rep: 0
   useStartRep: 1
   maxRep: 100
-  startRep: 0
+  startRep: 0.5
   repFill: {fileID: 403888181}
   coins: 0
   startCoins: 0
@@ -28584,7 +28584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c85cc3c891e6e64a9de14f441df2964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clock
-  instCustomer: {fileID: 0}
+  instCustomer: {fileID: 973448600}
   hands:
   - hand: {fileID: 723462298}
     type: 1

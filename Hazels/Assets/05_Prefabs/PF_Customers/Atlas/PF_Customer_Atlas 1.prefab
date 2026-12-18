@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2053025f2a3a3df4d8d396f1703fbcf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Costumer
-  source: {fileID: 0}
+  source: {fileID: -34985963707487348}
   customerOrder: []
   instCustomer: {fileID: 0}
   potionsDataBase: {fileID: 11400000, guid: f219b077a7d44e540bc76a86e730eb87, type: 2}

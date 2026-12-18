@@ -85,8 +85,6 @@ public class GameManager : MonoBehaviour
         //Initialize the DataBase
         if (itemDataBase != null) itemDataBase.InitializeDataBase();
 
-        customerCanSpawn = false;
-
         Cursor.lockState = CursorLockMode.Locked;
 
         Time.timeScale = 1;
@@ -94,28 +92,36 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        customerCanSpawn = false;
+
         UseSaveData();
         CheckDay();
 
-        //Give SaveData items
-        foreach (ItemData item in itemDataBase.items)
+        if (itemDataBase != null)
         {
-            bool exists = saveData.items.Any(s => s.itemData == item);
-
-            if (!exists)
+            //Give SaveData items
+            foreach (ItemData item in itemDataBase.items)
             {
-                saveData.items.Add(new SavedItems(item));
+                bool exists = saveData.items.Any(s => s.itemData == item);
+
+                if (!exists)
+                {
+                    saveData.items.Add(new SavedItems(item));
+                }
             }
         }
 
-        //Add customers to SaveData
-        foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
+        if (instCustomer != null)
         {
-            bool exists = saveData.customers.Any(c => c.customerPrefabs == customer.customerPrefab);
-
-            if (!exists)
+            //Add customers to SaveData
+            foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs) //Error
             {
-                saveData.customers.Add(new Customers(customer.customerPrefab));
+                bool exists = saveData.customers.Any(c => c.customerPrefabs == customer.customerPrefab);
+
+                if (!exists)
+                {
+                    saveData.customers.Add(new Customers(customer.customerPrefab));
+                }
             }
         }
 
@@ -131,7 +137,7 @@ public class GameManager : MonoBehaviour
 
         score = startScore;
         if (useStartCoins) coins = startCoins;
-        startRep = maxRep / 2;
+        if (startRep <= 0) startRep = maxRep / 2;
         if (useStartRep) rep = startRep;
     }
 

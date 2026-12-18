@@ -34,7 +34,7 @@ public class Clock : MonoBehaviour
 
     void Start()
     {
-        totalCustomers = instCustomer.customersLeft;
+        if (instCustomer != null) totalCustomers = instCustomer.customersLeft; //Error
         
         foreach (var h in hands)
         {

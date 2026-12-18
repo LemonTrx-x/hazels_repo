@@ -260,7 +260,7 @@ public class Customer : MonoBehaviour
         dialogueScript.lines = lines;
         dialogueScript.dialoguePanel.SetActive(true);
         dialogueScript.StartDialogue();
-        dialogueScript.moveCamera = true;
+        if (!GameManager.Instance.inMinigame) dialogueScript.moveCamera = true;
     }
 
     public void OrderTimer()
