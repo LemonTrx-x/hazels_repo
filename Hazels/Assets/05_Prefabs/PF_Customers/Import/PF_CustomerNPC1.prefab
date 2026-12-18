@@ -2230,7 +2230,7 @@ GameObject:
   - component: {fileID: 447155161454609966}
   - component: {fileID: 3374662557143304003}
   m_Layer: 0
-  m_Name: PF_Customer 1
+  m_Name: PF_CustomerNPC1
   m_TagString: Obj
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2749,13 +2749,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8789350977427690666}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.053694032, w: 0.9985575}
+  m_LocalRotation: {x: -0, y: -0, z: -0.015315829, w: 0.9998827}
   m_LocalPosition: {x: 4.9495263, y: -0.00000006553159, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2636562362122865783}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1.755}
 --- !u!1 &8964776224403950959
 GameObject:
   m_ObjectHideFlags: 0
