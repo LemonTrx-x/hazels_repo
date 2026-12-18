@@ -192,25 +192,19 @@ public class GameManager : MonoBehaviour
 
     public void HandlePauseUI()
     {
-        pauseMenu.SetActive(!pauseMenu.activeSelf);
+        if (pauseMenu != null) pauseMenu.SetActive(!pauseMenu.activeSelf);
     }
 
     //Add rep
     public void AddRep(float amount)
     {
-        if (rep <= maxRep)
-        {
-            rep += amount;
-        }
+        if (rep <= maxRep) rep += amount;
     }
 
     //Subtract rep
     public void SubRep(float amount)
     {
-        if (rep > 0)
-        {
-            rep -= amount;
-        }
+        if (rep > 0) rep -= amount;
     }
 
     public void FillSaveData()
@@ -267,6 +261,8 @@ public class GameManager : MonoBehaviour
 
     public void CheckDay()
     {
+        if (itemDataBase == null || potionsDataBase == null) return;
+        
         if (dayInGame == 1)
         {
             itemDataBase.items.Clear();
@@ -367,6 +363,8 @@ public class GameManager : MonoBehaviour
 
     public string CalculateRank()
     {
+        if (instCustomer == null) return "X";
+        
         float totalCustomers;
 
         if (dayInGame == 1) totalCustomers = instCustomer.customersDay1;
