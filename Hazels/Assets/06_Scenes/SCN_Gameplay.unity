@@ -8040,7 +8040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Raycast
   player: {fileID: 1486918755}
-  rayDistance: 2.5
+  rayDistance: 1.25
   layerMask:
     serializedVersion: 2
     m_Bits: 65591
@@ -20950,8 +20950,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.03382339, y: 0.03382339, z: 2.3993876}
-  m_Center: {x: -0.0012480393, y: -0.00038936536, z: 1.2991692}
+  m_Size: {x: 0.03382339, y: 0.03382339, z: 1.1543689}
+  m_Center: {x: -0.0012480393, y: -0.00038936548, z: 0.6766597}
 --- !u!114 &867598651
 MonoBehaviour:
   m_ObjectHideFlags: 0
