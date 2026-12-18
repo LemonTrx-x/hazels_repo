@@ -14,7 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RecipeData
   requiredMats:
   - material: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
-    materialAmount: 1
-  requiredMaterials:
-  - {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
+    materialAmount: 2
   potion: {fileID: 11400000, guid: 62c88c8b9bf6bac40896cd50fdf14e13, type: 2}

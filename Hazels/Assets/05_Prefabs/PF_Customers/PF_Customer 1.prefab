@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5999293292902320427}
   - component: {fileID: 1078949512230069475}
   - component: {fileID: -799704290777051993}
+  - component: {fileID: -9222328979379917242}
   m_Layer: 0
   m_Name: PF_Customer 1
   m_TagString: Obj
@@ -48,20 +49,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2053025f2a3a3df4d8d396f1703fbcf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Costumer
+  source: {fileID: -9222328979379917242}
   customerOrder: []
+  instCustomer: {fileID: 0}
   potionsDataBase: {fileID: 11400000, guid: f219b077a7d44e540bc76a86e730eb87, type: 2}
   potions: []
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
+  orderExtra: 5
   orderScore: 100
+  repAmount: 0
+  isBoss: 0
   midPosition: {fileID: 0}
   endPosition: {fileID: 0}
   speed: 3
   goToMid: 0
   finished: 0
   goodFinish: 0
+  midFinish: 0
   badFinish: 0
+  superBadFinish: 0
+  timerImage: {fileID: 0}
+  timerFill: {fileID: 0}
+  time: 0
+  maxTime: 0
   customerLines:
   - Good morning.
   - Here is my order.
@@ -70,7 +82,15 @@ MonoBehaviour:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
-  hotBarSlots: []
+  timerOffLines:
+  - Arg! You are taking TOO long!
+  objThrowLines:
+  - '*GASP* How do you dare!?'
+  givenNoPotions:
+  - Nothing? Really?
+  givenPartOfOrder:
+  - Thank you, I guess...
+  bagSlots: []
   potionsToCheck: []
 --- !u!114 &5999293292902320427
 MonoBehaviour:
@@ -84,6 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15fd330b60bbeec4ab581162b4760cf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TakeOrder
+  cSource: {fileID: 0}
   dialogueParent: {fileID: 0}
   dialogueScript: {fileID: 0}
 --- !u!136 &1078949512230069475
@@ -136,6 +157,103 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 84
   m_CollisionDetection: 0
+--- !u!82 &-9222328979379917242
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597416547028590447}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 4706655035198773318, guid: 519864c10b4e59a409b075789aa50d31, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8804223014686046347
 GameObject:
   m_ObjectHideFlags: 0

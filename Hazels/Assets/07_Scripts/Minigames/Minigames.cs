@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Threading;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,8 +6,10 @@ public class Minigames : MonoBehaviour
 {
     public static Minigames Instance { get; private set; }
 
+    public Minigame1 min1;
     public Minigame2 min2;
     public Minigame4 min4;
+    public DialogueScript dialogueScript;
 
     [System.Serializable]
     public class ItemsToCheck
@@ -20,6 +20,9 @@ public class Minigames : MonoBehaviour
 
     [Header("Player")]
     public GameObject player;
+    public string[] noPotionLines;
+    public string[] wrongMinigameLines;
+    public string[] burnedItemLines;
 
     [Header("Move Camera")]
     public MoveCameraPlayer moveCameraPlayerScript;
@@ -114,13 +117,16 @@ public class Minigames : MonoBehaviour
     public void StartMinigame()
     {
         potionMade = false;
+        time = timerMaxTime;
 
         //Move camera player
         moveCameraPlayerScript.newCameraParent = newCameraParent;
         moveCameraPlayerScript.isMovingToNew = true;
         moveCameraPlayerScript.isMovingToOld = false;
 
-        //For Minigame2 & Minigame4
+        //For Minigames Scripts
+        min1.outline.SetActive(true);
+
         min2.goToNew = true;
         min2.goToOld = false;
 
@@ -136,7 +142,7 @@ public class Minigames : MonoBehaviour
             UIManager.Instance.HandlePlayerUI();
         }
 
-        ToDoList.Instance.stepGuide.SetActive(false);
+        ToDoList.Instance.stepGuide.enabled = false;
     }
 
     public void EndMinigame()
@@ -148,33 +154,31 @@ public class Minigames : MonoBehaviour
         moveCameraPlayerScript.isMovingToNew = false;
         moveCameraPlayerScript.isMovingToOld = true;
 
-        //For Minigame2 & Minigame4
+        //For Minigames Scripts
+        min1.outline.SetActive(false);
+
         min2.goToNew = false;
         min2.goToOld = true;
 
+        min4.returnHand = false;
+        min4.handMoving = false;
         min4.goToNew= false;
-        min4.goToOld= true;
+        min4.goToOld = true;
 
         if (!GameManager.Instance.inPC)
         {
             progressSliderObj.SetActive(false);
             timerSliderObj.SetActive(false);
 
-            if (potionMade)
-            {
-                CookMaterials();
-            }
+            if (potionMade) CookMaterials();
 
-            else
-            {
-                GiveBurnedItem();
-            }
+            else GiveBurnedItem();
 
             GameManager.Instance.inMinigame = false;
 
             UIManager.Instance.HandlePlayerUI();
 
-            ToDoList.Instance.stepGuide.SetActive(true);
+            ToDoList.Instance.stepGuide.enabled = true;
         }
     }
 
@@ -218,11 +222,20 @@ public class Minigames : MonoBehaviour
 
         if (objSpawn != null)
         {
-            GameObject newStage = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-            newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+            GameObject burned = Instantiate(burnedItem.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
+
+            burned.GetComponent<Rigidbody>().useGravity = false;
+            burned.GetComponent<Rigidbody>().isKinematic = true;
+            burned.GetComponent<LevitateObj>().levitate = true;
 
             AudioManager.Instance.PlaySFX(7); //PUFF
         }
+
+        if (burnedItemLines.Length <= 0) return;
+
+        dialogueScript.lines = burnedItemLines;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
     }
 
     public void CookMaterials()
@@ -235,6 +248,7 @@ public class Minigames : MonoBehaviour
             ItemData item = chestSlots[i].itemData;
 
             if (item == null) continue;
+
             if (item.minigame != currentMinigame) continue;
 
             if (!item.isFinished)
@@ -244,7 +258,9 @@ public class Minigames : MonoBehaviour
                     GameObject newStage = Instantiate(item.nextStage.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
 
                     newStage.GetComponent<TakeItem>().stock = chestSlots[i].stock;
-                    newStage.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+                    newStage.GetComponent<Rigidbody>().useGravity = false;
+                    newStage.GetComponent<Rigidbody>().isKinematic = true;
+                    newStage.GetComponent<LevitateObj>().levitate = true;
 
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
@@ -253,10 +269,7 @@ public class Minigames : MonoBehaviour
                 }
             }
 
-            else
-            {
-                hasFinishedItems = true;
-            }
+            else hasFinishedItems = true;
         }
 
         if (hasFinishedItems)
@@ -290,7 +303,11 @@ public class Minigames : MonoBehaviour
             {
                 //Create potion
                 GameObject newPotion = Instantiate(recipe.potion.prefab, objSpawn.transform.position, objSpawn.transform.rotation);
-                newPotion.GetComponent<Rigidbody>().AddForce(objSpawn.transform.up * spawnForce);
+
+                newPotion.GetComponent<Rigidbody>().useGravity = false;
+                newPotion.GetComponent<Rigidbody>().isKinematic = true;
+                newPotion.GetComponent<LevitateObj>().levitate = true;
+
                 AudioManager.Instance.PlaySFX(7); //PUFF
 
                 recipeFound = true;
@@ -302,6 +319,12 @@ public class Minigames : MonoBehaviour
         if (!recipeFound && itemsToCheck.Count > 0)
         {
             AddItemToShop(itemsToCheck);
+
+            if (noPotionLines.Length <= 0) return;
+
+            dialogueScript.lines = noPotionLines;
+            dialogueScript.dialoguePanel.SetActive(true);
+            dialogueScript.StartDialogue();
         }
     }
 

@@ -12,7 +12,8 @@ public class InstantiateCustomer : MonoBehaviour
         public bool released;
     }
 
-    public GameObject hotBarPlayer;
+    public GameObject customerBag;
+    private bool isMerchant;
 
     [Header("Positions")]
     public Transform spawn;
@@ -28,8 +29,19 @@ public class InstantiateCustomer : MonoBehaviour
 
     [Header("CustomerData")]
     public int customersLeft = 1;
+    public int customersDay1;
+    public int customersDay2;
+    public int customersDay3;
+
     public TextMeshProUGUI customersLeftText;
+
     public int newMaxPotions = 1;
+    public int maxPotionsDay1 = 2;
+    public int maxPotionsDay2 = 3;
+    public int maxPotionsDay3 = 5;
+
+    public int newOrderScore = 1000;
+    public float newRepAmount = 10f;
 
     [Header("Merchant")]
     private Merchant merchant;
@@ -47,40 +59,82 @@ public class InstantiateCustomer : MonoBehaviour
     void Start()
     {
         customersLeftText.gameObject.SetActive(false);
+
+        CheckDay();
+        GameManager.Instance.UseCustomersSaved();
     }
 
     void Update()
     {
+        if (!GameManager.Instance.customerCanSpawn) return;
+
         customersLeftText.text = "Customers left: " + customersLeft.ToString();
 
         if (customer == null && customersLeft > 0)
         {
-            for (int i = 0; i < customersPrefabs.Count; i++)
-            {
-                if (customersPrefabs[i].released) continue;
-
-                customerPrefab = customersPrefabs[i].customerPrefab;
-                customersPrefabs[i].released = true;
-                break;
-            }
-            
             if (!merchantReleased && customersLeft > 1)
             {
                 chance = Random.value;
                 GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
+
+                bool isMerchant = chance <= (specialChance / 100);
+
+                if (!isMerchant)
+                {
+                    for (int i = 0; i < customersPrefabs.Count; i++)
+                    {
+                        if (customersPrefabs[i].released) continue;
+
+                        customerPrefab = customersPrefabs[i].customerPrefab;
+                        customersPrefabs[i].released = true;
+                        break;
+                    }
+                }
 
                 OnInstantiateCustomer(prefabToUse);
             }
 
             else
             {
+                for (int i = 0; i < customersPrefabs.Count; i++)
+                {
+                    if (customersPrefabs[i].released) continue;
+
+                    customerPrefab = customersPrefabs[i].customerPrefab;
+                    customersPrefabs[i].released = true;
+                    break;
+                }
+                
                 OnInstantiateCustomer(customerPrefab);
             }
         }
     }
 
+    public void CheckDay()
+    {
+        if (GameManager.Instance.dayInGame == 1)
+        {
+            customersLeft = customersDay1;
+            newMaxPotions = maxPotionsDay1;
+        }
+
+        if (GameManager.Instance.dayInGame == 2)
+        {
+            customersLeft = customersDay2;
+            newMaxPotions = maxPotionsDay2;
+        }
+
+        if (GameManager.Instance.dayInGame == 3)
+        {
+            customersLeft = customersDay3;
+            newMaxPotions = maxPotionsDay3;
+        }
+    }
+
     public void OnInstantiateCustomer(GameObject prefab)
     {
+        isMerchant = false;
+        
         GameObject newCustomer;
 
         newCustomer = Instantiate(prefab, spawn.position, spawn.rotation);
@@ -102,6 +156,7 @@ public class InstantiateCustomer : MonoBehaviour
                 merchantScript.objSpawn = newObjSpawn;
 
                 merchantReleased = true;
+                isMerchant = true;
             }
 
             //Customer
@@ -109,11 +164,16 @@ public class InstantiateCustomer : MonoBehaviour
             {
                 Customer customerScript = newCustomer.GetComponent<Customer>();
 
-                customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+                customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
                 customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
+
+                customerScript.orderScore = newOrderScore;
+                customerScript.repAmount = newRepAmount;
                 customerScript.maxPotions = newMaxPotions;
+
                 customerScript.midPosition = midPos;
                 customerScript.endPosition = endPos;
+
                 customerScript.timerImage = customerTimerParent;
                 customerScript.timerFill = customerTimerFill;
             }
@@ -124,19 +184,37 @@ public class InstantiateCustomer : MonoBehaviour
         {
             Customer customerScript = newCustomer.GetComponent<Customer>();
 
-            if (customersLeft == 1) customerScript.isBoss = true;
+            if (customersLeft == 1 && GameManager.Instance.dayInGame > 0) customerScript.isBoss = true;
 
-            customerScript.hotBarSlots.AddRange(hotBarPlayer.GetComponentsInChildren<Slot>());
+            customerScript.bagSlots.AddRange(customerBag.GetComponentsInChildren<Slot>());
             customerScript.instCustomer = this.GetComponent<InstantiateCustomer>();
+
+            customerScript.orderScore = newOrderScore;
+            customerScript.repAmount = newRepAmount;
             customerScript.maxPotions = newMaxPotions;
+
             customerScript.midPosition = midPos;
             customerScript.endPosition = endPos;
+
             customerScript.timerImage = customerTimerParent;
             customerScript.timerFill = customerTimerFill;
         }
 
         customer = newCustomer;
         customersLeftText.gameObject.SetActive(true);
+    }
+
+    public void OnCustomerCheckOrder()
+    {
+        if (customer == null) return;
+        if (isMerchant) return;
+
+        Customer c = customer.GetComponent<Customer>();
+
+        if (c.customerOrder.Count == 0 || c.customerOrder == null) return;
+
+        c.CheckOrder();
+        c.GetComponent<TakeOrder>().Interact();
     }
 
     public void HandleMerchantInv()
@@ -159,12 +237,20 @@ public class InstantiateCustomer : MonoBehaviour
         if (GameManager.Instance.coins <= 0) return;
         
         merchant.SpawnItem();
+
+        customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
         merchant.finished = true;
     }
 
     public void OnFinishMerchant()
     {
         HandleMerchantInv();
+
+        customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
         merchant.finished = true;
     }
 }

@@ -7,17 +7,20 @@ public class MoveCameraPlayer : MonoBehaviour
     public GameObject oldCameraParent;
     public float camSpeed = 5f;
     
-    public bool isMovingToNew = false;
-    public bool isMovingToOld = false;
-    
-    void Start()
-    {
-        
-    }
+    public bool isMovingToNew;
+    public bool isMovingToOld;
 
     void Update()
     {
         MoveCamera();
+
+        if (!GameManager.Instance.inMinigame)
+        {
+            if (!isMovingToNew) return;
+            if (!isMovingToOld) return;
+
+            oldCameraParent.transform.rotation = transform.rotation;
+        }
     }
 
     public void MoveCamera()
@@ -25,8 +28,6 @@ public class MoveCameraPlayer : MonoBehaviour
         //Moving camera to new position
         if (isMovingToNew)
         {
-            oldCameraParent.transform.rotation = transform.rotation;
-            
             transform.position = Vector3.Lerp(transform.position, newCameraParent.transform.position, camSpeed * Time.deltaTime);
             transform.rotation = Quaternion.Lerp(transform.rotation, newCameraParent.transform.rotation, camSpeed * Time.deltaTime);
 

@@ -8,6 +8,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioSource musicSource;
     [SerializeField] AudioSource sfxSource;
 
+    [SerializeField] AudioSource defaultSFXSource;
+
     [Header("AudioClips")]
     public AudioClip[] musicList;
     public AudioClip[] sfxList;
@@ -32,8 +34,10 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    public void PlaySFX(int sfxIndex)
+    public void PlaySFX(int sfxIndex, AudioSource source = null)
     {
+        if (source == null) sfxSource = defaultSFXSource;
+        
         sfxSource.PlayOneShot(sfxList[sfxIndex]);
     }
 }

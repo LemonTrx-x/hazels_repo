@@ -25,19 +25,20 @@ public class InteractMinigame : InteractiveObj
             //Checks if all the items can be cooked in the minigame
             foreach (Slot slot in Minigames.Instance.chestSlots)
             {
-                if (slot.itemData != null)
-                {
-                    if (slot.itemData.minigame != Minigames.Instance.currentMinigame)
-                    {
-                        return;
-                    }
+                if (slot.itemData == null) continue;
 
-                    else
-                    {
-                        Minigames.Instance.StartMinigame();
-                    }
+                if (slot.itemData.minigame != Minigames.Instance.currentMinigame)
+                {
+                    if (Minigames.Instance.wrongMinigameLines.Length <= 0) return;
+
+                    Minigames.Instance.dialogueScript.lines = Minigames.Instance.wrongMinigameLines;
+                    Minigames.Instance.dialogueScript.dialoguePanel.SetActive(true);
+                    Minigames.Instance.dialogueScript.StartDialogue();
+                    return;
                 }
             }
+
+            Minigames.Instance.StartMinigame();
         }
     }
 }

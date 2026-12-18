@@ -1,7 +1,7 @@
 using System.Collections;
 using TMPro;
-using UnityEngine.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ToDoList : MonoBehaviour
 {
@@ -24,8 +24,9 @@ public class ToDoList : MonoBehaviour
     public PlayerState currentStateType;
 
     [Header("Step Guide")]
-    public GameObject stepGuide;
-    public GameObject stepGuideSprite;
+    public Image stepGuide;
+    public GameObject target;
+    public GameObject cameraPlayer;
     public GameObject pos1;
     public GameObject pos2;
     public GameObject pos3;
@@ -37,10 +38,7 @@ public class ToDoList : MonoBehaviour
 
     public bool bookRead;
     public bool materialsTaken;
-    
-    [Header("Step Guide Levitate")]
-    public float amplitude = 0.1f;
-    public float speed = 1f;
+
     private Coroutine currentCoroutine;
     private bool isChangingState = false; //Lock to avoid loops in the same frame
 
@@ -62,7 +60,7 @@ public class ToDoList : MonoBehaviour
         bookRead = false;
         materialsTaken = false;
 
-        stepGuide.SetActive(false);
+        stepGuide.enabled = false;
 
         ChangeState(PlayerState.StartDay);
     }
@@ -84,8 +82,8 @@ public class ToDoList : MonoBehaviour
             Minigames.Instance.potionMade = false;
         }
 
+        ChangeStepGuideTarget();
         MoveStepGuide();
-        LevitateObj();
         HandleStepGuideSprite();
     }
 
@@ -159,7 +157,7 @@ public class ToDoList : MonoBehaviour
 
         if (stepGuide != null)
         {
-            stepGuide.SetActive(true);
+            stepGuide.enabled = true;
         }
 
         while (true)
@@ -234,72 +232,82 @@ public class ToDoList : MonoBehaviour
         yield return null;
     }
 
-    void LevitateObj()
-    {
-        float newY = stepGuide.transform.position.y + Mathf.Sin(Time.time * speed) * amplitude;
-        stepGuide.transform.position = new Vector3(stepGuide.transform.position.x, newY, stepGuide.transform.position.z);
-    }
-
     void HandleStepGuideSprite()
     {
-        if (stepGuideSprite == null) return;
-
-        SpriteRenderer sprite = stepGuideSprite.GetComponent<SpriteRenderer>();
+        if (stepGuide == null) return;
 
         if (customer == null) return;
 
         if (GameManager.Instance.inDialogue || 
-            customer.goToMid) 
-            sprite.enabled = false;
+            customer.goToMid || 
+            GameManager.Instance.inMinigame)
+            stepGuide.enabled = false;
 
-        else sprite.enabled = true;
+        else if (!materialsTaken) stepGuide.enabled = true;
     }
 
-    void MoveStepGuide()
+    //The comments in this method say where the player has to go
+    void ChangeStepGuideTarget()
     {
         if (stepGuide != null)
         {
             //Talk to customer
-            if (pos1 != null)
-            {
-                stepGuide.transform.position = pos1.transform.position;
-            }
+            if (pos1 != null) target = pos1;
 
-            if (inOrder == true)
+            if (inOrder)
             {
                 //Read book
-                if (pos2 != null)
-                {
-                    stepGuide.transform.position = pos2.transform.position;
-                }
+                if (pos2 != null) target = pos2;
 
                 //Take materials
-                if (bookRead == true && pos3 != null)
-                {
-                    stepGuide.transform.position = pos3.transform.position;
-                }
+                if (bookRead && pos3 != null) target = pos3;
 
                 //Make potions
-                if (materialsTaken == true && pos4 != null)
+                if (materialsTaken && pos4 != null)
                 {
-                    stepGuide.transform.position = pos4.transform.position;
+                    if (GameManager.Instance.dayInGame > 0) stepGuide.enabled = false;
+                    else stepGuide.enabled = true;
+
+                    target = pos4;
                 }
 
                 //Give potion to customer
-                if (Minigames.Instance.potionMade == true && pos1 != null)
-                {
-                    stepGuide.transform.position = pos1.transform.position;
-                }
-                
+                if (Minigames.Instance.potionMade == true && pos1 != null) target = pos1;
+
             }
 
-            if (goPC == true)
+            if (goPC)
             {
                 if (pos5 != null)
                 {
-                    stepGuide.transform.position = pos5.transform.position;
+                    stepGuide.enabled = true;
+                    target.transform.position = pos5.transform.position;
                 }
             }
         }
+    }
+
+    void MoveStepGuide()
+    {
+        float minX = stepGuide.GetPixelAdjustedRect().width / 2;
+        float maxX = Screen.width - minX;
+
+        float minY = stepGuide.GetPixelAdjustedRect().height / 2;
+        float maxY = Screen.height - minY;
+
+        Vector2 pos = Camera.main.WorldToScreenPoint(target.transform.position);
+
+        if (Vector3.Dot((target.transform.position - cameraPlayer.transform.position), cameraPlayer.transform.forward) < 0)
+        {
+            //Target is behind the player
+            if (pos.x < Screen.width / 2) pos.x = maxX;
+
+            else pos.x = minX;
+        }
+
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        pos.y = Mathf.Clamp(pos.y, minY, maxY);
+
+        stepGuide.transform.position = pos;
     }
 }

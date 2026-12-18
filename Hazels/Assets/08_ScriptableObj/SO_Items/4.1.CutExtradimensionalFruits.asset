@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Devilish-ish Fruits
   recipe: {fileID: 0}
   price: 0
+  time: 0

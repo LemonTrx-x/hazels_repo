@@ -2,11 +2,19 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BtnManager : MonoBehaviour
 {
+    public FadeInOut fade;
+    public SaveData saveData;
+
+    [Header("Ranking")]
+    public GameObject rankingPanel;
+    public TextMeshProUGUI pointsText;
+    public TextMeshProUGUI repText;
+    public TextMeshProUGUI rankText;
+    
     [Header("ToDoList")]
     public GameObject playerPanel;
     public GameObject toDoList;
@@ -15,6 +23,8 @@ public class BtnManager : MonoBehaviour
     [Header("Options")]
     public GameObject optionsPanel;
     public GameObject settignsScroll;
+    public GameObject surrenderPanel;
+    public GameObject controlsPanel;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -35,37 +45,65 @@ public class BtnManager : MonoBehaviour
     public TMP_Dropdown resDropdown;
     List<Resolution> resolutions;
 
+    [Header("Return Items")]
+    public GameObject hotBar;
+    private List<Slot> playerSlots = new List<Slot>();
+
     void Start()
     {
         Screen.fullScreen = PlayerPrefs.GetInt("FullScreen", 1) == 1;
 
-        if (toggle != null)
-        {
-            toggle.SetIsOnWithoutNotify(Screen.fullScreen);
-        }
+        if (toggle != null) toggle.SetIsOnWithoutNotify(Screen.fullScreen);
 
         LookRes();
+
+        if (hotBar != null) playerSlots.AddRange(hotBar.GetComponentsInChildren<Slot>());
     }
 
     public void Options()
     {
-        if (optionsPanel != null)
-        {
-            AudioManager.Instance.PlaySFX(1); //BtnClicked
+        if (optionsPanel == null) return;
 
-            optionsPanel.SetActive(!optionsPanel.activeSelf);
-        }
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
     }
 
     public void Settings()
     {
-        if (settignsScroll != null)
-        {
-            AudioManager.Instance.PlaySFX(1); //BtnClicked
+        if (settignsScroll == null) return;
 
-            settignsScroll.SetActive(!settignsScroll.activeSelf);
-            optionsPanel.SetActive(!optionsPanel.activeSelf);
-        }
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        settignsScroll.SetActive(!settignsScroll.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void SurrenderPanel()
+    {
+        if (surrenderPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        surrenderPanel.SetActive(!surrenderPanel.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void Surrender()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        fade.GoToScene(3); //EndScene
+    }
+
+    public void ControlsPanel()
+    {
+        if (controlsPanel == null) return;
+
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        controlsPanel.SetActive(!controlsPanel.activeSelf);
+        optionsPanel.SetActive(!optionsPanel.activeSelf);
     }
 
     public void OnFullScreen(bool fullScreen)
@@ -147,7 +185,6 @@ public class BtnManager : MonoBehaviour
         {
             if (!(GameManager.Instance.inMinigame || GameManager.Instance.isGamePaused))
             {
-                AudioManager.Instance.PlaySFX(2); //Book
                 bookPanel.SetActive(!bookPanel.activeSelf);
 
                 if (bookPanel.activeSelf)
@@ -281,24 +318,91 @@ public class BtnManager : MonoBehaviour
         }
     }
 
-    //For the prototype
-    public void EndDay()
+    public void ReturnItems()
+    {
+        if (playerSlots.Count == 0 || playerSlots == null || hotBar == null) return;
+
+        foreach (Slot slot in playerSlots)
+        {
+            if (slot.itemData == null) continue;
+
+            slot.itemData.shopStock += slot.stock;
+            slot.ClearItem();
+        }
+    }
+
+    public void ShowRanking()
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        SceneManager.LoadScene(2);
+        pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
+
+        GameManager.Instance.saveScore += GameManager.Instance.score;
+
+        rankingPanel.SetActive(true);
+    }
+
+    public void NextScene(int sceneIndex)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        fade.GoToScene(sceneIndex);
+    }
+
+    //Restart SaveData values to default
+    public void RestartSaveData()
+    {
+        if (saveData == null) return;
+        
+        saveData.useThisData = false;
+        saveData.day = 0;
+        saveData.score = 0;
+        saveData.rep = 1;
+        saveData.coins = 0;
+        saveData.customersServed = 0;
+
+        saveData.customers.Clear();
+        saveData.items.Clear();
+    }
+
+    public void EndTutorial()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        fade.GoToScene(0); //MainMenu
+    }
+
+    //For the prototype
+    public void EndDay()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (GameManager.Instance.dayInGame < 3)
+        {
+            GameManager.Instance.AddOrderItems();
+            GameManager.Instance.dayInGame++;
+
+            saveData.customersServed = 0;
+            GameManager.Instance.FillSaveData();
+            foreach (SaveData.Customers customer in saveData.customers)
+            {
+                customer.released = false;
+            }
+
+            saveData.useThisData = true;
+
+            fade.GoToScene(2); //Gameplay
+        }
+
+        else fade.GoToScene(3); //EndScene
     }
     
     public void Exit()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        Debug.Log("You closed the game");
-
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
-        
-        Application.Quit();
+        fade.CloseGame();
     }
 }

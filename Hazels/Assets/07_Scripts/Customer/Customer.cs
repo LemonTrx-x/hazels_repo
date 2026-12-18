@@ -1,9 +1,11 @@
 using System.Collections.Generic;
-using UnityEngine.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Customer : MonoBehaviour
 {
+    public AudioSource source;
+    
     [Header("Customer")]
     [HideInInspector] public List<ItemData> customerOrder = new List<ItemData>();
     public InstantiateCustomer instCustomer;
@@ -12,9 +14,14 @@ public class Customer : MonoBehaviour
     [HideInInspector] public List<ItemData> potions = new List<ItemData>();
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
-    public int orderCoins = 100;
-    public int orderScore = 100;
-    public float repAmount = 10;
+
+    public int orderCoins = 0;
+    public int orderExtra = 5;
+    public int orderScore;
+
+    public float repAmount;
+    float repToGive;
+
     public bool isBoss;
 
     [Header("Move Customer")]
@@ -24,35 +31,44 @@ public class Customer : MonoBehaviour
     public bool goToMid;
     public bool finished;
     public bool goodFinish;
+    public bool midFinish;
     public bool badFinish;
+    public bool superBadFinish;
     private bool soundPlayed;
 
     [Header("Customer Timer")]
     public GameObject timerImage;
     public Image timerFill;
     public float time;
-    public float maxTime = 30f;
+    public float maxTime;
     private bool startTimer;
     
     [Header("Customer Lines")]
     public string[] customerLines;
     public string[] goodLines;
     public string[] badLines;
+    public string[] timerOffLines;
+    public string[] objThrowLines;
+    public string[] givenNoPotions;
+    public string[] givenPartOfOrder;
+    GameObject dialogueParent;
+    DialogueScript dialogueScript;
 
     [Header("Player")]
-    [HideInInspector] public List<Slot> hotBarSlots = new List<Slot>();
+    [HideInInspector] public List<Slot> bagSlots = new List<Slot>();
     [HideInInspector] public List<ItemData> potionsToCheck = new List<ItemData>();
     
     void Start()
     {
         goToMid = true;
-        time = maxTime;
         startTimer = false;
 
         for (int i = 0; i < potionsDataBase.items.Count; i++)
         {
             potions.Add(potionsDataBase.items[i]);
         }
+
+        repToGive = isBoss ? repAmount + (repAmount / 2) : repAmount;
     }
 
     void Update()
@@ -76,6 +92,8 @@ public class Customer : MonoBehaviour
     {
         customerOrder.Clear();
         potionsNames = "";
+        maxTime = 0;
+        time = 0;
 
         if (potions == null || potions.Count == 0 || maxPotions <= 0)
         {
@@ -97,13 +115,17 @@ public class Customer : MonoBehaviour
         {
             potionsNames += customerOrder[i].itemName;
 
+            maxTime += customerOrder[i].time;
+            time = maxTime;
+
             if (i < customerOrder.Count - 1)
             {
                 potionsNames += ", ";
             }
         }
 
-        Debug.Log("My order is: " + potionsNames);
+        CalculateOrderCoins();
+
         startTimer = true;
         timerFill.fillAmount = time;
         if (timerImage != null) timerImage.SetActive(true);
@@ -111,48 +133,134 @@ public class Customer : MonoBehaviour
 
     public void CheckOrder()
     {
-        for (int i = 0; i < hotBarSlots.Count; i++)
+        potionsToCheck.Clear();
+
+        int totalPotions = 0;
+        
+        for (int i = 0; i < bagSlots.Count; i++)
         {
-            if (hotBarSlots[i].itemData != null)
+            if (bagSlots[i].itemData != null)
             {
-                potionsToCheck.Add(hotBarSlots[i].itemData);
-                hotBarSlots[i].ClearItem();
+                potionsToCheck.Add(bagSlots[i].itemData);
+                bagSlots[i].ClearItem();
+                totalPotions++;
             }
         }
+
+        if (totalPotions <= 0)
+        {
+            SuperBadFinish(givenNoPotions);
+            return;
+        }
+
+        float correctPotions = 0;
 
         foreach (ItemData item in customerOrder)
         {
             if (potionsToCheck.Contains(item))
             {
                 potionsToCheck.Remove(item);
+                correctPotions++;
             }
         }
 
-        float repToGuive = isBoss ? repAmount + (repAmount / 2) : repAmount;
+        Debug.Log("Correct potions: " + correctPotions + " / " + customerOrder.Count);
 
-        if (potionsToCheck.Count == 0)
+        if (correctPotions == customerOrder.Count)
         {
-            finished = true;
-            goodFinish = true;
-            GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore;
-            GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
-            GameManager.Instance.AddRep(repToGuive);
+            GoodFinish();
+            return;
+        }
 
-            instCustomer.customersLeft--;
-            AudioManager.Instance.PlaySFX(9); //Coins
+        if (correctPotions > 0)
+        {
+            MidFinish(correctPotions);
         }
 
         else
         {
-            finished = true;
-            badFinish = true;
-            GameManager.Instance.score += orderScore / 4;
-            GameManager.Instance.coins += orderCoins / 4;
-            GameManager.Instance.SubRep(repToGuive);
-
-            instCustomer.customersLeft--;
-            AudioManager.Instance.PlaySFX(9); //Coins
+            BadFinish();
         }
+    }
+
+    public void GoodFinish()
+    {
+        finished = true;
+        goodFinish = true;
+
+        GameManager.Instance.score += isBoss ? orderScore + (orderScore / 2) : orderScore; //1500 : 1000
+        GameManager.Instance.coins += isBoss ? orderCoins + (orderCoins / 2) : orderCoins;
+        GameManager.Instance.AddRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9, source); //Coins
+    }
+
+    public void MidFinish(float givenPotions)
+    {
+        finished= true;
+        midFinish = true;
+
+        float rewards = givenPotions / customerOrder.Count;
+
+        GameManager.Instance.score += isBoss ? (orderScore + (orderScore / 2)) * rewards : orderScore * rewards; //1500 : 1000 in normal conditions
+        GameManager.Instance.coins += isBoss ? (orderCoins + (orderCoins / 2)) * rewards : orderCoins * rewards;
+        GameManager.Instance.AddRep(repToGive * rewards);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9, source); //Coins
+
+        //Dialogue
+        dialogueParent = GameObject.Find("DialogueParent");
+        dialogueScript = dialogueParent.GetComponent<DialogueScript>();
+
+        dialogueScript.lines = givenPartOfOrder;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
+        dialogueScript.moveCamera = true;
+    }
+
+    public void BadFinish()
+    {
+        finished = true;
+        badFinish = true;
+
+        GameManager.Instance.score += orderScore / 4; //250
+        GameManager.Instance.coins += orderCoins / 4;
+        GameManager.Instance.SubRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9, source); //Coins
+    }
+
+    public void SuperBadFinish(string[] lines)
+    {
+        finished = true;
+        superBadFinish = true;
+
+        GameManager.Instance.score += 0;
+        GameManager.Instance.coins += 0;
+        GameManager.Instance.SubRep(repToGive);
+
+        instCustomer.customersLeft--;
+        GameManager.Instance.saveData.customersServed++;
+
+        AudioManager.Instance.PlaySFX(9, source); //Coins
+
+        //Dialogue
+        dialogueParent = GameObject.Find("DialogueParent");
+        dialogueScript = dialogueParent.GetComponent<DialogueScript>();
+
+        dialogueScript.lines = lines;
+        dialogueScript.dialoguePanel.SetActive(true);
+        dialogueScript.StartDialogue();
+        if (!GameManager.Instance.inMinigame) dialogueScript.moveCamera = true;
     }
 
     public void OrderTimer()
@@ -170,10 +278,29 @@ public class Customer : MonoBehaviour
             timerFill.fillAmount = time / maxTime;
         }
 
-        else
+        else if (!finished)
         {
             timerImage.SetActive(false);
-            Debug.Log("You're taking too long (Deltarune Reference).");
+
+            SuperBadFinish(timerOffLines);
+        }
+    }
+
+    public void CalculateOrderCoins()
+    {
+        orderCoins = 0;
+
+        for (int i = 0; i < customerOrder.Count; i++)
+        {
+            //Per potion
+            for (int j = 0; j < customerOrder[i].recipe.requiredMats.Length; j++)
+            {
+                //Mat price * Mat amount
+                orderCoins += customerOrder[i].recipe.requiredMats[j].material.price * customerOrder[i].recipe.requiredMats[j].materialAmount;
+            }
+
+            //Per potion
+            orderCoins += orderExtra;
         }
     }
 
@@ -213,6 +340,11 @@ public class Customer : MonoBehaviour
         {
             finished = false;
             Destroy(gameObject);
+        }
+
+        if (other.gameObject.CompareTag("Obj"))
+        {
+            SuperBadFinish(objThrowLines);
         }
     }
 }

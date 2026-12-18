@@ -18,19 +18,6 @@ public class Inventory : MonoBehaviour
         Debug.Log("Inventory initialized with " + slots.Count + " slots.");
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.F1))
-        {
-            AddItem(itemDev, 1);
-        }
-
-        if (Input.GetKeyDown(KeyCode.F2))
-        {
-            AddItem(itemDev2, 1);
-        }
-    }
-
     public int AddItem(ItemData itemData, int stock)
     {
         int stockToSave = stock;

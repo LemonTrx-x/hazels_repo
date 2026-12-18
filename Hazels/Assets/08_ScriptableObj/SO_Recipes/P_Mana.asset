@@ -16,8 +16,5 @@ MonoBehaviour:
   - material: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
     materialAmount: 1
   - material: {fileID: 11400000, guid: 502713fb4a4427f40bd56d5b2686a587, type: 2}
-    materialAmount: 1
-  requiredMaterials:
-  - {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
-  - {fileID: 11400000, guid: 502713fb4a4427f40bd56d5b2686a587, type: 2}
+    materialAmount: 2
   potion: {fileID: 11400000, guid: b41c7703c6e435246963f43e0c1d1686, type: 2}

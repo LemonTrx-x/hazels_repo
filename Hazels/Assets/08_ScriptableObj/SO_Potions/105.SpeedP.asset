@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: (singing) Can we get much faster...
   recipe: {fileID: 11400000, guid: 934815b8c274ce346b7622877f8d3e81, type: 2}
   price: 0
+  time: 60

@@ -5,6 +5,8 @@ using TMPro;
 
 public class PC : MonoBehaviour
 {
+    public AudioSource source;
+    
     [Header("Template")]
     public Transform orderParent;
     public GameObject orderTemplate;
@@ -14,38 +16,23 @@ public class PC : MonoBehaviour
 
     void Start()
     {
-        if (orderTemplate != null)
-        {
-            orderTemplate.SetActive(false);
-        }
+        if (orderTemplate != null) orderTemplate.SetActive(false);
 
-        if (coinsText != null)
-        {
-            coinsText.text = GameManager.Instance.coins.ToString();
-        }
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
 
-        if (scoreText != null)
-        {
-            scoreText.text = GameManager.Instance.score.ToString();
-        }
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     void Update()
     {
-        if (coinsText != null)
-        {
-            coinsText.text = GameManager.Instance.coins.ToString();
-        }
+        if (coinsText != null) coinsText.text = GameManager.Instance.coins.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
 
-        if (scoreText != null)
-        {
-            scoreText.text = GameManager.Instance.score.ToString();
-        }
+        if (scoreText != null) scoreText.text = GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public void OrderEntry(Button clickedBtn)
     {
-        AudioManager.Instance.PlaySFX(1); //BtnClicked
+        AudioManager.Instance.PlaySFX(1, source); //BtnClicked
 
         PCNewItem newItemScript = clickedBtn.GetComponent<PCNewItem>();
 
@@ -65,8 +52,8 @@ public class PC : MonoBehaviour
             //Same item
             if (returnItem.itemData == newItemScript.itemData)
             {
-                newItemScript.amount++;
-                returnItem.itemAmount.text = newItemScript.amount.ToString();
+                returnItem.amount++;
+                returnItem.itemAmount.text = returnItem.amount.ToString();
                 GameManager.Instance.coins -= newItemScript.price;
                 return;
             }
@@ -86,8 +73,8 @@ public class PC : MonoBehaviour
         returnItemScript.itemSprite.sprite = newItem.itemData.icon;
         returnItemScript.itemName.text = newItem.itemData.itemName;
 
-        newItem.amount++;
-        returnItemScript.itemAmount.text = newItem.amount.ToString();
+        returnItemScript.amount++;
+        returnItemScript.itemAmount.text = returnItemScript.amount.ToString();
         GameManager.Instance.coins -= newItem.price;
 
         returnItemScript.newItemScript = newItem;
@@ -98,7 +85,8 @@ public class PC : MonoBehaviour
 
     public void ExitPC()
     {
-        GameManager.Instance.inPC = false;
         Minigames.Instance.EndMinigame();
+        GameManager.Instance.inPC = false;
+        UIManager.Instance.HandlePlayerUI();
     }
 }

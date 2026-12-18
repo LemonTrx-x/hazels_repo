@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Nokia-like
   recipe: {fileID: 11400000, guid: b76a5a4e3a32cd945928274844fdcf5c, type: 2}
   price: 0
+  time: 60

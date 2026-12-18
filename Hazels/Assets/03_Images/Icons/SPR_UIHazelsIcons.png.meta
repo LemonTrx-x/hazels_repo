@@ -971,6 +971,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_7
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 1607
+        width: 197
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ba6aa39cc358d64889bae9036c7affb
+      internalID: -1138598658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_UIHazelsIcons_8
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1600
+        width: 193
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee3603cf4931a964ebfe0d558ba4f97e
+      internalID: 1439295596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -992,6 +1036,8 @@ TextureImporter:
       SPR_UIHazelsIcons_4: 442653141
       SPR_UIHazelsIcons_5: -17584431
       SPR_UIHazelsIcons_6: 1677010974
+      SPR_UIHazelsIcons_7: -1138598658
+      SPR_UIHazelsIcons_8: 1439295596
       UIHazelsIcons_0: 107700579
       UIHazelsIcons_1: 1241857271
       UIHazelsIcons_10: 385902805

@@ -1,13 +1,16 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
     public Raycast raycast; //CLAUDE
     private PlayerInput playerInput;
     private Vector2 inputCamera;
+    public MoveCameraPlayer moveCamera;
 
     [Header("Camera")]
     public Transform cameraPlayer;
@@ -27,8 +30,12 @@ public class Player : MonoBehaviour
     //END CLAUDE
 
     [Header("Sensitivities")]
+    public Slider gamepadSensSlider;
+    public TextMeshProUGUI gamepadSensText;
+    public Slider mouseSensSlider;
+    public TextMeshProUGUI mouseSensText;
     public float gamepadSensitivity = 200f;
-    public float mouseSensitivity = 2f;
+    public float mouseSensitivity = 300f;
 
     float xRotation = 0f;
     bool isGamepad;
@@ -41,18 +48,31 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        gamepadSensitivity = PlayerPrefs.GetFloat("gamepadSens", 200);
+        gamepadSensSlider.value = gamepadSensitivity / 100;
+        gamepadSensText.text = gamepadSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+
+        mouseSensitivity = PlayerPrefs.GetFloat("mouseSens", 300);
+        mouseSensSlider.value = mouseSensitivity / 100;
+        mouseSensText.text = mouseSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+
         playerInput = GetComponent<PlayerInput>();
         OnControlsChanged(playerInput);
     }
 
     void Update()
     {
-        if (!(GameManager.Instance.inMenu
-            || GameManager.Instance.inMinigame
-            || GameManager.Instance.isGamePaused
-            || GameManager.Instance.inDialogue
-            || GameManager.Instance.inPC))
+        if (!(GameManager.Instance.inMenu || 
+            GameManager.Instance.inMinigame || 
+            GameManager.Instance.isGamePaused || 
+            GameManager.Instance.inDialogue || 
+            GameManager.Instance.inPC || 
+            moveCamera.isMovingToNew || 
+            moveCamera.isMovingToOld))
         {
+            PlayerPrefs.SetFloat("gamepadSens", gamepadSensitivity);
+            PlayerPrefs.SetFloat("mouseSens", mouseSensitivity);
+
             HandleCamera();
             HandleMove();
         }
@@ -75,6 +95,18 @@ public class Player : MonoBehaviour
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
         cameraPlayer.localRotation = Quaternion.Euler(xRotation, 0, 0);
         transform.Rotate(Vector3.up * inputCamera.x);
+    }
+
+    public void AdjustGamepadSens(float newSpeed)
+    {
+        gamepadSensitivity = newSpeed * 100;
+        gamepadSensText.text = gamepadSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public void AdjustMouseSens(float newSpeed)
+    {
+        mouseSensitivity = newSpeed * 100;
+        mouseSensText.text = mouseSensSlider.value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public void HandleMove()
@@ -174,12 +206,19 @@ public class Player : MonoBehaviour
                 
                 if (playerSlots[i].itemData == null) continue;
 
-                GameObject newHandObj = Instantiate(playerSlots[i].itemData.prefab, dropObjSpawn.transform.position, dropObjSpawn.transform.rotation);
+                ItemData item = playerSlots[i].itemData;
+                Slot itemSlot = playerSlots[i].GetComponent<Slot>();
 
-                newHandObj.GetComponent<TakeItem>().stock = playerSlots[i].GetComponent<Slot>().stock;
+                GameObject newHandObj = Instantiate(item.prefab, dropObjSpawn.transform.position, dropObjSpawn.transform.rotation);
+
+                newHandObj.GetComponent<TakeItem>().stock = 1;
+                itemSlot.stock--;
+                itemSlot.stockText.text = itemSlot.stock.ToString();
+
                 newHandObj.GetComponent<Rigidbody>().AddForce(dropObjSpawn.transform.forward * dropForce);
 
-                playerSlots[i].ClearItem();
+                if (itemSlot.stock <= 0) playerSlots[i].ClearItem();
+
                 break;
             }
         }

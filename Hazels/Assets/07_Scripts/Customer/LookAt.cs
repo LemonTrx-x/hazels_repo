@@ -9,12 +9,12 @@ public class LookAt : MonoBehaviour
         if (obj == null)
         {
             GameObject objFound = GameObject.Find("Player");
-            obj = objFound.transform;
+            if (objFound != null) obj = objFound.transform;
         }
     }
 
     void Update()
     {
-        transform.GetComponent<Transform>().transform.LookAt(obj);
+        if (obj != null) transform.LookAt(obj);
     }
 }

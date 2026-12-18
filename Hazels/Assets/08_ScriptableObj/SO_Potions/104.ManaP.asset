@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: Bibidi Babidi Bu!
   recipe: {fileID: 11400000, guid: 73940bfe68cdf7a44898a1c3559ed3a0, type: 2}
   price: 0
+  time: 60

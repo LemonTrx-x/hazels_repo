@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Minigame4 : MonoBehaviour
 {
     public InteractMinigame interactMinigame;
+    public AudioSource source;
 
     [Header("Minigame")]
     [Tooltip("< 50% progress")]
@@ -19,15 +21,25 @@ public class Minigame4 : MonoBehaviour
 
     public Transform handInitialPos;
     private Quaternion handInitialRot;
+    public Transform handFinalPos;
+    public bool dropHand;
+    public bool returnHand;
+    public bool handMoving;
+    public float speed = 10f;
 
     public Transform handNewPos;
     private Quaternion handNewRot = Quaternion.Euler(270, 0, 90);
 
-    public bool goToNew = false;
-    public bool goToOld = false;
+    public bool goToNew;
+    public bool goToOld;
 
     public float moveTime = 1f;
-    
+
+    [Header("References")]
+    public Transform objSpawn;
+    public GameObject objToSpawn;
+    public List<Slot> slots = new List<Slot>();
+
     void Start()
     {
         handInitialPos.position = hand.transform.position;
@@ -39,12 +51,14 @@ public class Minigame4 : MonoBehaviour
         if (Minigames.Instance.currentMinigame == interactMinigame.newCurrentMinigame && hand != null)
         {
             ChangeHandPos();
+            DropHand();
 
             if (GameManager.Instance.inMinigame)
             {
                 GetComponentInParent<Collider>().enabled = false;
 
                 LowProgress();
+                SpawnObj();
             }
 
             else
@@ -61,9 +75,9 @@ public class Minigame4 : MonoBehaviour
             hand.transform.position = Vector3.Lerp(hand.transform.position, handNewPos.position, moveTime * Time.deltaTime);
             handFBX.transform.rotation = Quaternion.Lerp(handFBX.transform.rotation, handNewRot, moveTime * Time.deltaTime);
 
-            if (Vector3.Distance(hand.transform.position, handNewPos.transform.position) < 0.001f)
+            if (Vector3.Distance(hand.transform.position, handNewPos.position) < 0.001f)
             {
-                hand.transform.position = handNewPos.transform.position;
+                hand.transform.position = handNewPos.position;
                 handFBX.transform.localRotation = handNewRot;
                 goToNew = false;
             }
@@ -92,8 +106,68 @@ public class Minigame4 : MonoBehaviour
             GameManager.Instance.inMinigame &&
             Minigames.Instance.currentMinigame == interactMinigame.newCurrentMinigame)
         {
-            Minigames.Instance.progress += interactMinigame.newProgressAmount;
-            Debug.Log("Smashed");
+            if (handMoving) return;
+
+            dropHand = true;
+        }
+    }
+
+    public void DropHand()
+    {
+        if (dropHand)
+        {
+            handMoving = true;
+            
+            hand.transform.position = Vector3.Lerp(hand.transform.position, handFinalPos.position, speed * Time.deltaTime);
+
+            if (Vector3.Distance(hand.transform.position, handFinalPos.position) < 0.001f)
+            {
+                hand.transform.position = handFinalPos.position;
+                Minigames.Instance.progress += interactMinigame.newProgressAmount;
+                dropHand = false;
+                returnHand = true;
+                handMoving = false;
+            }
+        }
+
+        if (returnHand)
+        {
+            handMoving = true;
+
+            hand.transform.position = Vector3.Lerp(hand.transform.position, handNewPos.position, speed * Time.deltaTime);
+
+            if (Vector3.Distance(hand.transform.position, handNewPos.position) < 0.001f)
+            {
+                hand.transform.position = handNewPos.position;
+                AudioManager.Instance.PlaySFX(17, source); //MortarHand
+                returnHand = false;
+                handMoving = false;
+            }
+        }
+    }
+
+    public void SpawnObj()
+    {
+        if (objToSpawn != null) return;
+
+        slots.Clear();
+        slots.AddRange(Minigames.Instance.chestSlots);
+
+        //Needs fix. Spawns the previous item. Might be due to for loop
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i].itemData != null)
+            {
+                GameObject newObj = Instantiate(slots[i].itemData.prefab, objSpawn.position, objSpawn.rotation);
+                objToSpawn = newObj;
+
+                newObj.transform.localScale /= 4; //Temporary
+
+                //Might need to change the GetComponent to GetComponentInChildren because of how we will implemenet the art in-engine
+                newObj.GetComponent<TakeItem>().enabled = false;
+                newObj.GetComponent<Outline>().enabled = false;
+                newObj.tag = "CanSmash";
+            }
         }
     }
 

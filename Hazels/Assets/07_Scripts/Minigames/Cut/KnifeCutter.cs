@@ -1,6 +1,8 @@
 using UnityEngine;
 
 /// <summary>
+/// Help from CLAUDE
+/// 
 /// Casts a ray along the knife (transform.up). If it hits an object with the cut tag,
 /// the object's mesh is sliced at that point, the hole is filled and the cut piece
 /// gets a Rigidbody and a MeshCollider.
@@ -8,6 +10,7 @@ using UnityEngine;
 public class KnifeCutter : MonoBehaviour
 {
     public Minigame2 min2;
+    public AudioSource source;
     
     [Header("Detection")]
     [Tooltip("Layers that can be cut. The knife itself must NOT be on these layers.")]
@@ -35,10 +38,7 @@ public class KnifeCutter : MonoBehaviour
         Debug.DrawRay(transform.position, transform.up * rayDistance, Color.red);
         Debug.DrawRay(transform.position, transform.TransformDirection(localCutNormal).normalized * 0.2f, Color.blue);
 
-        if (cut)
-        {
-            TryCut();
-        }
+        if (cut) TryCut();
     }
 
     public bool TryCut()
@@ -46,22 +46,32 @@ public class KnifeCutter : MonoBehaviour
         if (!Physics.Raycast(transform.position, transform.up, out RaycastHit hit, rayDistance, cuttableLayers, QueryTriggerInteraction.Ignore)) return false;
 
         GameObject target = hit.collider.gameObject;
-        if (!target.CompareTag(cutTag)) return false;
+        if (!target.CompareTag(cutTag))
+        {
+            cut = false;
+            return false;
+        }
 
         Vector3 planeNormal = transform.TransformDirection(localCutNormal).normalized;
 
         GameObject piece = MeshSlicer.Slice(target, hit.point, planeNormal, capMaterial);
         min2.slicesList.Add(piece);
-        if (piece == null) return false;
+        if (piece == null)
+        {
+            cut = false;
+            return false;
+        }
 
         Rigidbody rb = piece.AddComponent<Rigidbody>();
         rb.mass = pieceMass;
 
-        // Push the piece away from the part that stayed
+        //Push the piece away from the part that stayed
         Vector3 fromKept = piece.GetComponent<Renderer>().bounds.center - target.GetComponent<Renderer>().bounds.center;
         Vector3 away = Vector3.Dot(fromKept, planeNormal) >= 0f ? planeNormal : -planeNormal;
         rb.AddForce(away * separationForce, ForceMode.Impulse);
 
+        Minigames.Instance.progress += min2.interactMinigame.newProgressAmount;
+        AudioManager.Instance.PlaySFX(15, source); //KnifeDrop
         cut = false;
         return true;
     }

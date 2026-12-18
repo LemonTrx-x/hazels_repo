@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: STEROIDS
   recipe: {fileID: 11400000, guid: b57d135d1df855343939ece13794e3b0, type: 2}
   price: 0
+  time: 60

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -4882281471115851926}
   - component: {fileID: 1078949512230069475}
   - component: {fileID: -799704290777051993}
+  - component: {fileID: 3618165069904991601}
   m_Layer: 0
   m_Name: PF_Merchant
   m_TagString: Obj
@@ -48,12 +49,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 599f424a92e00404985a6477785a8b67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Merchant
+  source: {fileID: 3618165069904991601}
+  instCustomer: {fileID: 0}
   midPosition: {fileID: 0}
   endPosition: {fileID: 0}
   speed: 3
   goToMid: 0
   finished: 0
+  merchantInventory: {fileID: 0}
+  priceText: {fileID: 0}
+  amountText: {fileID: 0}
   price: 20
+  amount: 0
+  item: {fileID: 0}
+  itemsOffered: 0
+  spawnedItem: 0
+  objSpawn: {fileID: 0}
+  itemForce: 50
   itemDataBase: {fileID: 11400000, guid: adca0308a15059645932df533dd17684, type: 2}
 --- !u!114 &-4882281471115851926
 MonoBehaviour:
@@ -87,9 +99,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 2.262554
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1.0677196, z: 0}
 --- !u!54 &-799704290777051993
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -117,6 +129,103 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 84
   m_CollisionDetection: 0
+--- !u!82 &3618165069904991601
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597416547028590447}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 4706655035198773318, guid: 519864c10b4e59a409b075789aa50d31, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8804223014686046347
 GameObject:
   m_ObjectHideFlags: 0
@@ -144,7 +253,7 @@ Transform:
   m_GameObject: {fileID: 8804223014686046347}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1.059, z: 0}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 1
   m_Children: []

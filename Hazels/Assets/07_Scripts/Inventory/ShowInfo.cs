@@ -14,6 +14,8 @@ public class ShowInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         InstantiateObj btnItemData = this.GetComponent<InstantiateObj>();
 
+        if (!btnItemData.unlock) return;
+        
         extraInfo.nameText.text = btnItemData.item.itemName;
         extraInfo.infoText.text = btnItemData.item.info;
         

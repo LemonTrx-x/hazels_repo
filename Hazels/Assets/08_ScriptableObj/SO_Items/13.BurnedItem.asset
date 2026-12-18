@@ -25,3 +25,4 @@ MonoBehaviour:
   frase: ...You are bad at cooking, aren't ya?
   recipe: {fileID: 0}
   price: 666
+  time: 0

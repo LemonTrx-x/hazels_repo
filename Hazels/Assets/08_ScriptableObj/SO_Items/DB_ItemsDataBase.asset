@@ -21,8 +21,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 01fc16113075be54082ae57fbb0fb5b3, type: 2}
   - {fileID: 11400000, guid: 2d8fcbc9c0866e34ab9cdc5da2dc75f8, type: 2}
   - {fileID: 11400000, guid: 8a72c8cfd4c979a41ae4207454ce754c, type: 2}
-  - {fileID: 11400000, guid: 6f9e428384c71154393ff31b49f5ccd0, type: 2}
-  - {fileID: 11400000, guid: 4193e00670da3a94690ef83634973977, type: 2}
   - {fileID: 11400000, guid: 95239539993de1748892963791426fec, type: 2}
   - {fileID: 11400000, guid: d14bfbadf522bd74096d03a39d7ce12f, type: 2}
   - {fileID: 11400000, guid: 58f7a4f347103ab46b85414aded77974, type: 2}
@@ -30,5 +28,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1aee9e1b1af21424eb7269e221781e79, type: 2}
   - {fileID: 11400000, guid: 3b07f25884bd9324183187d514d0f0e7, type: 2}
   - {fileID: 11400000, guid: 8098225a643f60b42ac92fc19fdae800, type: 2}
-  - {fileID: 11400000, guid: 161e37c55fb180e4087f0739cea11e25, type: 2}
-  - {fileID: 11400000, guid: b89e1e2ca6a668a4b888df89eb8f3e45, type: 2}

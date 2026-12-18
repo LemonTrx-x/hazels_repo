@@ -7,6 +7,7 @@ public class Minigame1 : MonoBehaviour
     
     [Header("Stick")]
     public Transform stickParent;
+    public GameObject outline;
     public bool dragActive;
     public float rotationSpeed = 15f; //Smooth speed
 
@@ -23,11 +24,28 @@ public class Minigame1 : MonoBehaviour
     {
         mainCamera = Camera.main;
         progressAmount = interactMinigame.newProgressAmount;
+
+        outline.SetActive(false);
     }
 
     void Update()
     {
         ControllerMove();
+    }
+
+    void OnMouseEnter()
+    {
+        if (!GameManager.Instance.inMinigame) return;
+        if (dragActive) return;
+
+        outline.SetActive(true);
+    }
+
+    void OnMouseExit()
+    {
+        if (!GameManager.Instance.inMinigame) return;
+
+        outline.SetActive(false);
     }
 
     void OnMouseDown()
@@ -37,6 +55,7 @@ public class Minigame1 : MonoBehaviour
             Minigames.Instance.currentMinigame == interactMinigame.newCurrentMinigame)
         {
             dragActive = true;
+            outline.SetActive(false);
 
             //Create a horizontal plane that passes through the position of stickParent
             rotationPlane = new Plane(Vector3.up, stickParent.position);
