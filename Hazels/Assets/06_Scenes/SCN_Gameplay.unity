@@ -605,7 +605,7 @@ MonoBehaviour:
   rep: 0
   useStartRep: 1
   maxRep: 100
-  startRep: 0.5
+  startRep: 50
   repFill: {fileID: 403888181}
   coins: 0
   startCoins: 0

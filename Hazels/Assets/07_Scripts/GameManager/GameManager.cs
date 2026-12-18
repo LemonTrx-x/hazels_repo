@@ -52,8 +52,8 @@ public class GameManager : MonoBehaviour
 
     public float rep;
     public bool useStartRep;
-    public float maxRep = 1;
-    public float startRep = 0.5f;
+    public float maxRep = 100f;
+    public float startRep = 50f;
     public Image repFill;
 
     public float coins;
