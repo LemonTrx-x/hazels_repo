@@ -93,7 +93,6 @@ public class Minigames : MonoBehaviour
         CheckTimer();
 
         HandlePlayerInMinigame();
-        HandleVisualElements();
     }
 
     public void HandlePlayerInMinigame()
@@ -162,6 +161,7 @@ public class Minigames : MonoBehaviour
 
             GameManager.Instance.inMinigame = true;
             UIManager.Instance.HandlePlayerUI();
+            HandleVisualElements();
         }
 
         ToDoList.Instance.stepGuide.enabled = false;
@@ -193,15 +193,14 @@ public class Minigames : MonoBehaviour
             timerSliderObj.SetActive(false);
 
             if (potionMade) CookMaterials();
-
             else GiveBurnedItem();
 
             GameManager.Instance.inMinigame = false;
-
             UIManager.Instance.HandlePlayerUI();
-
-            ToDoList.Instance.stepGuide.enabled = true;
+            HandleVisualElements();
         }
+
+        ToDoList.Instance.stepGuide.enabled = true;
     }
 
     public void CheckProgress()

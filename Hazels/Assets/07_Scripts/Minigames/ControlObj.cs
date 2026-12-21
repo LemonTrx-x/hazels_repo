@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class ControlObj : MonoBehaviour
@@ -11,9 +12,13 @@ public class ControlObj : MonoBehaviour
 
     [Header("Rotate")]
     public bool rotate;
+    public float speedX;
+    public float speedY;
+    public float speedZ;
 
     [Header("Disappear")]
-    public float disappear;
+    public bool disappear;
+    public float time;
 
     void Start()
     {
@@ -23,6 +28,8 @@ public class ControlObj : MonoBehaviour
     void Update()
     {
         OnLevitateObj();
+        OnRotateObject();
+        OnDisappearObj();
     }
 
     void OnLevitateObj()
@@ -34,5 +41,28 @@ public class ControlObj : MonoBehaviour
 
         float offsetY = Mathf.Sin(timer * speed) * amplitude;
         transform.localPosition = startLocalPos + new Vector3(0f, offsetY, 0f);
+    }
+
+    void OnRotateObject()
+    {
+        if (!rotate) return;
+
+        transform.Rotate(Vector3.right * speedX * Time.deltaTime);
+        transform.Rotate(Vector3.up * speedY * Time.deltaTime);
+        transform.Rotate(Vector3.forward * speedZ * Time.deltaTime);
+    }
+
+    void OnDisappearObj()
+    {
+        if (!disappear) return;
+
+        StartCoroutine(DisappearObj());
+    }
+
+    IEnumerator DisappearObj()
+    {
+        yield return new WaitForSeconds(time);
+
+        gameObject.SetActive(false);
     }
 }
