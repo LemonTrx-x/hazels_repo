@@ -10624,7 +10624,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1.1700001, y: 0.16666667}
   m_AnchorMax: {x: 1.2950001, y: 0.8333334}
-  m_AnchoredPosition: {x: -0.40026855, y: -0.0000019073486}
+  m_AnchoredPosition: {x: -0.40026855, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &418119043
@@ -13353,7 +13353,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1.0224984, y: 0.18}
   m_AnchorMax: {x: 1.1474984, y: 0.8333334}
-  m_AnchoredPosition: {x: 0.1000061, y: -0.5}
+  m_AnchoredPosition: {x: 0.099975586, y: -0.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &540818900
@@ -32028,7 +32028,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1.0224984, y: 0.18}
   m_AnchorMax: {x: 1.1474984, y: 0.8333334}
-  m_AnchoredPosition: {x: 0.099731445, y: -0.5000019}
+  m_AnchoredPosition: {x: 0.099731445, y: -0.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1238523126
@@ -34326,7 +34326,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinInfo
   minName: Smash
   minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
-  minDes: You move hand
+  minDes: Dust is all that remains, and all you want. Smash SPACE or A multiple times
+    and make those materials suffer- I mean, turn into dust... yeah...
 --- !u!1 &1353282519 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6507901977716847365, guid: 5d1f7f2f388a75b4696fdd6a59230606, type: 3}
@@ -34592,7 +34593,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinInfo
   minName: Cauldron
   minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
-  minDes: You move stick
+  minDes: The one and only, were all ends. THE MINIGAME. Drag the wood spoon using
+    MOUSE or LEFT STICK and prepare the ultimate potion.
 --- !u!1001 &1374501948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39312,7 +39314,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinInfo
   minName: Cut
   minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
-  minDes: You move knife
+  minDes: Cut the materials to prepare as much potions as you need! Move the knife
+    with MOUSE or LEFT STICK and chop with SPACE or A.
 --- !u!1 &1513349378
 GameObject:
   m_ObjectHideFlags: 0
@@ -41959,7 +41962,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1.0224984, y: 0.18}
   m_AnchorMax: {x: 1.1474984, y: 0.8333334}
-  m_AnchoredPosition: {x: 0.1000061, y: -0.5}
+  m_AnchoredPosition: {x: 0.099975586, y: -0.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1611081022
@@ -42781,7 +42784,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1.0224984, y: 0.18}
   m_AnchorMax: {x: 1.1474984, y: 0.8333334}
-  m_AnchoredPosition: {x: 0.1000061, y: -0.5}
+  m_AnchoredPosition: {x: 0.099975586, y: -0.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1637953536
