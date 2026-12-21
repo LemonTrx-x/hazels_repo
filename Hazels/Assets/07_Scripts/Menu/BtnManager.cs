@@ -444,24 +444,21 @@ public class BtnManager : MonoBehaviour
 
         if (fade == null) return;
 
-        if (GameManager.Instance.dayInGame < 3)
+        GameManager.Instance.AddOrderItems();
+        GameManager.Instance.dayInGame++;
+
+        saveData.customersServed = 0;
+        GameManager.Instance.FillSaveData();
+        /*
+        foreach (SaveData.Customers customer in saveData.customers)
         {
-            GameManager.Instance.AddOrderItems();
-            GameManager.Instance.dayInGame++;
-
-            saveData.customersServed = 0;
-            GameManager.Instance.FillSaveData();
-            /*
-            foreach (SaveData.Customers customer in saveData.customers)
-            {
-                customer.released = false;
-            }
-            */
-
-            saveData.useThisData = true;
-
-            fade.GoToScene(2); //Gameplay
+            customer.released = false;
         }
+        */
+
+        saveData.useThisData = true;
+
+        if (GameManager.Instance.dayInGame < 3) fade.GoToScene(2); //Gameplay
 
         else fade.GoToScene(3); //EndScene
     }
