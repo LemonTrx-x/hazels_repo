@@ -248,7 +248,7 @@ public class Minigames : MonoBehaviour
 
             burned.GetComponent<Rigidbody>().useGravity = false;
             burned.GetComponent<Rigidbody>().isKinematic = true;
-            burned.GetComponent<LevitateObj>().levitate = true;
+            burned.GetComponent<ControlObj>().levitate = true;
 
             AudioManager.Instance.PlaySFX(7); //PUFF
         }
@@ -282,7 +282,7 @@ public class Minigames : MonoBehaviour
                     newStage.GetComponent<TakeItem>().stock = chestSlots[i].stock;
                     newStage.GetComponent<Rigidbody>().useGravity = false;
                     newStage.GetComponent<Rigidbody>().isKinematic = true;
-                    newStage.GetComponent<LevitateObj>().levitate = true;
+                    newStage.GetComponent<ControlObj>().levitate = true;
 
                     AudioManager.Instance.PlaySFX(7); //PUFF
 
@@ -328,7 +328,7 @@ public class Minigames : MonoBehaviour
 
                 newPotion.GetComponent<Rigidbody>().useGravity = false;
                 newPotion.GetComponent<Rigidbody>().isKinematic = true;
-                newPotion.GetComponent<LevitateObj>().levitate = true;
+                newPotion.GetComponent<ControlObj>().levitate = true;
 
                 AudioManager.Instance.PlaySFX(7); //PUFF
 

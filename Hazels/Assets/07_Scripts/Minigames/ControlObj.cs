@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LevitateObj : MonoBehaviour
+public class ControlObj : MonoBehaviour
 {
     [Header("Levitate")]
     public bool levitate;
