@@ -34593,7 +34593,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinInfo
   minName: Cauldron
   minSprite: {fileID: 159920654, guid: e6b0fb6a4c5c117448fb7d4084359b9f, type: 3}
-  minDes: The one and only, were all ends. THE MINIGAME. Drag the wood spoon using
+  minDes: The one and only, where all ends. THE MINIGAME. Drag the wood spoon using
     MOUSE or LEFT STICK and prepare the ultimate potion.
 --- !u!1001 &1374501948
 PrefabInstance:
@@ -44899,8 +44899,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 36
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 8
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1

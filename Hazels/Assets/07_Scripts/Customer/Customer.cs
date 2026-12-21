@@ -347,6 +347,10 @@ public class Customer : MonoBehaviour
 
         if (other.gameObject.CompareTag("Obj"))
         {
+            TakeItem takeItem = other.gameObject.GetComponent<TakeItem>();
+
+            if (takeItem == null) return;
+            
             SuperBadFinish(objThrowLines);
         }
     }
