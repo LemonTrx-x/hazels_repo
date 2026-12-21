@@ -2291,9 +2291,9 @@ MonoBehaviour:
   time: 0
   maxTime: 30
   customerLines:
-  - Good morning.
-  - Here is my order.
-  - My back hurts so much. I need to slow down a bit at the construction site.
+  - Hi!
+  - Here is my order!
+  - Hurry up please! I have lots of letters to deliver today!
   goodLines:
   - Thanks for the potion!
   badLines:
