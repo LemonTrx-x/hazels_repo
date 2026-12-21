@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class InteractMinigame : InteractiveObj
 {
@@ -8,14 +9,27 @@ public class InteractMinigame : InteractiveObj
     public int newCurrentMinigame;
     public float newProgressAmount;
     public float newMaxProgress;
+    public List<GameObject> newVisualElements = new List<GameObject>();
 
     public override void Interact()
     {
-        Minigames.Instance.newCameraParent = newParent;
-        Minigames.Instance.objSpawn = newCookedObjSpawn;
-        Minigames.Instance.currentMinigame = newCurrentMinigame;
-        Minigames.Instance.maxProgress = newMaxProgress;
-        Minigames.Instance.progressSlider.maxValue = newMaxProgress;
+        if (newParent != null) Minigames.Instance.newCameraParent = newParent;
+
+        if (newCookedObjSpawn != null) Minigames.Instance.objSpawn = newCookedObjSpawn;
+
+        if (newCurrentMinigame >= 0) Minigames.Instance.currentMinigame = newCurrentMinigame;
+
+        if (newMaxProgress >= 0)
+        {
+            Minigames.Instance.maxProgress = newMaxProgress;
+            Minigames.Instance.progressSlider.maxValue = newMaxProgress;
+        }
+
+        Minigames.Instance.visualElements.Clear();
+        if (newVisualElements != null && newVisualElements.Count > 0)
+        {
+            Minigames.Instance.visualElements.AddRange(newVisualElements);
+        }
 
         if (chestUI != null)
         {

@@ -52,6 +52,9 @@ public class Minigames : MonoBehaviour
 
     public ItemData burnedItem;
 
+    [Header("Minigames UI")]
+    public List<GameObject> visualElements = new List<GameObject>();
+
     void Awake()
     {
         if (Instance == null)
@@ -90,6 +93,7 @@ public class Minigames : MonoBehaviour
         CheckTimer();
 
         HandlePlayerInMinigame();
+        HandleVisualElements();
     }
 
     public void HandlePlayerInMinigame()
@@ -110,6 +114,24 @@ public class Minigames : MonoBehaviour
                 {
                     handList[i].handObj.GetComponentInChildren<MeshRenderer>().enabled = true;
                 }
+            }
+        }
+    }
+
+    public void HandleVisualElements()
+    {
+        if (visualElements == null || visualElements.Count <= 0) return;
+        
+        for (int i = 0; i < visualElements.Count; i++)
+        {
+            if (GameManager.Instance.inMinigame)
+            {
+                visualElements[i].gameObject.SetActive(true);
+            }
+
+            else
+            {
+                visualElements[i].gameObject.SetActive(false);
             }
         }
     }

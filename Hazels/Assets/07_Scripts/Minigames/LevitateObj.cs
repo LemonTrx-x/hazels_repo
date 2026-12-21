@@ -9,6 +9,12 @@ public class LevitateObj : MonoBehaviour
     private Vector3 startLocalPos;
     float timer;
 
+    [Header("Rotate")]
+    public bool rotate;
+
+    [Header("Disappear")]
+    public float disappear;
+
     void Start()
     {
         startLocalPos = transform.localPosition;
