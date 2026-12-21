@@ -37,21 +37,21 @@ public class Endings : MonoBehaviour
     {
         if (endImage == null) return;
 
-        if (saveData.score >= maxScore * 0.85f)
+        if (saveData.score >= maxScore * 0.8f)
         {
             if (end3 == null) endImage.color = color3;
             
             else endImage.sprite = end3; //Super Good
         }
 
-        else if (saveData.score >= maxScore * 0.5)
+        else if (saveData.score >= maxScore * 0.5f)
         {
             if (end1 == null) endImage.color = color1;
             
             else endImage.sprite = end1; //Good
         }
 
-        else if (saveData.score >= maxScore * 0.25)
+        else if (saveData.score >= maxScore * 0.25f)
         {
             if (end2 == null) endImage.color = color2;
             
