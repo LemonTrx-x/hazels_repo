@@ -232,7 +232,8 @@ MonoBehaviour:
   - '*GASP* How do you dare!?'
   givenNoPotions:
   - Nothing? Really?
-  givenPartOfOrder: []
+  givenPartOfOrder:
+  - Thank you, I guess...
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &2497409751239044553
