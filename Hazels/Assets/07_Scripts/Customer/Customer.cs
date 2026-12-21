@@ -15,9 +15,9 @@ public class Customer : MonoBehaviour
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
 
-    public int orderCoins = 0;
-    public int orderExtra = 5;
-    public int orderScore;
+    public float orderCoins = 0f;
+    public float orderExtra = 5f;
+    public float orderScore;
 
     public float repAmount;
     float repToGive;
