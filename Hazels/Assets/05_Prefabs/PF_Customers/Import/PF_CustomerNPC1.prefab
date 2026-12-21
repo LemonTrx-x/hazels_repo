@@ -2273,7 +2273,7 @@ MonoBehaviour:
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
-  orderExtra: 5
+  orderExtra: 10
   orderScore: 100
   repAmount: 10
   isBoss: 0

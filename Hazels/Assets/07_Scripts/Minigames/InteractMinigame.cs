@@ -37,6 +37,8 @@ public class InteractMinigame : InteractiveObj
             Minigames.Instance.chestSlots.Clear();
             Minigames.Instance.chestSlots.AddRange(chestUI.GetComponentsInChildren<Slot>());
 
+            int hasMat = 0;
+
             //Checks if all the items can be cooked in the minigame
             foreach (Slot slot in Minigames.Instance.chestSlots)
             {
@@ -51,9 +53,11 @@ public class InteractMinigame : InteractiveObj
                     Minigames.Instance.dialogueScript.StartDialogue();
                     return;
                 }
+
+                hasMat++;
             }
 
-            Minigames.Instance.StartMinigame();
+            if (hasMat > 0) Minigames.Instance.StartMinigame();
         }
     }
 }

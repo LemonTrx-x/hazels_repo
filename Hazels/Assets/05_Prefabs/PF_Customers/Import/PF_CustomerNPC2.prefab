@@ -155,7 +155,7 @@ GameObject:
   - component: {fileID: 6020855036891737518}
   - component: {fileID: 6736738549094785814}
   - component: {fileID: 2497409751239044553}
-  - component: {fileID: 7628675005067366465}
+  - component: {fileID: 4079338862274843815}
   - component: {fileID: 4726782605738231587}
   - component: {fileID: -2813756036028853682}
   m_Layer: 0
@@ -251,8 +251,8 @@ MonoBehaviour:
   cSource: {fileID: 0}
   dialogueParent: {fileID: 0}
   dialogueScript: {fileID: 0}
---- !u!136 &7628675005067366465
-CapsuleCollider:
+--- !u!65 &4079338862274843815
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -269,11 +269,9 @@ CapsuleCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.0835698
-  m_Height: 2.9165833
-  m_Direction: 1
-  m_Center: {x: -0.16104698, y: 1.5507132, z: 0}
+  serializedVersion: 3
+  m_Size: {x: 2.8988197, y: 2.9455118, z: 0.60330963}
+  m_Center: {x: -0.28015363, y: 1.5097172, z: 0.011569262}
 --- !u!54 &4726782605738231587
 Rigidbody:
   m_ObjectHideFlags: 0
