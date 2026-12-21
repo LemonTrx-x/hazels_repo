@@ -24471,7 +24471,7 @@ MonoBehaviour:
     released: 0
   customerTimerParent: {fileID: 742761829}
   customerTimerFill: {fileID: 901741814}
-  customersLeft: 3
+  customersLeft: 1
   customersDay1: 1
   customersDay2: 2
   customersDay3: 3
@@ -51866,7 +51866,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 973448600}
         m_TargetAssemblyTypeName: InstantiateCustomer, Assembly-CSharp
         m_MethodName: OnSpawnMerchantItem
         m_Mode: 1
