@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -452,10 +451,12 @@ public class BtnManager : MonoBehaviour
 
             saveData.customersServed = 0;
             GameManager.Instance.FillSaveData();
+            /*
             foreach (SaveData.Customers customer in saveData.customers)
             {
                 customer.released = false;
             }
+            */
 
             saveData.useThisData = true;
 

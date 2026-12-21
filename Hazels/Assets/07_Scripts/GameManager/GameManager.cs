@@ -111,6 +111,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        /*
         if (instCustomer != null)
         {
             //Add customers to SaveData
@@ -124,6 +125,7 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+        */
 
         UseItemsSavedStock();
 
@@ -234,6 +236,7 @@ public class GameManager : MonoBehaviour
                 }
             }
 
+            /*
             //Check if customers have been released
             foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
             {
@@ -241,6 +244,7 @@ public class GameManager : MonoBehaviour
 
                 if (customerSaved != null) customerSaved.released = customer.released;
             }
+            */
         }
     }
 
@@ -325,6 +329,7 @@ public class GameManager : MonoBehaviour
 
     public void UseCustomersSaved()
     {
+        /*
         if (saveData.useThisData)
         {
             if (saveData.customersServed > 0) instCustomer.customersLeft -= saveData.customersServed;
@@ -344,6 +349,9 @@ public class GameManager : MonoBehaviour
         {
             customerCanSpawn = true;
         }
+        */
+
+        customerCanSpawn = true;
     }
 
     public void AddOrderItems()

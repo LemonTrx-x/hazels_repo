@@ -75,7 +75,6 @@ public class InstantiateCustomer : MonoBehaviour
             if (!merchantReleased && customersLeft > 1)
             {
                 chance = Random.value;
-                GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
 
                 bool isMerchant = chance <= (specialChance / 100);
 
@@ -91,7 +90,9 @@ public class InstantiateCustomer : MonoBehaviour
                     }
                 }
 
-                OnInstantiateCustomer(prefabToUse);
+                GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
+
+                if (prefabToUse != null) OnInstantiateCustomer(prefabToUse); //Error (null???)
             }
 
             else

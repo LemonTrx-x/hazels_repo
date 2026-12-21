@@ -34,6 +34,7 @@ public class InteractMinigame : InteractiveObj
         if (chestUI != null)
         {
             //Add the chestUI slots to chestSlots
+            Minigames.Instance.chestSlots.Clear();
             Minigames.Instance.chestSlots.AddRange(chestUI.GetComponentsInChildren<Slot>());
 
             //Checks if all the items can be cooked in the minigame
