@@ -1091,16 +1091,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f20b933a076269e43860a3109b32a701, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BtnManager
+  fade: {fileID: 0}
+  saveData: {fileID: 0}
+  rankingPanel: {fileID: 0}
+  pointsText: {fileID: 0}
+  repText: {fileID: 0}
+  rankText: {fileID: 0}
+  playerPanel: {fileID: 0}
+  toDoList: {fileID: 0}
+  customersLeft: {fileID: 0}
   optionsPanel: {fileID: 518265844}
   settignsScroll: {fileID: 718891617}
+  surrenderPanel: {fileID: 0}
+  controlsPanel: {fileID: 0}
   bookPanel: {fileID: 893796922}
   bookInfo: {fileID: 123606871}
+  bookIcon: {fileID: 0}
   materialsPanel: {fileID: 1382642811}
+  materialsTitle: {fileID: 0}
   materialsTemplate: {fileID: 191982520}
   potionsScroll: {fileID: 1773230548}
   itemsScroll: {fileID: 167307861}
   toggle: {fileID: 1861039723}
   resDropdown: {fileID: 1234990856}
+  hotBar: {fileID: 0}
 --- !u!114 &121077505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1444,9 +1458,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: ae0205d833da2274c98cc99f8a2578ce, type: 2}
-  nameText: {fileID: 1287519253}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 536918582}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &128900372
 MonoBehaviour:
@@ -3866,6 +3884,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 182981548}
   sxfToPlay: 6
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!65 &256955242
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4261,9 +4281,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: d14bfbadf522bd74096d03a39d7ce12f, type: 2}
-  nameText: {fileID: 730328216}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 382237176}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &274468251
 MonoBehaviour:
@@ -4787,17 +4811,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80f1e0e7ddcd8fd4c8a35f78bf514ba8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateCostumer
+  customerBag: {fileID: 0}
   spawn: {fileID: 285593598}
-  customer: {fileID: 0}
-  customerPrefab: {fileID: 1597416547028590447, guid: ee093bd604111254dbb3580d76d2d5bb, type: 3}
-  merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
-  specialChance: 0
-  newMaxPotions: 1
-  customersLeft: 5
-  customersLeftText: {fileID: 1757479014}
-  hotBarPlayer: {fileID: 393987628}
   midPos: {fileID: 1956929973}
   endPos: {fileID: 1680545933}
+  customer: {fileID: 0}
+  customersPrefabs: []
+  customerTimerParent: {fileID: 0}
+  customerTimerFill: {fileID: 0}
+  customersLeft: 5
+  customersDay1: 0
+  customersDay2: 0
+  customersDay3: 0
+  customersLeftText: {fileID: 1757479014}
+  newMaxPotions: 1
+  maxPotionsDay1: 2
+  maxPotionsDay2: 3
+  maxPotionsDay3: 5
+  newOrderScore: 1000
+  newRepAmount: 10
+  merchantPrefab: {fileID: 1597416547028590447, guid: dd1dcc031b632f445b6fc5dd3c60ce31, type: 3}
+  specialChance: 0
+  newInventory: {fileID: 0}
+  newPriceText: {fileID: 0}
+  newAmountText: {fileID: 0}
+  newObjSpawn: {fileID: 0}
 --- !u!4 &330550330
 Transform:
   m_ObjectHideFlags: 0
@@ -4871,7 +4909,8 @@ MonoBehaviour:
   customer: {fileID: 0}
   currentStateType: 0
   stepGuide: {fileID: 436121400}
-  stepGuideSprite: {fileID: 1197260042}
+  target: {fileID: 0}
+  cameraPlayer: {fileID: 0}
   pos1: {fileID: 1109875263}
   pos2: {fileID: 1946234819}
   pos3: {fileID: 518944020}
@@ -4881,8 +4920,6 @@ MonoBehaviour:
   goPC: 0
   bookRead: 0
   materialsTaken: 0
-  amplitude: 0.1
-  speed: 5
 --- !u!1 &346939290
 GameObject:
   m_ObjectHideFlags: 0
@@ -7376,8 +7413,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 1935228531}
   stockText: {fileID: 1944294014}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &446860041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7557,9 +7597,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 8098225a643f60b42ac92fc19fdae800, type: 2}
-  nameText: {fileID: 821291496}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 2077830707}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &458298580
 MonoBehaviour:
@@ -7709,9 +7753,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 58f7a4f347103ab46b85414aded77974, type: 2}
-  nameText: {fileID: 570637415}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 2044237134}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &463708002
 MonoBehaviour:
@@ -8033,6 +8081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dac6b7362bba2f54696b972be08e8f1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCReturnItem
+  source: {fileID: 0}
   newItemScript: {fileID: 0}
   itemData: {fileID: 0}
   itemSprite: {fileID: 2124111747}
@@ -8396,7 +8445,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: cf07fa942d2c43844920506c2e6f0618, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1906156016075916671, guid: fc9734108f9999e429150124a6ee83c4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc9734108f9999e429150124a6ee83c4, type: 3}
@@ -8841,14 +8891,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   itemDataBase: {fileID: 11400000, guid: adca0308a15059645932df533dd17684, type: 2}
+  itemsDay1: []
+  itemsDay2: []
+  itemsDay3: []
+  recipesDay1: []
+  recipesDay2: []
+  recipesDay3: []
+  potionsDataBase: {fileID: 0}
+  potionsDay1: []
+  potionsDay2: []
+  potionsDay3: []
+  useStartStock: 0
+  loadScene: {fileID: 0}
+  saveData: {fileID: 0}
+  pc: {fileID: 0}
+  instCustomer: {fileID: 0}
   inMenu: 0
   inMinigame: 0
   inDialogue: 0
   inPC: 0
+  customerCanSpawn: 0
   dayInGame: 1
   score: 0
+  startScore: 0
+  saveScore: 0
   scoreText: {fileID: 997037230}
+  rep: 0
+  useStartRep: 0
+  maxRep: 1
+  startRep: 0.5
+  repFill: {fileID: 0}
   coins: 500
+  startCoins: 500
+  useStartCoins: 0
   coinsText: {fileID: 1861989809}
   dayText: {fileID: 1290659287}
   input: {fileID: 1066077362}
@@ -9691,7 +9766,15 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
   imageSprite: {fileID: 857566798}
   textPrice: {fileID: 1752283455}
-  amount: 0
+  itemDB: {fileID: 0}
+  coinSprite: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
+  price: 0
+  priceChange: 10
+  priceUpChance: 10
+  priceDownChance: 10
+  priceNormalChance: 80
 --- !u!222 &617316749
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10120,6 +10203,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 650929801}
   sxfToPlay: 0
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!65 &638707586
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10332,8 +10417,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 349663764}
   stockText: {fileID: 905858251}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &645942157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12181,6 +12269,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1066222669}
   sxfToPlay: 0
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!65 &754732344
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12323,6 +12413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 212719e1b36b859479cb8396d6d3ad84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PC
+  source: {fileID: 0}
   orderParent: {fileID: 1026399382}
   orderTemplate: {fileID: 473685189}
   coinsText: {fileID: 1394907870}
@@ -12342,6 +12433,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OpenUI
   newInventoryUI: {fileID: 1921133686}
   sxfToPlay: 13
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!1 &757534480
 GameObject:
   m_ObjectHideFlags: 0
@@ -12772,8 +12865,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 24671266}
   stockText: {fileID: 1185407035}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &772854274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13057,6 +13153,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   ghostIcon: {fileID: 1847202044}
+  playerPanel: {fileID: 0}
+  hotBar: {fileID: 0}
+  toDoList: {fileID: 0}
+  customersLeft: {fileID: 0}
+  repBar: {fileID: 0}
 --- !u!114 &789369278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14052,8 +14153,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 629883748}
   stockText: {fileID: 271033452}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &844030263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15779,9 +15883,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
-  nameText: {fileID: 350379049}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 831947069}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &932997072
 MonoBehaviour:
@@ -16832,6 +16940,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MaterialsCupboard
   newInventoryUI: {fileID: 561435796}
   sxfToPlay: 3
+  moveCameraPlayer: {fileID: 0}
+  newCameraParent: {fileID: 0}
 --- !u!54 &1011362842
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17209,13 +17319,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   raycast: {fileID: 145185711}
+  moveCamera: {fileID: 0}
   cameraPlayer: {fileID: 145185713}
   mainCamera: {fileID: 145185708}
   playerController: {fileID: 1066077360}
   speed: 5
+  gravity: -20
+  floorNormalY: 0.99
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  gamepadSensSlider: {fileID: 0}
+  gamepadSensText: {fileID: 0}
+  mouseSensSlider: {fileID: 0}
+  mouseSensText: {fileID: 0}
   gamepadSensitivity: 200
   mouseSensitivity: 300
+  hotBar: {fileID: 0}
   dropForce: 250
+  dropObjSpawn: {fileID: 0}
 --- !u!143 &1066077360
 CharacterController:
   m_ObjectHideFlags: 0
@@ -18171,9 +18293,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
-  nameText: {fileID: 203945535}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 289568399}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1115614436
 MonoBehaviour:
@@ -18429,9 +18555,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 01fc16113075be54082ae57fbb0fb5b3, type: 2}
-  nameText: {fileID: 299581558}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 164406182}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1126085136
 MonoBehaviour:
@@ -19081,9 +19211,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
-  nameText: {fileID: 1127331015}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 1185643124}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1161092068
 MonoBehaviour:
@@ -21685,6 +21819,67 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1001 &1295501915
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.951
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.308
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.32
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6622792
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.66227925
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.24776259
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.24776262
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cd18512d1cce8a84c86238d8d58e5398, type: 2}
+    - target: {fileID: 919132149155446097, guid: d2827da8e4ef62d488d426782773800f, type: 3}
+      propertyPath: m_Name
+      value: WallShelf
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d2827da8e4ef62d488d426782773800f, type: 3}
 --- !u!1 &1313439447
 GameObject:
   m_ObjectHideFlags: 0
@@ -22073,6 +22268,13 @@ MonoBehaviour:
   lines: []
   textSpeed: 0.01
   index: 0
+  camObj: {fileID: 0}
+  moveCamera: 0
+  camTarget: {fileID: 0}
+  yawPivot: {fileID: 0}
+  rotationSpeed: 5
+  maxUpAngle: 80
+  maxDownAngle: 80
 --- !u!1 &1334823614
 GameObject:
   m_ObjectHideFlags: 0
@@ -22703,8 +22905,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 764818604}
   stockText: {fileID: 4178997}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &1383719469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23167,8 +23372,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 1211538154}
   stockText: {fileID: 1555119300}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &1425368337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23244,6 +23452,9 @@ MonoBehaviour:
   knifeFBX: {fileID: 0}
   knifeNewPos: {fileID: 1334823614}
   knifeInitialPos: {fileID: 400793758}
+  knifeMaxDrop: {fileID: 0}
+  speed: 10
+  dropKnife: 0
   goToNew: 0
   goToOld: 0
   moveTime: 10
@@ -23334,6 +23545,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Minigame1
   interactMinigame: {fileID: 377034703}
   stickParent: {fileID: 1893401578}
+  outline: {fileID: 0}
   dragActive: 0
   rotationSpeed: 15
   degreesNeeded: 360
@@ -23447,9 +23659,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 4193e00670da3a94690ef83634973977, type: 2}
-  nameText: {fileID: 1112597860}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 394406319}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1445413606
 MonoBehaviour:
@@ -23552,6 +23768,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirtualMouseScale
   canvasRectTransform: {fileID: 789369275}
+  virtualMouseInput: {fileID: 0}
+  referenceResolution: {x: 1920, y: 1080}
+  matchWidthOrHeight: 0.5
+  baseScale: 1
 --- !u!114 &1470801153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24042,9 +24262,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: b89e1e2ca6a668a4b888df89eb8f3e45, type: 2}
-  nameText: {fileID: 1476468496}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 998471062}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1479493901
 MonoBehaviour:
@@ -26775,9 +26999,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 8a72c8cfd4c979a41ae4207454ce754c, type: 2}
-  nameText: {fileID: 548292390}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 644336902}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1703988650
 MonoBehaviour:
@@ -27980,9 +28208,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstantiateObj
   spawn: {fileID: 1225040264}
+  source: {fileID: 0}
   item: {fileID: 11400000, guid: 1aee9e1b1af21424eb7269e221781e79, type: 2}
-  nameText: {fileID: 1169135303}
+  itemIcon: {fileID: 0}
   shopStockText: {fileID: 2008389286}
+  itemDB: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
   itemForce: 250
 --- !u!114 &1782377299
 MonoBehaviour:
@@ -28748,7 +28980,15 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
   imageSprite: {fileID: 432132113}
   textPrice: {fileID: 551513348}
-  amount: 0
+  itemDB: {fileID: 0}
+  coinSprite: {fileID: 0}
+  lockIcon: {fileID: 0}
+  unlock: 0
+  price: 0
+  priceChange: 10
+  priceUpChance: 10
+  priceDownChance: 10
+  priceNormalChance: 80
 --- !u!222 &1842077082
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -29096,14 +29336,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3583fac214c56b8489b193714129465d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minigames
+  min1: {fileID: 0}
   min2: {fileID: 1432136491}
   min4: {fileID: 2081479811}
+  dialogueScript: {fileID: 0}
   player: {fileID: 1066077358}
-  playerPanel: {fileID: 69783068}
-  hotBar: {fileID: 393987628}
-  toDoList0: {fileID: 566419958}
-  toDoList1: {fileID: 1757479012}
-  toDoList2: {fileID: 1974783057}
+  noPotionLines: []
+  wrongMinigameLines: []
+  burnedItemLines: []
   moveCameraPlayerScript: {fileID: 0}
   newCameraParent: {fileID: 0}
   objSpawn: {fileID: 0}
@@ -29117,8 +29357,8 @@ MonoBehaviour:
   progressSlider: {fileID: 361415909}
   timerSliderObj: {fileID: 2046290141}
   timerSlider: {fileID: 0}
+  time: 0
   timerMaxTime: 100
-  subtractTimer: 0.1
   progress: 0
   maxProgress: 0
   currentMinigame: 0
@@ -29892,6 +30132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 212719e1b36b859479cb8396d6d3ad84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PC
+  source: {fileID: 0}
   orderParent: {fileID: 1026399382}
   orderTemplate: {fileID: 473685189}
   coinsText: {fileID: 1394907870}
@@ -32087,8 +32328,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 371591791}
   stockText: {fileID: 1822965670}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &2044522004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32651,15 +32895,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minigame4
   interactMinigame: {fileID: 2081479809}
-  divideAmount: 50
-  difficultDivideAmount: 20
+  source: {fileID: 0}
+  divideAmount1: 1
+  divideAmount2: 0.5
+  divideAmount3: 0.3
   hand: {fileID: 0}
   handFBX: {fileID: 0}
   handInitialPos: {fileID: 927879869}
+  handFinalPos: {fileID: 0}
+  dropHand: 0
+  returnHand: 0
+  handMoving: 0
+  speed: 10
   handNewPos: {fileID: 362999566}
   goToNew: 0
   goToOld: 0
   moveTime: 10
+  objSpawn: {fileID: 0}
+  objToSpawn: {fileID: 0}
+  slots: []
 --- !u!1 &2097188140
 GameObject:
   m_ObjectHideFlags: 0
@@ -32847,8 +33101,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   itemData: {fileID: 0}
   stock: 0
+  nullIcon: {fileID: 0}
   icon: {fileID: 798207694}
   stockText: {fileID: 1896480838}
+  iconColorString: '#694E32'
+  iconColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &2109976718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33262,3 +33519,4 @@ SceneRoots:
   - {fileID: 537346739}
   - {fileID: 1808517919}
   - {fileID: 1885702338}
+  - {fileID: 1295501915}
