@@ -52,8 +52,8 @@ public class GameManager : MonoBehaviour
 
     public float rep;
     public bool useStartRep;
-    public float maxRep = 1;
-    public float startRep = 0.5f;
+    public float maxRep = 100f;
+    public float startRep = 50f;
     public Image repFill;
 
     public float coins;
@@ -111,6 +111,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        /*
         if (instCustomer != null)
         {
             //Add customers to SaveData
@@ -124,6 +125,7 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+        */
 
         UseItemsSavedStock();
 
@@ -192,25 +194,19 @@ public class GameManager : MonoBehaviour
 
     public void HandlePauseUI()
     {
-        pauseMenu.SetActive(!pauseMenu.activeSelf);
+        if (pauseMenu != null) pauseMenu.SetActive(!pauseMenu.activeSelf);
     }
 
     //Add rep
     public void AddRep(float amount)
     {
-        if (rep <= maxRep)
-        {
-            rep += amount;
-        }
+        if (rep <= maxRep) rep += amount;
     }
 
     //Subtract rep
     public void SubRep(float amount)
     {
-        if (rep > 0)
-        {
-            rep -= amount;
-        }
+        if (rep > 0) rep -= amount;
     }
 
     public void FillSaveData()
@@ -240,6 +236,7 @@ public class GameManager : MonoBehaviour
                 }
             }
 
+            /*
             //Check if customers have been released
             foreach (InstantiateCustomer.CustomersPrefabs customer in instCustomer.customersPrefabs)
             {
@@ -247,6 +244,7 @@ public class GameManager : MonoBehaviour
 
                 if (customerSaved != null) customerSaved.released = customer.released;
             }
+            */
         }
     }
 
@@ -267,6 +265,8 @@ public class GameManager : MonoBehaviour
 
     public void CheckDay()
     {
+        if (itemDataBase == null || potionsDataBase == null) return;
+        
         if (dayInGame == 1)
         {
             itemDataBase.items.Clear();
@@ -329,6 +329,7 @@ public class GameManager : MonoBehaviour
 
     public void UseCustomersSaved()
     {
+        /*
         if (saveData.useThisData)
         {
             if (saveData.customersServed > 0) instCustomer.customersLeft -= saveData.customersServed;
@@ -348,6 +349,9 @@ public class GameManager : MonoBehaviour
         {
             customerCanSpawn = true;
         }
+        */
+
+        customerCanSpawn = true;
     }
 
     public void AddOrderItems()
@@ -367,6 +371,8 @@ public class GameManager : MonoBehaviour
 
     public string CalculateRank()
     {
+        if (instCustomer == null) return "X";
+        
         float totalCustomers;
 
         if (dayInGame == 1) totalCustomers = instCustomer.customersDay1;

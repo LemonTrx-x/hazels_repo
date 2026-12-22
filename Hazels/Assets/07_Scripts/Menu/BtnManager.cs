@@ -37,6 +37,11 @@ public class BtnManager : MonoBehaviour
 
     public GameObject potionsScroll;
     public GameObject itemsScroll;
+    public GameObject minigamesScroll;
+    public GameObject minInfoPanel;
+    public TextMeshProUGUI minName;
+    public Image minImage;
+    public TextMeshProUGUI minDes;
 
     [Header("Fullscreen")]
     public Toggle toggle;
@@ -134,10 +139,7 @@ public class BtnManager : MonoBehaviour
 
         resolutions = new List<Resolution>(best.Values);
 
-        if (resDropdown != null)
-        {
-            resDropdown.ClearOptions();
-        }
+        if (resDropdown != null) resDropdown.ClearOptions();
 
         List<string> options = new List<string>();
         int currentRes = 0;
@@ -217,7 +219,7 @@ public class BtnManager : MonoBehaviour
 
     public void OnBookInfoKey()
     {
-        bookInfo.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
     }
 
     public void BookInfo(Button clickedBtn)
@@ -247,6 +249,8 @@ public class BtnManager : MonoBehaviour
         EntryTemplate btnInfo = cldBtn.GetComponent<EntryTemplate>();
         BookInfo bookInfoScript = bookInfo.GetComponent<BookInfo>();
 
+        if (btnInfo == null || bookInfoScript == null) return;
+
         bookInfoScript.objName.text = btnInfo.itemData.itemName;
         bookInfoScript.objSprite.sprite = btnInfo.itemData.icon;
         bookInfoScript.objInfo.text = btnInfo.itemData.info;
@@ -256,6 +260,8 @@ public class BtnManager : MonoBehaviour
         {
             if (potionsScroll.activeSelf)
             {
+                if (materialsTitle == null || materialsTemplate == null) return;
+                
                 materialsTitle.text = "Materials: ";
                 materialsTemplate.text = "";
 
@@ -288,18 +294,69 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        potionsScroll.SetActive(true);
-        bookInfo.SetActive(false);
-        itemsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (itemsScroll != null) itemsScroll.SetActive(false);
+        if (minigamesScroll != null) minigamesScroll.SetActive(false);
+
+        if (potionsScroll != null) potionsScroll.SetActive(true);
     }
 
     public void ItemsBookBtn()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        potionsScroll.SetActive(false);
-        bookInfo.SetActive(false);
-        itemsScroll.SetActive(true);
+        if (potionsScroll != null) potionsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (minigamesScroll != null) minigamesScroll.SetActive(false);
+
+        if (itemsScroll != null) itemsScroll.SetActive(true);
+    }
+
+    public void MinigamesBookBtn()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (potionsScroll != null) potionsScroll.SetActive(false);
+        if (bookInfo != null) bookInfo.SetActive(false);
+        if (itemsScroll != null) itemsScroll.SetActive(false);
+
+        if (minigamesScroll != null) minigamesScroll.SetActive(true);
+    }
+
+    public void MinigamesInfo(Button cBtn)
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        MinInfo minInfo = cBtn.GetComponent<MinInfo>();
+
+        if (minInfo == null || minInfoPanel == null) return;
+
+        minInfoPanel.SetActive(!minInfoPanel.activeSelf);
+
+        if (minInfoPanel.activeSelf)
+        {
+            if (minName == null || minImage == null || minDes == null) return;
+            
+            if (minInfo.minName != null) minName.text = minInfo.minName;
+            if (minInfo.minSprite != null) minImage.sprite = minInfo.minSprite; minImage.preserveAspect = true;
+            if (minInfo.minDes != null) minDes.text = minInfo.minDes;
+        }
+
+        else
+        {
+            if (minName == null || minImage == null || minDes == null) return;
+
+            minName.text = "";
+            minImage.sprite = null;
+            minDes.text = "";
+        }
+    }
+
+    public void CloseMinigamesInfo()
+    {
+        AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (minInfoPanel != null) minInfoPanel.SetActive(false);
     }
 
     public void ToggleToDoList(InputAction.CallbackContext callbackContext)
@@ -313,8 +370,8 @@ public class BtnManager : MonoBehaviour
                 GameManager.Instance.isGamePaused)
                 return;
             
-            toDoList.SetActive(!toDoList.activeSelf);
-            customersLeft.SetActive(!customersLeft.activeSelf);
+            if (toDoList != null) toDoList.SetActive(!toDoList.activeSelf);
+            if (customersLeft != null) customersLeft.SetActive(!customersLeft.activeSelf);
         }
     }
 
@@ -335,9 +392,11 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(14); //BuyPC
 
-        pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-        repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-        rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
+        if (rankingPanel == null) return;
+
+        if (pointsText != null) pointsText.text = "Points: " + GameManager.Instance.score.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        if (repText != null) repText.text = "Rep: " + GameManager.Instance.rep.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
+        if (rankText != null) rankText.text = "Rank: " + GameManager.Instance.CalculateRank();
 
         GameManager.Instance.saveScore += GameManager.Instance.score;
 
@@ -347,6 +406,8 @@ public class BtnManager : MonoBehaviour
     public void NextScene(int sceneIndex)
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (fade == null) return;
 
         fade.GoToScene(sceneIndex);
     }
@@ -371,6 +432,8 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
+        if (fade == null) return;
+
         fade.GoToScene(0); //MainMenu
     }
 
@@ -379,22 +442,23 @@ public class BtnManager : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
 
-        if (GameManager.Instance.dayInGame < 3)
+        if (fade == null) return;
+
+        GameManager.Instance.AddOrderItems();
+        GameManager.Instance.dayInGame++;
+
+        saveData.customersServed = 0;
+        GameManager.Instance.FillSaveData();
+        /*
+        foreach (SaveData.Customers customer in saveData.customers)
         {
-            GameManager.Instance.AddOrderItems();
-            GameManager.Instance.dayInGame++;
-
-            saveData.customersServed = 0;
-            GameManager.Instance.FillSaveData();
-            foreach (SaveData.Customers customer in saveData.customers)
-            {
-                customer.released = false;
-            }
-
-            saveData.useThisData = true;
-
-            fade.GoToScene(2); //Gameplay
+            customer.released = false;
         }
+        */
+
+        saveData.useThisData = true;
+
+        if (GameManager.Instance.dayInGame < 3) fade.GoToScene(2); //Gameplay
 
         else fade.GoToScene(3); //EndScene
     }
@@ -402,6 +466,8 @@ public class BtnManager : MonoBehaviour
     public void Exit()
     {
         AudioManager.Instance.PlaySFX(1); //BtnClicked
+
+        if (fade == null) return;
 
         fade.CloseGame();
     }

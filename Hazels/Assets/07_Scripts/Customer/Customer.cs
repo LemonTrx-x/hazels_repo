@@ -15,9 +15,9 @@ public class Customer : MonoBehaviour
     public int maxPotions = 1;
     [HideInInspector] public string potionsNames = "";
 
-    public int orderCoins = 0;
-    public int orderExtra = 5;
-    public int orderScore;
+    public float orderCoins = 0f;
+    public float orderExtra = 5f;
+    public float orderScore;
 
     public float repAmount;
     float repToGive;
@@ -260,7 +260,10 @@ public class Customer : MonoBehaviour
         dialogueScript.lines = lines;
         dialogueScript.dialoguePanel.SetActive(true);
         dialogueScript.StartDialogue();
-        if (!GameManager.Instance.inMinigame) dialogueScript.moveCamera = true;
+        if (!(GameManager.Instance.inMinigame || 
+            GameManager.Instance.inMenu || 
+            GameManager.Instance.inPC)) 
+            dialogueScript.moveCamera = true;
     }
 
     public void OrderTimer()
@@ -344,6 +347,10 @@ public class Customer : MonoBehaviour
 
         if (other.gameObject.CompareTag("Obj"))
         {
+            TakeItem takeItem = other.gameObject.GetComponent<TakeItem>();
+
+            if (takeItem == null) return;
+            
             SuperBadFinish(objThrowLines);
         }
     }

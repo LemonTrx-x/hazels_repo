@@ -40,7 +40,7 @@ public class InstantiateCustomer : MonoBehaviour
     public int maxPotionsDay2 = 3;
     public int maxPotionsDay3 = 5;
 
-    public int newOrderScore = 1000;
+    public float newOrderScore = 1000f;
     public float newRepAmount = 10f;
 
     [Header("Merchant")]
@@ -58,7 +58,7 @@ public class InstantiateCustomer : MonoBehaviour
 
     void Start()
     {
-        customersLeftText.gameObject.SetActive(false);
+        if (customersLeftText != null) customersLeftText.gameObject.SetActive(false);
 
         CheckDay();
         GameManager.Instance.UseCustomersSaved();
@@ -68,14 +68,13 @@ public class InstantiateCustomer : MonoBehaviour
     {
         if (!GameManager.Instance.customerCanSpawn) return;
 
-        customersLeftText.text = "Customers left: " + customersLeft.ToString();
+        if (customersLeftText != null) customersLeftText.text = "Customers left: " + customersLeft.ToString();
 
         if (customer == null && customersLeft > 0)
         {
             if (!merchantReleased && customersLeft > 1)
             {
                 chance = Random.value;
-                GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
 
                 bool isMerchant = chance <= (specialChance / 100);
 
@@ -91,7 +90,9 @@ public class InstantiateCustomer : MonoBehaviour
                     }
                 }
 
-                OnInstantiateCustomer(prefabToUse);
+                GameObject prefabToUse = chance <= (specialChance / 100) ? merchantPrefab : customerPrefab;
+
+                if (prefabToUse != null) OnInstantiateCustomer(prefabToUse); //Error (null???)
             }
 
             else
@@ -219,6 +220,8 @@ public class InstantiateCustomer : MonoBehaviour
 
     public void HandleMerchantInv()
     {
+        if (merchant == null) return;
+        
         merchant.merchantInventory.SetActive(!merchant.merchantInventory.activeSelf);
 
         if (merchant.merchantInventory.activeSelf)
@@ -236,12 +239,12 @@ public class InstantiateCustomer : MonoBehaviour
     {
         if (GameManager.Instance.coins <= 0) return;
         
-        merchant.SpawnItem();
+        if (merchant != null) merchant.SpawnItem();
 
         customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        merchant.finished = true;
+        if (merchant != null) merchant.finished = true;
     }
 
     public void OnFinishMerchant()
@@ -251,6 +254,6 @@ public class InstantiateCustomer : MonoBehaviour
         customersLeft--;
         GameManager.Instance.saveData.customersServed++;
 
-        merchant.finished = true;
+        if (merchant != null) merchant.finished = true;
     }
 }

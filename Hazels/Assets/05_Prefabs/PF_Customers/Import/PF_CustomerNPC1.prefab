@@ -2273,7 +2273,7 @@ MonoBehaviour:
   maxPotions: 1
   potionsNames: 
   orderCoins: 100
-  orderExtra: 5
+  orderExtra: 10
   orderScore: 100
   repAmount: 10
   isBoss: 0
@@ -2291,17 +2291,21 @@ MonoBehaviour:
   time: 0
   maxTime: 30
   customerLines:
-  - Good morning.
-  - Here is my order.
-  - My back hurts so much. I need to slow down a bit at the construction site.
+  - Hi!
+  - Here is my order!
+  - Hurry up please! I have lots of letters to deliver today!
   goodLines:
   - Thanks for the potion!
   badLines:
   - That wasn't my order...
-  timerOffLines: []
-  objThrowLines: []
-  givenNoPotions: []
-  givenPartOfOrder: []
+  timerOffLines:
+  - Arg! You are taking TOO long!
+  objThrowLines:
+  - '*GASP* How do you dare!?'
+  givenNoPotions:
+  - Nothing? Really?
+  givenPartOfOrder:
+  - Thank you, I guess...
   bagSlots: []
   potionsToCheck: []
 --- !u!114 &1740292402310338800
