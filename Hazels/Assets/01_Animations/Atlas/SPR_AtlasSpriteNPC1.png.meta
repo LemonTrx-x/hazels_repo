@@ -114,35 +114,35 @@ TextureImporter:
       bones:
       - name: HAT
         guid: 73093cbd111d6004385fc8315992ce1f
-        position: {x: 110.10632, y: 447.63965, z: 0}
-        rotation: {x: 0, y: 0, z: -0.0029751116, w: 0.9999956}
-        length: 280.75922
+        position: {x: 396.60672, y: 428.69678, z: 0}
+        rotation: {x: 0, y: 0, z: 0.99867666, w: 0.0514287}
+        length: 317.36194
         parentId: -1
         color:
           serializedVersion: 2
           rgba: 4278190335
       - name: bone_2
         guid: 491a344c990c767418d4055c1a28927e
-        position: {x: 291.7904, y: -168.7248, z: 0}
-        rotation: {x: 0, y: -0, z: 0.9948496, w: 0.101361975}
-        length: 225.50107
+        position: {x: -19.82237, y: 150.27463, z: 0}
+        rotation: {x: 0, y: 0, z: -0.053035278, w: 0.9985927}
+        length: 225.50105
         parentId: 0
         color:
           serializedVersion: 2
           rgba: 4278255615
       - name: bone_3
         guid: 893cc9e0a1a7ea74689c78e6f3ea5ca3
-        position: {x: 225.50104, y: -0.00004776348, z: 0}
+        position: {x: 225.50102, y: -0.00005092974, z: 0}
         rotation: {x: 0, y: 0, z: 0.21619071, w: 0.9763512}
-        length: 133.77602
+        length: 133.776
         parentId: 1
         color:
           serializedVersion: 2
           rgba: 4278255360
       - name: bone_4
         guid: cc38a1d6498822044be00d721f2577c3
-        position: {x: 133.77602, y: 0.0000072737375, z: 0}
-        rotation: {x: 0, y: 0, z: 0.5169951, w: 0.8559884}
+        position: {x: 133.77602, y: 0.000013278152, z: 0}
+        rotation: {x: 0, y: 0, z: 0.516995, w: 0.85598844}
         length: 98.49895
         parentId: 2
         color:
@@ -150,8 +150,8 @@ TextureImporter:
           rgba: 4294967040
       - name: bone_5
         guid: f7f55444093e1ff4087907ecb2e53d38
-        position: {x: 230.1873, y: -207.5288, z: 0}
-        rotation: {x: 0, y: 0, z: -0.9999956, w: 0.0029750678}
+        position: {x: 37.734936, y: 194.85912, z: 0}
+        rotation: {x: 0, y: 0, z: -0.0514287, w: -0.99867666}
         length: 200.53874
         parentId: 0
         color:
@@ -159,8 +159,8 @@ TextureImporter:
           rgba: 4294901760
       - name: bone_6
         guid: d41c61fd149866341b33afc7341a95d1
-        position: {x: 302.15524, y: -225.48346, z: 0}
-        rotation: {x: 0, y: 0, z: -0.69087344, w: 0.72297573}
+        position: {x: -35.632725, y: 205.76294, z: 0}
+        rotation: {x: 0, y: 0, z: -0.75560373, w: -0.6550291}
         length: 127.1064
         parentId: 0
         color:
@@ -169,7 +169,7 @@ TextureImporter:
       - name: bone_7
         guid: 6bceb0dc157322444b771e99171548a3
         position: {x: 127.106384, y: 0.000017975739, z: 0}
-        rotation: {x: 0, y: 0, z: 0.13133521, w: 0.991338}
+        rotation: {x: 0, y: 0, z: 0.13133524, w: 0.991338}
         length: 84.040985
         parentId: 5
         color:
@@ -177,8 +177,8 @@ TextureImporter:
           rgba: 4278223103
       - name: bone_8
         guid: b5493d29c32cff748b5d6c6b447deb0d
-        position: {x: 449.1945, y: -221.26595, z: 0}
-        rotation: {x: 0, y: 0, z: -0.29968008, w: 0.9540398}
+        position: {x: -181.57349, y: 187.33218, z: 0}
+        rotation: {x: 0, y: 0, z: -0.96744055, w: -0.2530986}
         length: 69.549126
         parentId: 0
         color:
@@ -186,8 +186,8 @@ TextureImporter:
           rgba: 4278255488
       - name: bone_9
         guid: 30a1287f4d33fb2448bed802ac2008a4
-        position: {x: 485.7008, y: -177.59799, z: 0}
-        rotation: {x: 0, y: 0, z: -0.12535694, w: 0.99211174}
+        position: {x: -213.68114, y: 140.33475, z: 0}
+        rotation: {x: 0, y: 0, z: -0.99702066, w: -0.07713506}
         length: 65.666016
         parentId: 0
         color:
@@ -195,8 +195,8 @@ TextureImporter:
           rgba: 4286643968
       - name: bone_10
         guid: 4f85b2d77e413bf4da058bbd283b8c1b
-        position: {x: 487.9989, y: -2.1102805, z: 0}
-        rotation: {x: 0, y: 0, z: 0.46022683, w: 0.8878014}
+        position: {x: -198.98172, y: -34.54993, z: 0}
+        rotation: {x: 0, y: 0, z: -0.864457, w: 0.50270677}
         length: 43.127907
         parentId: 0
         color:
@@ -204,8 +204,8 @@ TextureImporter:
           rgba: 4294934528
       - name: bone_11
         guid: 505400a58092c1d4d96fc45b6c0e33cd
-        position: {x: 514.9057, y: -30.359613, z: 0}
-        rotation: {x: 0, y: 0, z: 0.2970132, w: 0.9548734}
+        position: {x: -228.49612, y: -9.038041, z: 0}
+        rotation: {x: 0, y: 0, z: -0.93935895, w: 0.3429356}
         length: 50.523197
         parentId: 0
         color:
@@ -1750,16 +1750,16 @@ TextureImporter:
       - name: bone_3
         guid: 0f63123de0357fb479caf9d5695b36e0
         position: {x: 226.06494, y: -360.4829, z: 0}
-        rotation: {x: 0, y: 0, z: -0.4703427, w: 0.8824839}
-        length: 246.56226
+        rotation: {x: 0, y: 0, z: -0.4703426, w: 0.8824839}
+        length: 246.56221
         parentId: 1
         color:
           serializedVersion: 2
           rgba: 4278255360
       - name: bone_4
         guid: f1ec188c01041214297fc0721b364c0f
-        position: {x: 246.56223, y: 0.000052816245, z: 0}
-        rotation: {x: 0, y: 0, z: 0.2519457, w: 0.96774143}
+        position: {x: 246.56221, y: -0.0000025068448, z: 0}
+        rotation: {x: 0, y: 0, z: 0.25194567, w: 0.96774143}
         length: 215.86557
         parentId: 2
         color:
@@ -1769,15 +1769,15 @@ TextureImporter:
         guid: 165974a50faa10a42ad8113455fb92a0
         position: {x: 522.3939, y: -555.9994, z: 0}
         rotation: {x: 0, y: 0, z: 0, w: 1}
-        length: 128.3075
+        length: 128.30748
         parentId: 1
         color:
           serializedVersion: 2
           rgba: 4294901760
       - name: bone_6
         guid: ef458d03524574b4ea71c307438bafd0
-        position: {x: 128.30748, y: -0.000006123073, z: 0}
-        rotation: {x: 0, y: 0, z: 0.31172726, w: 0.9501717}
+        position: {x: 128.30746, y: -0.0000061230558, z: 0}
+        rotation: {x: 0, y: 0, z: 0.31172723, w: 0.95017165}
         length: 128.9241
         parentId: 4
         color:
@@ -1786,7 +1786,7 @@ TextureImporter:
       - name: bone_7
         guid: 91f14b4e162d669419f31d70e1d71726
         position: {x: 290.2189, y: -223.01057, z: 0}
-        rotation: {x: 0, y: 0, z: -0.17212254, w: 0.9850756}
+        rotation: {x: 0, y: 0, z: -0.1721227, w: 0.98507553}
         length: 279.27194
         parentId: 1
         color:
@@ -1794,8 +1794,8 @@ TextureImporter:
           rgba: 4278223103
       - name: bone_8
         guid: 6b309c9eb9fae3249b031ce7d68288d4
-        position: {x: 279.27197, y: -0.000036642894, z: 0}
-        rotation: {x: 0, y: 0, z: 0.3008524, w: 0.9536708}
+        position: {x: 279.27203, y: 0.000047612957, z: 0}
+        rotation: {x: 0, y: 0, z: 0.30085257, w: 0.95367074}
         length: 256.4148
         parentId: 6
         color:
@@ -1804,16 +1804,16 @@ TextureImporter:
       - name: bone_9
         guid: a360e4b790f58bf4eafc084dc0596484
         position: {x: 287.16425, y: 128.30754, z: 3}
-        rotation: {x: 0, y: 0, z: 0.19723548, w: 0.98035616}
-        length: 205.38655
+        rotation: {x: 0, y: 0, z: 0.19723542, w: 0.98035616}
+        length: 205.38652
         parentId: 1
         color:
           serializedVersion: 2
           rgba: 4286643968
       - name: bone_10
         guid: 332cf4af50c3ff748a42a82651738b33
-        position: {x: 205.38654, y: -0.0000130097615, z: 3}
-        rotation: {x: 0, y: 0, z: -0.34530547, w: 0.9384904}
+        position: {x: 205.38649, y: 0.00001462931, z: 3}
+        rotation: {x: 0, y: 0, z: -0.34530538, w: 0.9384904}
         length: 352.64365
         parentId: 8
         color:
@@ -1840,7 +1840,7 @@ TextureImporter:
       - name: bone_13
         guid: 3980d4c0ee6c75d4191772dd6d2bcd5f
         position: {x: 197.15619, y: 0.000049343562, z: 2}
-        rotation: {x: 0, y: 0, z: -0.30348337, w: 0.95283675}
+        rotation: {x: 0, y: 0, z: -0.3034834, w: 0.9528368}
         length: 173.02982
         parentId: 11
         color:
@@ -1850,15 +1850,15 @@ TextureImporter:
         guid: d1d84da336f8f2f468ea82577cfab6b3
         position: {x: 537.6698, y: 513.2294, z: 1}
         rotation: {x: 0, y: 0, z: 0.03897352, w: 0.9992403}
-        length: 196.11197
+        length: 196.11195
         parentId: 1
         color:
           serializedVersion: 2
           rgba: 4278255360
       - name: bone_15
         guid: d99751adf5503c047ba45b6ffede11b5
-        position: {x: 196.11195, y: 0.0000653733, z: 1}
-        rotation: {x: 0, y: 0, z: -0.49495098, w: 0.8689209}
+        position: {x: 196.11194, y: 0.00006656179, z: 1}
+        rotation: {x: 0, y: 0, z: -0.494951, w: 0.868921}
         length: 201.71864
         parentId: 13
         color:
@@ -3720,14 +3720,14 @@ TextureImporter:
         guid: 8f6f4b62eb5dd384a82cba56316d24e6
         position: {x: 247.21997, y: 7.291321, z: 0}
         rotation: {x: 0, y: 0, z: 0.6608209, w: 0.7505437}
-        length: 263.1706
+        length: 263.17062
         parentId: -1
         color:
           serializedVersion: 2
           rgba: 4278190335
       - name: BODY2
         guid: 1ba13602c8d96554ca937d430820ed8c
-        position: {x: 263.17062, y: -0.000061556835, z: 0}
+        position: {x: 263.17065, y: -0.00005769235, z: 0}
         rotation: {x: 0, y: 0, z: -0.040001456, w: 0.9991996}
         length: 203.9232
         parentId: 0
@@ -3736,8 +3736,8 @@ TextureImporter:
           rgba: 4278255615
       - name: BODY3
         guid: 3a910b86c68aae741ae96595963cb2cd
-        position: {x: 203.92322, y: 0.000047338992, z: 0}
-        rotation: {x: 0, y: 0, z: -0.09790236, w: 0.9951961}
+        position: {x: 203.92319, y: 0.00005361101, z: 0}
+        rotation: {x: 0, y: 0, z: -0.09790237, w: 0.9951961}
         length: 238.01712
         parentId: 1
         color:
@@ -4015,8 +4015,8 @@ TextureImporter:
         'boneIndex[1]': 2
         'boneIndex[2]': 0
         'boneIndex[3]': 0
-      - 'weight[0]': 0.61406446
-        'weight[1]': 0.38326824
+      - 'weight[0]': 0.6140645
+        'weight[1]': 0.38326827
         'weight[2]': 0.0026672706
         'weight[3]': 0
         'boneIndex[0]': 1
@@ -4159,8 +4159,8 @@ TextureImporter:
         'boneIndex[1]': 1
         'boneIndex[2]': 0
         'boneIndex[3]': 0
-      - 'weight[0]': 0.8594155
-        'weight[1]': 0.13655528
+      - 'weight[0]': 0.85941553
+        'weight[1]': 0.1365553
         'weight[2]': 0.004029197
         'weight[3]': 0
         'boneIndex[0]': 2
@@ -5665,7 +5665,7 @@ TextureImporter:
           rgba: 4278190335
       - name: bone_2
         guid: f8fb225292ad0e242a071ba503ba9f74
-        position: {x: 494.95264, y: -0.0000065531594, z: 0}
+        position: {x: 494.95264, y: -0.000021730706, z: 0}
         rotation: {x: 0, y: 0, z: -0.053694032, w: 0.9985575}
         length: 527.80536
         parentId: 0
@@ -6470,7 +6470,7 @@ TextureImporter:
           rgba: 4278190335
       - name: bone_2
         guid: 000023a5a9453454c93080805448c09c
-        position: {x: 464.01886, y: 0.000025291994, z: 0}
+        position: {x: 464.01886, y: 0.000040533345, z: 0}
         rotation: {x: 0, y: 0, z: 0.0063586766, w: 0.99997985}
         length: 586.5333
         parentId: 0
@@ -7343,15 +7343,15 @@ TextureImporter:
         guid: 903df6d819199df44bd5c0fc7aea55ac
         position: {x: 27.217377, y: 16.654083, z: 0}
         rotation: {x: 0, y: 0, z: 0.51927227, w: 0.8546089}
-        length: 327.3195
+        length: 327.31958
         parentId: -1
         color:
           serializedVersion: 2
           rgba: 4278190335
       - name: bone_2
         guid: 3c76addfcd872fd4bbc69e27c945259c
-        position: {x: 327.31952, y: -0.000031744567, z: 0}
-        rotation: {x: 0, y: 0, z: -0.19963072, w: 0.9798713}
+        position: {x: 327.31955, y: -0.00003122766, z: 0}
+        rotation: {x: 0, y: 0, z: -0.19963071, w: 0.9798712}
         length: 181.15625
         parentId: 0
         color:
@@ -8357,14 +8357,14 @@ TextureImporter:
         guid: 0002d7473bc65c843aeb03bea5dafdce
         position: {x: 91.8241, y: 535.4076, z: 0}
         rotation: {x: 0, y: 0, z: -0.48992512, w: 0.87176454}
-        length: 298.56015
+        length: 298.56024
         parentId: -1
         color:
           serializedVersion: 2
           rgba: 4278190335
       - name: bone_2
         guid: c21aeecfcae232747a515142a3ffc4b1
-        position: {x: 298.5602, y: 0.0000009528676, z: 0}
+        position: {x: 298.56024, y: -0.0000018806095, z: 0}
         rotation: {x: 0, y: 0, z: 0.3579186, w: 0.93375283}
         length: 446.91574
         parentId: 0
