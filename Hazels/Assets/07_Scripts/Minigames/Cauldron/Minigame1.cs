@@ -11,6 +11,13 @@ public class Minigame1 : MonoBehaviour
     public bool dragActive;
     public float rotationSpeed = 15f; //Smooth speed
 
+    public enum RotationDirection { Clockwise, CounterClockwise }
+    [Header("Direction")]
+    public RotationDirection correctDirection = RotationDirection.Clockwise;
+    private bool stickActive; //True while the gamepad stick is outside the dead zone
+    public float wrongWayTolerance = 2f; //Degrees allowed backwards before resetting
+    private float wrongWayAngle = 0f;
+
     private Camera mainCamera;
     private Plane rotationPlane;
     private Quaternion initialParentRotation;
@@ -93,19 +100,10 @@ public class Minigame1 : MonoBehaviour
 
                 float currentMouseAngle = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
 
-                //Calculate the angle difference between this frame and the previous one
+                //Calculate the angle difference between this frame and the previous one, and accumulate the rotation in the correct direction
                 float deltaAngle = Mathf.DeltaAngle(previousMouseAngle, currentMouseAngle);
-
-                //Sum the absolute displacement
-                accumulatedAngle += Mathf.Abs(deltaAngle);
                 previousMouseAngle = currentMouseAngle;
-
-                //Increment the integer each time the degreesNeeded is reached
-                if (accumulatedAngle >= degreesNeeded)
-                {
-                    Minigames.Instance.progress += progressAmount;
-                    accumulatedAngle -= degreesNeeded;
-                }
+                AccumulateRotation(deltaAngle);
 
                 //Work out how much the mouse has rotated since we clicked
                 float angleDelta = currentMouseAngle - initialMouseAngle;
@@ -149,35 +147,29 @@ public class Minigame1 : MonoBehaviour
         {
             if (GameManager.Instance.input.currentControlScheme == "Gamepad")
             {
-                float x = GameManager.Instance.input.actions["Move"].ReadValue<Vector2>().x;
-                float y = GameManager.Instance.input.actions["Move"].ReadValue<Vector2>().y;
-
-                Vector3 dir = new Vector3(x, 0f, y); //Convert the stick direction (x, y) to a new direction XZ
+                Vector2 move = GameManager.Instance.input.actions["Move"].ReadValue<Vector2>();
+                Vector3 dir = new Vector3(move.x, 0f, move.y);
 
                 if (dir.sqrMagnitude < 0.04f) //Dead zone of ~0.2
                 {
+                    stickActive = false;
                     return;
                 }
 
-                Quaternion targetRotation = Quaternion.LookRotation(dir, Vector3.up);
-
                 float currentAngle = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
 
-                //Calculate the angle difference between this frame and the previous one
-                float deltaAngle = Mathf.DeltaAngle(previousMouseAngle, currentAngle);
-
-                //Sum the absolute displacement
-                accumulatedAngle += Mathf.Abs(deltaAngle);
-                previousMouseAngle = currentAngle;
-
-                //Increment the integer each time the degreesNeeded is reached
-                if (accumulatedAngle >= degreesNeeded)
+                //First frame outside the dead zone: only store the starting angle
+                if (!stickActive)
                 {
-                    Minigames.Instance.progress += progressAmount;
-                    accumulatedAngle -= degreesNeeded;
-                    Debug.Log("Total progress: " + Minigames.Instance.progress);
+                    stickActive = true;
+                    previousMouseAngle = currentAngle;
                 }
 
+                float deltaAngle = Mathf.DeltaAngle(previousMouseAngle, currentAngle);
+                previousMouseAngle = currentAngle;
+                AccumulateRotation(deltaAngle);
+
+                Quaternion targetRotation = Quaternion.LookRotation(dir, Vector3.up);
                 stickParent.rotation = Quaternion.Slerp(stickParent.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             }
 
@@ -188,5 +180,33 @@ public class Minigame1 : MonoBehaviour
             }
             */
         }
+    }
+
+    //Accumulate only the rotation made in the correct direction
+    private void AccumulateRotation(float deltaAngle)
+    {
+        float signedDelta = correctDirection == RotationDirection.Clockwise ? deltaAngle : -deltaAngle;
+
+        accumulatedAngle = Mathf.Max(0f, accumulatedAngle + signedDelta);
+
+        //Backward movement adds up, forward movement cancels it out
+        wrongWayAngle = Mathf.Max(0f, wrongWayAngle - signedDelta);
+
+        if (wrongWayAngle >= wrongWayTolerance)
+        {
+            accumulatedAngle = 0f;
+            wrongWayAngle = 0f;
+        }
+
+        if (accumulatedAngle >= degreesNeeded)
+        {
+            accumulatedAngle -= degreesNeeded;
+            SumProgress();
+        }
+    }
+
+    public void SumProgress()
+    {
+        Minigames.Instance.progress += progressAmount;
     }
 }
