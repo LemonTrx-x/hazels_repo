@@ -13,6 +13,7 @@ public class Minigame1 : MonoBehaviour
 
     public enum RotationDirection { Clockwise, CounterClockwise }
     [Header("Direction")]
+    public RotationDirection[] directionsSequence; //Sequence of directions to complete the minigame
     public RotationDirection correctDirection = RotationDirection.Clockwise;
     private bool stickActive; //True while the gamepad stick is outside the dead zone
     public float wrongWayTolerance = 2f; //Degrees allowed backwards before resetting
