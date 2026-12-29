@@ -46535,6 +46535,9 @@ MonoBehaviour:
   outline: {fileID: 729742666}
   dragActive: 0
   rotationSpeed: 15
+  directionsSequence: 00000000010000000000000001000000
+  correctDirection: 0
+  wrongWayTolerance: 2
   degreesNeeded: 360
 --- !u!64 &1816280590
 MeshCollider:

@@ -19,4 +19,10 @@ MonoBehaviour:
   coins: 0
   customersServed: 0
   customers: []
-  items: []
+  items:
+  - itemData: {fileID: 11400000, guid: 003e699839afb6d478fccbfa175e9dbd, type: 2}
+    itemShopStock: 5
+  - itemData: {fileID: 11400000, guid: 518a7e4fba9d5864198dbaf2bf4bdfe8, type: 2}
+    itemShopStock: 5
+  - itemData: {fileID: 11400000, guid: 0d439a5d37af48d4b81a9e36a7f722fe, type: 2}
+    itemShopStock: 5
