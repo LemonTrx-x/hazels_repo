@@ -46540,6 +46540,7 @@ MonoBehaviour:
   correctDirection: 1
   wrongWayTolerance: 2
   degreesNeeded: 360
+  correctRotCount: 0
 --- !u!64 &1816280590
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -56057,6 +56058,9 @@ MonoBehaviour:
   goToNew: 0
   goToOld: 0
   moveTime: 10
+  progressAmount: 0
+  minCuts: 2
+  maxCuts: 8
   cam: {fileID: 330585545}
   objSpawn: {fileID: 726599835}
   objToSpawn: {fileID: 0}
