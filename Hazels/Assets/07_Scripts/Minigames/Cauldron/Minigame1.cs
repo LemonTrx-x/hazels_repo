@@ -13,6 +13,7 @@ public class Minigame1 : MonoBehaviour
 
     public enum RotationDirection { Clockwise, CounterClockwise }
     [Header("Direction")]
+    public int maxSequence = 4;
     public RotationDirection[] directionsSequence; //Sequence of directions to complete the minigame
     public RotationDirection correctDirection = RotationDirection.Clockwise;
     private bool stickActive; //True while the gamepad stick is outside the dead zone
@@ -28,12 +29,16 @@ public class Minigame1 : MonoBehaviour
     private float accumulatedAngle = 0f; //Keep track of the degrees completed
     private float previousMouseAngle; //Previous frame angle
 
+    public int correctRotCount;
+
     void Start()
     {
         mainCamera = Camera.main;
         progressAmount = interactMinigame.newProgressAmount;
 
         outline.SetActive(false);
+
+        //GenerateSequence();
     }
 
     void Update()
@@ -43,7 +48,7 @@ public class Minigame1 : MonoBehaviour
 
     void OnMouseEnter()
     {
-        if (!GameManager.Instance.inMinigame) return;
+        if (!GameManager.Instance.inMinigame || !GameManager.Instance.isGamePaused) return;
         if (dragActive) return;
 
         outline.SetActive(true);
@@ -51,7 +56,7 @@ public class Minigame1 : MonoBehaviour
 
     void OnMouseExit()
     {
-        if (!GameManager.Instance.inMinigame) return;
+        if (!GameManager.Instance.inMinigame || !GameManager.Instance.isGamePaused) return;
 
         outline.SetActive(false);
     }
@@ -209,5 +214,25 @@ public class Minigame1 : MonoBehaviour
     public void SumProgress()
     {
         Minigames.Instance.progress += progressAmount;
+
+        if (Minigames.Instance.progress >= Minigames.Instance.maxProgress) return;
+        
+        correctRotCount++;
+        correctDirection = directionsSequence[correctRotCount];
+    }
+
+    public void GenerateSequence()
+    {
+        if (directionsSequence != null && directionsSequence.Length > 0) return;
+
+        correctRotCount = 0;
+        directionsSequence = new RotationDirection[maxSequence];
+
+        for (int i = 0; i < directionsSequence.Length; i++)
+        {
+            directionsSequence[i] = (Random.value > 0.5f) ? RotationDirection.Clockwise : RotationDirection.CounterClockwise;
+        }
+
+        Debug.Log("Sequence to follow: " + directionsSequence);
     }
 }

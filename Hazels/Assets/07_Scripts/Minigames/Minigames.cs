@@ -146,13 +146,28 @@ public class Minigames : MonoBehaviour
         moveCameraPlayerScript.isMovingToOld = false;
 
         //For Minigames Scripts
-        min1.outline.SetActive(true);
+        if (currentMinigame == 1 && min1 != null)
+        {
+            min1.outline.SetActive(true);
+            min1.GenerateSequence();
 
-        min2.goToNew = true;
-        min2.goToOld = false;
+            if (min1.directionsSequence != null && min1.directionsSequence.Length > 0)
+            {
+                min1.correctDirection = min1.directionsSequence[0];
+            }
+        }
 
-        min4.goToNew = true;
-        min4.goToOld = false;
+        else if (currentMinigame == 2 && min2 != null)
+        {
+            min2.goToNew = true;
+            min2.goToOld = false;
+        }
+
+        else if (currentMinigame == 4 && min4 != null)
+        {
+            min4.goToNew = true;
+            min4.goToOld = false;
+        }
 
         if (!GameManager.Instance.inPC)
         {
@@ -177,15 +192,25 @@ public class Minigames : MonoBehaviour
         moveCameraPlayerScript.isMovingToOld = true;
 
         //For Minigames Scripts
-        min1.outline.SetActive(false);
+        if (currentMinigame == 1 && min1 != null)
+        {
+            min1.outline.SetActive(false);
+            min1.directionsSequence = new Minigame1.RotationDirection[0];
+        }
 
-        min2.goToNew = false;
-        min2.goToOld = true;
+        else if (currentMinigame == 2 && min2 != null)
+        {
+            min2.goToNew = false;
+            min2.goToOld = true;
+        }
 
-        min4.returnHand = false;
-        min4.handMoving = false;
-        min4.goToNew= false;
-        min4.goToOld = true;
+        else if (currentMinigame == 4 && min4 != null)
+        {
+            min4.returnHand = false;
+            min4.handMoving = false;
+            min4.goToNew= false;
+            min4.goToOld = true;
+        }
 
         if (!GameManager.Instance.inPC)
         {
