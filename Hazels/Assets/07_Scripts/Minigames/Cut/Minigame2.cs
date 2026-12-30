@@ -26,6 +26,11 @@ public class Minigame2 : MonoBehaviour
 
     public float moveTime = 1f;
 
+    [Header("Cuts")]
+    public float progressAmount;
+    public int minCuts = 2;
+    public int maxCuts = 8;
+
     [Header("References")]
     public Camera cam;
     public Transform objSpawn;
@@ -93,6 +98,20 @@ public class Minigame2 : MonoBehaviour
                 GetComponentInParent<Collider>().enabled = true;
                 knifeLineScript.knifeLine.SetActive(false);
             }
+        }
+    }
+
+    public void GenerateCuts()
+    {
+        if (minCuts == 0|| maxCuts == 0) progressAmount = interactMinigame.newProgressAmount;
+
+        else
+        {
+            int cutsToDo = Random.Range(minCuts, maxCuts);
+
+            progressAmount = interactMinigame.newMaxProgress / cutsToDo;
+
+            Debug.Log("You need to do " + cutsToDo + " cuts.");
         }
     }
 

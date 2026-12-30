@@ -161,6 +161,7 @@ public class Minigames : MonoBehaviour
         {
             min2.goToNew = true;
             min2.goToOld = false;
+            min2.GenerateCuts();
         }
 
         else if (currentMinigame == 4 && min4 != null)
@@ -234,7 +235,7 @@ public class Minigames : MonoBehaviour
         {
             progressSlider.value = progress;
 
-            if (progress >= maxProgress)
+            if (progress >= maxProgress || maxProgress - progress <= 0.01f)
             {
                 potionMade = true;
                 EndMinigame();

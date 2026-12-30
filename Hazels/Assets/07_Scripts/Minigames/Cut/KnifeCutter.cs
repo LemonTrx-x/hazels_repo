@@ -70,7 +70,7 @@ public class KnifeCutter : MonoBehaviour
         Vector3 away = Vector3.Dot(fromKept, planeNormal) >= 0f ? planeNormal : -planeNormal;
         rb.AddForce(away * separationForce, ForceMode.Impulse);
 
-        Minigames.Instance.progress += min2.interactMinigame.newProgressAmount;
+        Minigames.Instance.progress += min2.progressAmount;
         AudioManager.Instance.PlaySFX(15, source); //KnifeDrop
         cut = false;
         return true;
