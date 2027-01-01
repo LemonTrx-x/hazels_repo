@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class Minigame1 : MonoBehaviour
 {
@@ -18,7 +19,7 @@ public class Minigame1 : MonoBehaviour
     public List<RotationDirection> directionsSequence = new List<RotationDirection>(); //Sequence of directions to complete the minigame
     public RotationDirection correctDirection = RotationDirection.Clockwise;
     public GameObject iconsParent;
-    private List<RectTransform> directionIcons = new List<RectTransform>();
+    [HideInInspector] public List<RectTransform> directionIcons = new List<RectTransform>();
     private bool stickActive; //True while the gamepad stick is outside the dead zone
     public float wrongWayTolerance = 2f; //Degrees allowed backwards before resetting
     private float wrongWayAngle = 0f;
@@ -229,7 +230,9 @@ public class Minigame1 : MonoBehaviour
 
         if (Minigames.Instance.progress >= Minigames.Instance.maxProgress) return;
         
+        directionIcons[correctRotCount].GetComponent<Image>().color = Color.green;
         correctRotCount++;
+
         correctDirection = directionsSequence[correctRotCount];
     }
 

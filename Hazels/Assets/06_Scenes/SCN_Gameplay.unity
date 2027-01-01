@@ -46944,6 +46944,7 @@ MonoBehaviour:
   directionsSequence: 
   correctDirection: 1
   iconsParent: {fileID: 872825841}
+  directionIcons: []
   wrongWayTolerance: 2
   degreesNeeded: 360
   correctRotCount: 0

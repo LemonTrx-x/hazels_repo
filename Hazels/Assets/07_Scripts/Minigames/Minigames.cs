@@ -197,6 +197,11 @@ public class Minigames : MonoBehaviour
         {
             min1.outline.SetActive(false);
             min1.directionsSequence.Clear();
+
+            foreach (RectTransform icon in min1.directionIcons)
+            {
+                icon.GetComponent<Image>().color = Color.white;
+            }
         }
 
         else if (currentMinigame == 2 && min2 != null)
