@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Minigame1 : MonoBehaviour
 {
@@ -14,8 +15,10 @@ public class Minigame1 : MonoBehaviour
     public enum RotationDirection { Clockwise, CounterClockwise }
     [Header("Direction")]
     public int maxSequence = 4;
-    public RotationDirection[] directionsSequence; //Sequence of directions to complete the minigame
+    public List<RotationDirection> directionsSequence = new List<RotationDirection>(); //Sequence of directions to complete the minigame
     public RotationDirection correctDirection = RotationDirection.Clockwise;
+    public GameObject iconsParent;
+    private List<RectTransform> directionIcons = new List<RectTransform>();
     private bool stickActive; //True while the gamepad stick is outside the dead zone
     public float wrongWayTolerance = 2f; //Degrees allowed backwards before resetting
     private float wrongWayAngle = 0f;
@@ -37,8 +40,17 @@ public class Minigame1 : MonoBehaviour
         progressAmount = interactMinigame.newProgressAmount;
 
         outline.SetActive(false);
+    }
 
-        //GenerateSequence();
+    private void CacheIcons()
+    {
+        directionIcons.Clear();
+
+        //Only direct children, the parent is not included
+        foreach (Transform child in iconsParent.transform)
+        {
+            if (child is RectTransform rect) directionIcons.Add(rect);
+        }
     }
 
     void Update()
@@ -223,16 +235,25 @@ public class Minigame1 : MonoBehaviour
 
     public void GenerateSequence()
     {
-        if (directionsSequence != null && directionsSequence.Length > 0) return;
+        if (directionsSequence != null && directionsSequence.Count > 0) return;
 
         correctRotCount = 0;
-        directionsSequence = new RotationDirection[maxSequence];
+        CacheIcons();
 
-        for (int i = 0; i < directionsSequence.Length; i++)
+        for (int i = 0; i < directionIcons.Count; i++)
         {
-            directionsSequence[i] = (Random.value > 0.5f) ? RotationDirection.Clockwise : RotationDirection.CounterClockwise;
+            directionIcons[i].rotation = Quaternion.identity;
         }
 
-        Debug.Log("Sequence to follow: " + directionsSequence);
+        for (int i = 0; i < maxSequence; i++)
+        {
+            bool isClockwise = Random.value > 0.5f;
+            directionsSequence.Add(isClockwise ? RotationDirection.Clockwise : RotationDirection.CounterClockwise);
+
+            if (i < directionIcons.Count)
+            {
+                directionIcons[i].localRotation = Quaternion.Euler(0f, isClockwise ? 0f : 180f, 0f);
+            }
+        }
     }
 }

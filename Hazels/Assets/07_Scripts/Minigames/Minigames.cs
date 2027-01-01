@@ -151,7 +151,7 @@ public class Minigames : MonoBehaviour
             min1.outline.SetActive(true);
             min1.GenerateSequence();
 
-            if (min1.directionsSequence != null && min1.directionsSequence.Length > 0)
+            if (min1.directionsSequence != null && min1.directionsSequence.Count > 0)
             {
                 min1.correctDirection = min1.directionsSequence[0];
             }
@@ -196,7 +196,7 @@ public class Minigames : MonoBehaviour
         if (currentMinigame == 1 && min1 != null)
         {
             min1.outline.SetActive(false);
-            min1.directionsSequence = new Minigame1.RotationDirection[0];
+            min1.directionsSequence.Clear();
         }
 
         else if (currentMinigame == 2 && min2 != null)
