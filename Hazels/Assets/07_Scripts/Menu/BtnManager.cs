@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.InputSystem.UI;
 
 public class BtnManager : MonoBehaviour
 {
@@ -25,6 +26,11 @@ public class BtnManager : MonoBehaviour
     public GameObject settignsScroll;
     public GameObject surrenderPanel;
     public GameObject controlsPanel;
+
+    [Header("VirtualCursor")]
+    public VirtualMouseInput virtualMouseInput;
+    public Slider cursorSpeedSlider;
+    public float cursorSpeed = 1500f;
 
     [Header("Book")]
     public GameObject bookPanel;
@@ -63,6 +69,15 @@ public class BtnManager : MonoBehaviour
         LookRes();
 
         if (hotBar != null) playerSlots.AddRange(hotBar.GetComponentsInChildren<Slot>());
+
+        cursorSpeed = PlayerPrefs.GetFloat("cursorSpeed", 1500f);
+        if (cursorSpeedSlider != null) cursorSpeedSlider.value = cursorSpeed / 1000f;
+    }
+
+    void Update()
+    {
+        PlayerPrefs.SetFloat("cursorSpeed", cursorSpeed);
+        if (cursorSpeedSlider != null) cursorSpeedSlider.value = cursorSpeed / 1000f;
     }
 
     public void Options()
@@ -109,6 +124,12 @@ public class BtnManager : MonoBehaviour
 
         controlsPanel.SetActive(!controlsPanel.activeSelf);
         optionsPanel.SetActive(!optionsPanel.activeSelf);
+    }
+
+    public void AdjustCursorSpeed(float speed)
+    {
+        cursorSpeed = speed * 1000f;
+        if (virtualMouseInput != null) virtualMouseInput.cursorSpeed = cursorSpeed;
     }
 
     public void OnFullScreen(bool fullScreen)

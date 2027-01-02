@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Minigame2 : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public class Minigame2 : MonoBehaviour
     public float progressAmount;
     public int minCuts = 2;
     public int maxCuts = 8;
+    public TextMeshProUGUI cutsText;
 
     [Header("References")]
     public Camera cam;
@@ -103,7 +105,12 @@ public class Minigame2 : MonoBehaviour
 
     public void GenerateCuts()
     {
-        if (minCuts == 0|| maxCuts == 0) progressAmount = interactMinigame.newProgressAmount;
+        if (minCuts == 0|| maxCuts == 0)
+        {
+            progressAmount = interactMinigame.newProgressAmount;
+
+            cutsText.text = "Cut it in " + (interactMinigame.newMaxProgress / progressAmount).ToString() + " pieces.";
+        }
 
         else
         {
@@ -111,7 +118,9 @@ public class Minigame2 : MonoBehaviour
 
             progressAmount = interactMinigame.newMaxProgress / cutsToDo;
 
-            Debug.Log("You need to do " + cutsToDo + " cuts.");
+            cutsText.text = "Cut it in " + (cutsToDo + 1).ToString() + " pieces.";
+
+            //Debug.Log("You need to do " + cutsToDo + " cuts.");
         }
     }
 
